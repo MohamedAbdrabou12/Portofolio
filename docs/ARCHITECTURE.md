@@ -24,7 +24,7 @@ Natural boundaries that could be extracted later, if there is a real reason:
 
 | Candidate service | Why it is a boundary | Extract when |
 |---|---|---|
-| AI Assistant (NOVA) | Different scaling and cost profile, third-party LLM latency | LLM traffic dominates CPU/latency |
+| AI Assistant (MIRA) | Different scaling and cost profile, third-party LLM latency | LLM traffic dominates CPU/latency |
 | Knowledge retrieval | Index build and embedding jobs | Switching to vector search with large corpora |
 | Background worker | Email, GitHub sync | Email notifications are enabled |
 | MCP server | Different protocol (stdio / streamable HTTP) and different clients | Implemented as a separate entrypoint over the same service layer |
@@ -48,7 +48,7 @@ backend/app/
    ├─ skills/  experience/  education/
    ├─ contact/              # contact, collaboration and feedback submissions (one table, typed)
    ├─ knowledge_base/       # document loading, chunking, BM25 retrieval
-   ├─ ai_assistant/         # NOVA: provider abstraction, guardrails, tool registry, chat API
+   ├─ ai_assistant/         # MIRA: provider abstraction, guardrails, tool registry, chat API
    ├─ github_integration/   # public repo sync with TTL cache
    ├─ analytics/            # privacy-conscious page-view counts (no IP, no cookies)
    └─ admin/                # JWT-protected management endpoints
@@ -65,7 +65,7 @@ flowchart LR
   C[content/*.json<br/>EN + AR, versioned in Git] -->|seed on startup / CLI| DB[(DB)]
   C -->|bundled at build| FE[Frontend static fallback]
   DB -->|/api/v1/*| FEQ[Frontend TanStack Query]
-  C -->|rendered to markdown| KB[NOVA knowledge base]
+  C -->|rendered to markdown| KB[MIRA knowledge base]
   ADM[Admin API] -->|edits| DB
 ```
 
@@ -73,12 +73,12 @@ The frontend renders from the API and uses the bundled content as `initialData` 
 site still works if the API is unreachable. Admin edits update the DB. Git content stays the canonical
 baseline. See ADR-006.
 
-## 5. NOVA request flow
+## 5. MIRA request flow
 
 ```mermaid
 sequenceDiagram
   participant U as Visitor
-  participant FE as NOVA widget
+  participant FE as MIRA widget
   participant API as /api/v1/assistant/chat
   participant G as Guardrails
   participant KB as Retriever (BM25)
@@ -94,7 +94,7 @@ sequenceDiagram
   FE->>U: render; actions need a click to run (navigate, open link, download CV, open prefilled form)
 ```
 
-Without an LLM key, NOVA runs in **grounded offline mode**: deterministic intent matching plus
+Without an LLM key, MIRA runs in **grounded offline mode**: deterministic intent matching plus
 retrieved passages, clearly labeled. It never pretends to be an LLM. See `AI_ASSISTANT.md`.
 
 ## 6. Frontend architecture

@@ -13,6 +13,7 @@ from typing import Annotated, Literal
 from fastapi import Depends, Request
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from sqlalchemy.engine import URL, make_url
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 REPO_DIR = BACKEND_DIR.parent
@@ -33,7 +34,15 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     # Database: async SQLAlchemy URL. SQLite for local/tests, PostgreSQL in Docker/production.
+    # Either set DATABASE_URL directly, or the DATABASE_HOST/PORT/NAME/USER/PASSWORD parts below
+    # (the URL is then built with proper escaping, so passwords with special characters work).
     database_url: str = f"sqlite+aiosqlite:///{(BACKEND_DIR / 'dev.db').as_posix()}"
+    database_host: str | None = None
+    database_port: int = 5432
+    database_name: str | None = None
+    database_user: str | None = None
+    # Empty password: libpq/asyncpg fall back to the user's pgpass file.
+    database_password: SecretStr | None = None
     database_echo: bool = False
 
     redis_url: str | None = None
@@ -59,6 +68,25 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             return [o.strip() for o in value.split(",") if o.strip()]
         return value
+
+    @model_validator(mode="after")
+    def _compose_database_url(self) -> Settings:
+        if "database_url" not in self.model_fields_set and self.database_host:
+            password = self.database_password.get_secret_value() if self.database_password else None
+            self.database_url = URL.create(
+                "postgresql+asyncpg",
+                username=self.database_user,
+                password=password or None,
+                host=self.database_host,
+                port=self.database_port,
+                database=self.database_name,
+            ).render_as_string(hide_password=False)
+        return self
+
+    @property
+    def database_url_safe(self) -> str:
+        """The database URL with the password masked: the only form that may be logged."""
+        return make_url(self.database_url).render_as_string(hide_password=True)
 
     @model_validator(mode="after")
     def _reject_insecure_production(self) -> Settings:

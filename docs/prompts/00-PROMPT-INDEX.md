@@ -2,7 +2,8 @@
 
 A chronological, auditable record of how Mohamed directs AI tools in this project.
 
-- **Originals** are stored verbatim in `original-*.md` files and are never edited.
+- **Originals** are stored verbatim in `original-*.md` files and are never edited. P003 was submitted
+  with the owner's note "Add this for the previous prompt and start working".
 - **Phase files** (`01`…`11`) organize prompts by development phase: purpose, expected output,
   actual outcome and links to commits.
 - **AI-improved versions**, when any exist, are stored separately and labeled `AI-SUGGESTED`.
@@ -11,6 +12,7 @@ A chronological, auditable record of how Mohamed directs AI tools in this projec
 |---|---|---|---|---|---|---|---|
 | P001 | Master Project Instructions: MOHAMED.AI | 2026-12-09 | 0 → 9 | Define the whole product, roles, standards, roadmap | All | In Progress | see `PROGRESS.md` |
 | P002 | Additional Master Directives: ownership, references, prompt engineering, documentation | 2026-12-09 | 0 | References handling, owner role, prompt record, README, creative initiative | Docs, README, Human-AI section | In Progress | see `PROGRESS.md` |
+| P003 | Autonomous Engineering Execution Directives: browser MCP, GitHub automation, PostgreSQL 17, email + admin, AI profile, LUMORA, MIRA | 2026-12-09 | 1 → 9 | More autonomy (self-merge via PR), real local DB, contact notifications + admin dashboard, AI-workflow profile, LUMORA case study, rename NOVA → MIRA | Workflow, backend, admin, content, assistant | In Progress | see `PROGRESS.md` |
 
 Status values: Planned · Submitted · In Progress · Implemented · Verified · Superseded.
 

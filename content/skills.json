@@ -65,7 +65,7 @@
       },
       "skills": [
         { "name": "OpenAI API", "level": "training", "usage": { "en": "ITI Generative AI module: chat and image generation in Python." } },
-        { "name": "RAG", "level": "training", "usage": { "en": "ITI: built a retrieval-augmented generation app with Django. Also demonstrated by NOVA on this site." } },
+        { "name": "RAG", "level": "training", "usage": { "en": "ITI: built a retrieval-augmented generation app with Django. Also demonstrated by MIRA on this site." } },
         { "name": "AI coding assistants", "level": "practice", "usage": { "en": "Daily development workflow; this platform was built under my direction with Claude Code." } },
         { "name": "Prompt & context engineering", "level": "practice", "usage": { "en": "Structured specifications, persistent project context (CLAUDE.md) and an auditable prompt record in this repository." } },
         { "name": "AI output review", "level": "practice", "usage": { "en": "Reviewing, testing and correcting generated code and content before acceptance." } }

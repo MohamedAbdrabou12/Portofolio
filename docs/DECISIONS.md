@@ -11,12 +11,17 @@ engineering recommendations made by the AI collaborator (P002 §8).
 | ADR-004 | Tailwind CSS v4 + CSS variables for theming | AI recommendation | Accepted |
 | ADR-005 | Tests on SQLite (aiosqlite), production on PostgreSQL | AI recommendation | Accepted |
 | ADR-006 | `content/*.json` as the canonical content source; API-first rendering with static fallback | AI recommendation | Accepted |
-| ADR-007 | NOVA retrieval: in-process BM25 over curated markdown; vectors later | AI recommendation | Accepted |
-| ADR-008 | NOVA tools return *proposed actions*; the client runs allowlisted actions only after a user click | AI recommendation (security) | Accepted |
+| ADR-007 | MIRA retrieval: in-process BM25 over curated markdown; vectors later | AI recommendation | Accepted |
+| ADR-008 | MIRA tools return *proposed actions*; the client runs allowlisted actions only after a user click | AI recommendation (security) | Accepted |
 | ADR-009 | Lightweight typed i18n dictionaries instead of i18next | AI recommendation | Accepted |
 | ADR-010 | Caddy as the reverse proxy (automatic HTTPS) | AI recommendation | Proposed, pending hosting choice |
 | ADR-011 | References kept outside the repo; only optimized, approved derivatives are public | Owner (P002 §1) + AI | Accepted |
 | ADR-012 | CI (GitHub Actions) builds the Docker images, because Docker is not installed locally | AI recommendation | Accepted |
+| ADR-013 | Pull requests with squash merge, merged autonomously once checks pass | Owner (P003 §2) + AI | Accepted (supersedes local `--no-ff` merges) |
+| ADR-014 | Database topology: the owner's native PostgreSQL 17 (`Portofoilo`) for local development; the Compose `postgres` container for production; SQLite for hermetic tests | Owner (P003 §3) + AI | Accepted |
+| ADR-015 | Email notifications through a transactional outbox with a pluggable provider (SMTP / Resend) | Owner (P003 §4) + AI | Accepted |
+| ADR-016 | Admin auth: one database-backed admin, Argon2 hashes, a CLI for provisioning, an httpOnly session cookie and a CSRF token | Owner (P003 §4) + AI (security) | Accepted |
+| ADR-017 | Assistant renamed from NOVA to **MIRA** (Mohamed's Intelligent Responsive Assistant) | Owner (P003 §7) | Accepted (supersedes the name in ADR-007/008) |
 
 ---
 
@@ -54,7 +59,7 @@ service container.
 
 ### ADR-006 Content as code
 **Decision:** bilingual JSON in `content/`, validated by Pydantic (backend) and Zod (frontend). The DB
-is seeded idempotently from it. The frontend bundles it as fallback data. NOVA's knowledge base is
+is seeded idempotently from it. The frontend bundles it as fallback data. MIRA's knowledge base is
 generated from it plus curated markdown.
 **Consequences:** one place to correct facts. The accuracy review happens in Git diffs.
 
@@ -67,10 +72,10 @@ returned with every answer. The retriever interface allows adding a pgvector imp
 curated synonyms and the LLM does the reasoning.
 
 ### ADR-008 Proposed actions, not autonomous execution
-**Decision:** NOVA tools are pure functions that return a validated `Action` (`navigate`, `open_url`
+**Decision:** MIRA tools are pure functions that return a validated `Action` (`navigate`, `open_url`
 from an allowlist, `download_cv`, `open_form` with a prefilled draft). Nothing is sent or submitted by the
 model. Submissions happen only via the normal form, after explicit user confirmation.
-**Consequences:** prompt injection cannot trigger side effects. NOVA never claims an action is
+**Consequences:** prompt injection cannot trigger side effects. MIRA never claims an action is
 complete unless the backend confirmed it.
 
 ### ADR-009 Typed i18n dictionaries
@@ -88,3 +93,45 @@ See `REFERENCE_INVENTORY.md`.
 ### ADR-012 CI builds containers
 **Decision:** GitHub Actions runs backend tests, frontend lint/type/test/build, Postgres migration
 checks and `docker build` for both images.
+
+### ADR-013 Pull requests + squash merge
+**Context:** P003 authorizes Claude to merge its own completed work without asking each time.
+**Decision:** every feature lands through a GitHub PR that is squash-merged with `gh pr merge --squash
+--delete-branch`, and only after CI (backend, frontend, docker-stack) passes and the diff has been
+reviewed. No force-push, and no bypassing of checks or protection. Merged branches are deleted.
+**Consequences:** one commit per feature on `main`, which keeps the history readable. The PR body
+records tests and review notes.
+
+### ADR-014 Database topology
+**Decision:** three separate databases, never competing:
+1. **Local development:** the owner's native PostgreSQL 17 service (`localhost:5432`, database
+   `Portofoilo`), configured with `DATABASE_HOST/PORT/NAME/USER/PASSWORD` in the git-ignored
+   `backend/.env`. The password is entered with `backend/scripts/set-db-password.ps1` (hidden input).
+   `python -m app.db.provision` creates the database with the requested settings if it is missing,
+   reports any locale mismatch, and never drops or alters anything.
+2. **Production / full stack:** the `postgres` service in `docker-compose.yml` (its own volume). Inside
+   a container `localhost` is the container itself, so the backend uses host `postgres` there.
+3. **Automated tests:** a throwaway SQLite file per run (ADR-005), plus the CI Postgres migration
+   round-trip. Tests never read `backend/.env`.
+
+### ADR-015 Email notifications (outbox)
+**Decision:** saving a submission also inserts a `notification` row (status `pending`) in the
+**same transaction**, so a submission is never lost when email fails. A background dispatcher sends
+pending notifications through an `EmailProvider` (`smtp`, e.g. Gmail with an app password, or
+`resend` over HTTPS; `disabled` when no credentials are set). It retries with exponential backoff
+and records attempts, the last error and `sent_at`. A unique constraint on `(submission_id, channel)`
+prevents duplicates. No Celery: the volume is tiny and an in-process worker is enough.
+**Consequences:** real delivery is claimed only after a verified send. The admin can retry failures.
+
+### ADR-016 Admin authentication
+**Decision:** `admin_users` table with Argon2id hashes (argon2-cffi). The first admin is created by
+`python -m app.modules.admin.cli create-admin` (interactive, hidden password), so there are no
+hardcoded or default credentials. Login issues a signed, short-lived session token in an
+`HttpOnly; Secure; SameSite=Strict` cookie, plus a CSRF token that mutating requests must echo in
+`X-CSRF-Token`. Login is rate-limited. All `/api/v1/admin/*` routes require the session.
+**Consequences:** no tokens in localStorage, and admin data never reaches the public bundle.
+
+### ADR-017 MIRA
+**Decision:** the assistant planned as NOVA is now **MIRA: Mohamed's Intelligent Responsive
+Assistant**. All capabilities and safety rules from ADR-007/008 carry over unchanged.
+

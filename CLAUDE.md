@@ -13,7 +13,7 @@ It is not a template portfolio. It is a production-quality product:
 
 - A bilingual (EN primary, AR optional with real RTL) React + TypeScript web experience.
 - A FastAPI backend with real data, real forms and real APIs.
-- **NOVA**, a retrieval-grounded AI assistant with safe, allowlisted tools.
+- **MIRA**, a retrieval-grounded AI assistant with safe, allowlisted tools.
 - Full documentation of the **human-directed, AI-assisted** development process. Mohamed is the
   Product Owner and AI Workflow Director, and Claude is an implementation collaborator under his
   direction (see `docs/prompts/`).
@@ -45,7 +45,7 @@ Portofolio/
 │  │  ├─ core/              # config, logging, security, errors, rate limiting
 │  │  ├─ db/                # engine, session, base, seed
 │  │  └─ modules/<name>/    # models.py, schemas.py, repository.py, service.py, router.py
-│  ├─ knowledge/            # NOVA knowledge documents (markdown, public facts only)
+│  ├─ knowledge/            # MIRA knowledge documents (markdown, public facts only)
 │  ├─ alembic/              # migrations
 │  └─ tests/
 ├─ frontend/                # Vite + React 19 + TypeScript + Tailwind v4
@@ -53,7 +53,7 @@ Portofolio/
 │  └─ src/
 │     ├─ app/               # providers, router, layout
 │     ├─ components/        # design-system primitives
-│     ├─ features/<name>/   # feature-based modules (nova, projects, contact, …)
+│     ├─ features/<name>/   # feature-based modules (mira, projects, contact, …)
 │     ├─ i18n/              # typed EN/AR dictionaries
 │     ├─ lib/               # api client, utilities
 │     └─ pages/
@@ -98,7 +98,7 @@ project inputs and are **never committed**. Approved, optimized derivatives live
 - **No fake functionality:** no mock API responses presented as real, no dead buttons, and no
   forms that pretend to submit.
 - **Security first:** CORS allowlist, rate limits, request size limits, secure headers, no secrets
-  in code, admin endpoints authenticated, and visitor input to NOVA treated as untrusted.
+  in code, admin endpoints authenticated, and visitor input to MIRA treated as untrusted.
 - Avoid overengineering. Add a dependency only when it earns its place.
 
 ## 6. Design principles
@@ -112,17 +112,24 @@ See `docs/DESIGN_SYSTEM.md`.
 ## 7. Git workflow
 
 - Remote: `origin` → `https://github.com/MohamedAbdrabou12/Portofolio.git`, default branch `main`.
-- One feature per branch: `feat/<area>-<name>`, `fix/…`, `docs/…`. Merge to `main` with `--no-ff`.
-- Per feature: implement → test → lint/typecheck → review → update docs → commit → push → verify
-  the push (`git ls-remote` / `git status -sb`) → update `docs/PROGRESS.md`.
+- One feature per branch: `feat/<area>-<name>`, `fix/…`, `docs/…`.
+- Per feature: implement → test → lint/typecheck → review → update docs → commit → push → open a PR
+  → wait for CI (backend, frontend, docker-stack) → **squash-merge it yourself** with
+  `gh pr merge --squash --delete-branch` (the owner authorized autonomous merges in P003 §2, ADR-013)
+  → verify `main` on origin (`git ls-remote`) → update `docs/PROGRESS.md`.
+- Never merge failing, incomplete or unreviewed work, and never bypass checks or protection.
 - Conventional commits: `feat(frontend): …`, `feat(backend): …`, `feat(ai): …`, `fix(ui): …`, `docs: …`.
-- **Never** force-push, rewrite history, delete branches or discard uncommitted work without explicit
-  approval. Never commit `.env`, keys, tokens or `../Referances/` originals.
+- **Never** force-push, rewrite history or discard uncommitted work. Delete only branches that
+  are fully merged into `main`. Never commit `.env`, keys, tokens or `../Referances/` originals.
 - Never claim a push or deployment succeeded without verifying it.
 
 ## 8. Testing requirements
 
-- Backend: `cd backend && .venv/Scripts/python -m pytest` (SQLite + aiosqlite locally; Postgres in Docker).
+- Backend: `cd backend && .venv/Scripts/python -m pytest` (hermetic SQLite; never reads `backend/.env`).
+- Local database: the owner's PostgreSQL 17 (`E:\PostgreSql`, service `postgresql-x64-17`, database
+  `Portofoilo`) via `DATABASE_*` in the git-ignored `backend/.env`. The password is set only by the owner
+  with `backend/scripts/set-db-password.ps1`. Never print, log or commit it. Never drop or reset
+  that database. See ADR-014.
 - Frontend: `cd frontend && npm run lint && npm run typecheck && npm test && npm run build`.
 - E2E: Playwright (`frontend/e2e`), run against a local build.
 - Report only results that were actually executed. Record them in `docs/PROGRESS.md`.

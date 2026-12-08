@@ -4,8 +4,23 @@
 > Last updated: 2026-12-09.
 
 ## Current phase
-**Phase 3: Core portfolio.** Complete: content APIs, all portfolio pages, contact forms, the privacy
-page and SEO. Phase 4 (engineering showcase) is next.
+**Phase 3 complete. P003 priorities are now being executed** (P003 §9 order): environment →
+Phase 4 showcase → contact notifications + admin → portfolio expansion (AI profile, LUMORA) → MIRA →
+final engineering and deployment.
+
+## Environment report (verified 2026-12-09)
+| Capability | Status | Evidence |
+|---|---|---|
+| Terminal | ✅ Git Bash + PowerShell 7 | commands executed this session |
+| GitHub | ✅ `gh` CLI authenticated as MohamedAbdrabou12 (keyring), `repo` + `workflow` scopes | `gh auth status`. Repo is public, `main` is unprotected, squash merge is enabled |
+| GitHub MCP | ⬜ not configured | no `mcpServers` in `~/.claude.json` and no `.mcp.json`. `gh` covers PRs, checks and merges |
+| Chrome / browser MCP | ⬜ not available in this session | no browser MCP server or tool is exposed. Browser verification uses local Playwright Chromium (headless). To let Claude drive your real Chrome, enable the "Claude in Chrome" integration for Claude Code; it needs your approval in Chrome |
+| Other MCP | `claude-artifacts` (publishing pages), VS Code diagnostics | tool list |
+| PostgreSQL 17 | ✅ service `postgresql-x64-17` running (17.4, `E:\PostgreSql`), port 5432 accepting connections | `Get-Service`, `Test-NetConnection`, `psql --version` |
+| DB authentication | ⏸ **needs the owner** | `pg_hba.conf` requires scram-sha-256 and no password is configured on this machine (`password authentication failed`). Run `pwsh -File backend/scripts/set-db-password.ps1` once (hidden input, writes the git-ignored `backend/.env`) |
+| Database `Portofoilo` | ⏸ unverified (blocked by auth) | then run `cd backend; .venv\Scripts\python -m app.db.provision`. It creates the database with the requested UTF8 / en-US / libc settings if missing, reports any locale mismatch, and never drops anything |
+| Backend → PostgreSQL | ⏸ wired, not yet connected | `DATABASE_HOST/PORT/NAME/USER/PASSWORD` settings build an escaped asyncpg URL (tests cover this) |
+| Docker | ⬜ not installed | `docker` is not on PATH. Container builds are verified in CI (docker-stack job). Installing Docker Desktop (WSL2) is a system change for the owner to decide |
 
 ## Completed
 "Pushed" means verified with `git ls-remote`. CI = GitHub Actions run (backend, frontend, docker-stack).
@@ -19,9 +34,11 @@ page and SEO. Phase 4 (engineering showcase) is next.
 | Portfolio pages: home, projects explorer, case studies, about, experience, stack | feat/portfolio-pages | c597a27 | 522414e ✅ | ✅ 48166413528 |
 | Submissions API (rate-limited) + contact/collaboration/feedback forms + privacy page | feat/contact | c7838a9, aa7a7d5 | 0fe3d34 ✅ | ✅ 48168320292 (docker-stack passed on re-run; see Known issues) |
 
-| SEO: robots/sitemap plugin, OG image, JSON-LD, 404 noindex, image cache fix | feat/seo | see `git log` | see `git log --first-parent main` | see Actions for feat/seo |
+| Progress checkpoint docs | docs/progress-contact | 2c11c50 | ef258d9 ✅ | n/a (docs) |
+| SEO: robots/sitemap plugin, OG image, JSON-LD, 404 noindex, image cache fix | feat/seo | f3c39e2 | 8d87646 ✅ | ✅ 48171235587 |
 
-`main` at the time of writing: `ef258d9` (+ the feat/seo merge), verified on origin.
+From P003 onward, features merge through squash-merged PRs (ADR-013). Merged branches have been
+deleted from origin after an ancestry check (only `main` remains).
 
 ### Latest verified test results (run locally, 2026-12-09)
 - feat/seo: `vitest` **25 passed** (adds SEO tests, including a guard that JSON-LD never contains
@@ -44,20 +61,21 @@ Earlier, on feat/contact:
   ports on the GitHub runner. A re-run passes and the compose file is unchanged. If it recurs, consider
   mapping the proxy to high ports in CI only.
 - Contact submissions are stored in the database, but there is no notification or admin inbox yet.
-  The owner can read them only with database access until Phase 6 (admin API + dashboard). An
-  automated retention purge is also planned for Phase 6. The privacy policy promises only
-  deletion on request.
+  Both are being built now (P003 §4: email notifications **and** the admin dashboard, ADR-015/016).
+  The privacy policy promises only deletion on request.
 - Many long content fields are English-only and fall back from Arabic. Full AR translation is pending.
 
 ## Open questions for the owner
 1. **C1:** ITI dates. CV says Mar–Sep 2025, the certificate says Mar 2 – Jul 25, 2025. The site currently uses the certificate dates.
 2. **C2:** Route Academy. CV says 2023, the certificate says Oct 2023 – Jan 2024. The site currently uses the certificate dates.
 3. Publish the **Route certificate** image on the site? (Assumed yes, by analogy with ITI.)
-4. Feature **LUMORA-ELITE-FITNESS** (public repo, not in the CV)? It is not featured until confirmed.
+4. ~~Feature LUMORA?~~ **Decided (P003 §6):** yes, presented as "In progress".
 5. Hosting and domain (Phase 8) need your approval for any cost.
-6. LLM provider key for NOVA. Without one, NOVA runs in offline knowledge mode.
-7. How should you be notified of new contact submissions (email via an SMTP provider, which needs
-   credentials, or the admin dashboard only)?
+6. LLM provider key for MIRA. Without one, MIRA runs in offline knowledge mode.
+7. ~~Submission notifications?~~ **Decided (P003 §4):** both email and the admin dashboard. Email
+   credentials are still needed (e.g. a Gmail app password for SMTP, or a Resend API key). Until
+   then the notification is stored as pending and no delivery is claimed.
+8. PostgreSQL password: run `backend/scripts/set-db-password.ps1` (see the Environment report).
 
 ## Environment notes
 - On this Windows machine, run Vitest from a shell whose cwd uses the canonical drive-letter case
@@ -66,9 +84,12 @@ Earlier, on feat/contact:
 
 ## Blockers
 - Docker is not installed locally, so container builds are verified in GitHub Actions CI instead.
+- The local PostgreSQL password is required for the real-database verification (owner action above).
 
 ## Next steps
-1. Phase 4: Engineering page, architecture explorer of this platform, Human-AI workflow page with a
-   prompt explorer built from `docs/prompts/`, AI Lab, Playground (live API), Insights.
-2. Phase 5: NOVA (knowledge base, retriever, provider abstraction, guardrails, widget).
-3. Re-add analytics and NOVA sections to the privacy policy when those features ship.
+1. Phase 4: architecture explorer of this platform, Human-AI collaboration page with a prompt
+   explorer built from `docs/prompts/`, workflow diagrams.
+2. Contact: notification outbox + email providers; admin auth, API and `/admin` dashboard.
+3. Portfolio: AI-assisted engineering profile section, LUMORA case study, richer project cards.
+4. MIRA (Phase 5), then quality, security and deployment.
+5. Re-add analytics and MIRA sections to the privacy policy when those features ship.

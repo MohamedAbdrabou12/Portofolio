@@ -22,10 +22,10 @@ clear process steps. Its orange signal color, branding and copy are not used.
 | `--fg` | `#E6EDF7` | `#0B1220` | body text |
 | `--fg-muted` | `#93A1B8` | `#4A5872` | secondary text (AA on bg) |
 | `--accent` | `#4F8CFF` | `#1D5FE0` | electric blue: primary actions, links |
-| `--signal` | `#22D3EE` | `#0E7490` | cyan: live state, data, NOVA |
+| `--signal` | `#22D3EE` | `#0E7490` | cyan: live state, data, MIRA |
 | `--success` / `--warn` / `--danger` | `#34D399` / `#FBBF24` / `#F87171` | `#059669` / `#B45309` / `#DC2626` | status |
 
-Gradients are used in one way only: the `accent → signal` "signal gradient" for the NOVA orb, the
+Gradients are used in one way only: the `accent → signal` "signal gradient" for the MIRA orb, the
 hero highlight and focus moments. There are no random gradients.
 
 ## Typography
@@ -44,7 +44,7 @@ hero highlight and focus moments. There are no random gradients.
 
 ## Surfaces
 - Cards: `--bg-elev`, 1 px `--line` border, 16 px radius, hover border shifts toward `--accent`.
-- Glass: **only** for the sticky header and the NOVA panel (`backdrop-filter: blur(14px)` with a
+- Glass: **only** for the sticky header and the MIRA panel (`backdrop-filter: blur(14px)` with a
   solid fallback).
 - Background: a faint 48 px technical grid with radial fade, plus a slow, low-contrast animated signal
   field in the hero (canvas, paused when off-screen or reduced-motion).
@@ -60,7 +60,7 @@ Lucide icons, 1.75 stroke, 20 px default, `currentColor`. Directional icons flip
 ## Accessibility
 - Contrast AA verified for `--fg-muted` on `--bg` in both themes.
 - Visible focus ring: 2 px `--accent` with a 2 px offset.
-- Skip link, landmarks, one H1 per page, `aria-live` for NOVA and form status.
+- Skip link, landmarks, one H1 per page, `aria-live` for MIRA and form status.
 
 ## RTL
 - Logical properties only (`ms/me/ps/pe/start/end`).

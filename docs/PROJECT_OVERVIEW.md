@@ -1,7 +1,7 @@
 # Project Overview
 
 **MOHAMED.AI** is the personal engineering ecosystem of Mohamed Abdrabou: a portfolio, an
-engineering showcase, an AI assistant (NOVA) and an auditable record of human-directed,
+engineering showcase, an AI assistant (MIRA) and an auditable record of human-directed,
 AI-assisted development.
 
 **Tagline:** *Building intelligent systems. Engineering real solutions.*
@@ -16,12 +16,12 @@ AI-assisted development.
 |---|---|
 | `CLAUDE.md` | Operating rules for AI collaborators |
 | `PRODUCT_REQUIREMENTS.md` | Audiences, FR/NFR with IDs |
-| `ARCHITECTURE.md` | System, modules, data model, NOVA flow |
+| `ARCHITECTURE.md` | System, modules, data model, MIRA flow |
 | `TECH_STACK.md` | Choices and reasons |
 | `DESIGN_SYSTEM.md` | The "Signal" identity, tokens, motion, a11y, RTL |
 | `USER_PROFILE.md` | Verified facts about Mohamed (source of truth) |
 | `REFERENCE_INVENTORY.md` | Reference files, public approval, conflicts |
-| `AI_ASSISTANT.md` | NOVA design and safety |
+| `AI_ASSISTANT.md` | MIRA design and safety |
 | `API_DOCUMENTATION.md` | Endpoints |
 | `SECURITY.md` | Threat model, controls, data collected |
 | `DEPLOYMENT.md` | Docker, hosting, operations |

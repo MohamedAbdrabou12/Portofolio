@@ -11,6 +11,9 @@ from app.db import models  # noqa: F401  (register all tables)
 from app.db.base import Base
 from app.main import create_app
 
+# Tests are hermetic: never read a developer's backend/.env (it may point at a real database).
+Settings.model_config["env_file"] = None
+
 
 @pytest.fixture(scope="session")
 def settings(tmp_path_factory: pytest.TempPathFactory) -> Settings:
