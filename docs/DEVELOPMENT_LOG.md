@@ -17,3 +17,12 @@ Chronological, factual log. Newest entries at the bottom.
 - Stored prompts P001 and P002 verbatim (extracted programmatically from the session transcript, so
   they were not retyped).
 - Wrote the Phase 0 documentation set and ADR-001…012.
+- **Foundation → contact (Phases 1–3).** Built and merged feat/foundation, feat/design-system,
+  feat/content-api, feat/portfolio-pages and feat/contact (see PROGRESS.md for commits and CI runs).
+- Contact: one discriminated `POST /api/v1/submissions` endpoint. The frontend mirrors the backend
+  validation with Zod. Spam is accepted silently but never stored. Rate limits are keyed by an
+  HMAC of the IP.
+- Truthfulness corrections during review: the contact lede no longer claims messages "go straight to me"
+  (there is no notification yet), and the privacy policy no longer promises a 12-month retention that the
+  code does not enforce.
+- CI docker-stack failed once with "address already in use" on the runner. A re-run passed (a runner flake).
