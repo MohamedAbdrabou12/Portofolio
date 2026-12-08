@@ -11,6 +11,7 @@ export const primaryNav: NavItem[] = [
   { to: '/stack', key: 'stack' },
   { to: '/experience', key: 'experience' },
   { to: '/about', key: 'about' },
+  { to: '/contact', key: 'contact' },
 ]
 
 /** Footer navigation (secondary pages). */
@@ -20,6 +21,8 @@ export const footerNav: NavItem[] = [
   { to: '/stack', key: 'stack' },
   { to: '/experience', key: 'experience' },
   { to: '/about', key: 'about' },
+  { to: '/contact', key: 'contact' },
+  { to: '/privacy', key: 'privacy' },
 ]
 
 /** Target of the persistent "Let's talk" call to action. */

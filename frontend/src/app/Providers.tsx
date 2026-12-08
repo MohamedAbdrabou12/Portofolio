@@ -7,7 +7,9 @@ export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(
     () =>
       new QueryClient({
-        defaultOptions: { queries: { staleTime: 5 * 60_000, refetchOnWindowFocus: false, retry: 1 } },
+        defaultOptions: {
+          queries: { staleTime: 5 * 60_000, refetchOnWindowFocus: false, retry: 1 },
+        },
       }),
   )
   return (

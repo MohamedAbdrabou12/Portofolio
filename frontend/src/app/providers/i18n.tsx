@@ -1,4 +1,12 @@
-import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react'
 import { safeStorage } from '@/lib/storage'
 import { dictionaries, type Dictionary, type Locale } from '@/i18n'
 
@@ -45,7 +53,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       dir,
       t: dictionaries[locale],
       setLocale,
-      l: (v) => (v === undefined ? '' : typeof v === 'string' ? v : ((locale === 'ar' && v.ar) || v.en)),
+      l: (v) =>
+        v === undefined ? '' : typeof v === 'string' ? v : (locale === 'ar' && v.ar) || v.en,
     }),
     [locale, dir, setLocale],
   )
