@@ -22,7 +22,7 @@ clear process steps. Its orange signal color, branding and copy are not used.
 | `--fg` | `#E6EDF7` | `#0B1220` | body text |
 | `--fg-muted` | `#93A1B8` | `#4A5872` | secondary text (AA on bg) |
 | `--accent` | `#4F8CFF` | `#1D5FE0` | electric blue: primary actions, links |
-| `--signal` | `#22D3EE` | `#0891B2` | cyan: live state, data, NOVA |
+| `--signal` | `#22D3EE` | `#0E7490` | cyan: live state, data, NOVA |
 | `--success` / `--warn` / `--danger` | `#34D399` / `#FBBF24` / `#F87171` | `#059669` / `#B45309` / `#DC2626` | status |
 
 Gradients are used in one way only: the `accent → signal` "signal gradient" for the NOVA orb, the
