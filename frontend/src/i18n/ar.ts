@@ -1,0 +1,82 @@
+import type { Dictionary } from './en'
+
+/** Arabic UI strings. Must satisfy `Dictionary`, so missing keys fail the typecheck. */
+export const ar: Dictionary = {
+  meta: {
+    siteName: 'MOHAMED.AI',
+    defaultTitle: 'محمد عبد ربه | مطوّر Full Stack',
+    defaultDescription:
+      'محمد عبد ربه: مطوّر Full Stack ‏(FastAPI وReact وTypeScript وPostgreSQL) ومهندس برمجيات يوظّف الذكاء الاصطناعي، مقيم في دبي، الإمارات.',
+  },
+  a11y: {
+    skipToContent: 'تخطَّ إلى المحتوى',
+    openMenu: 'فتح القائمة',
+    closeMenu: 'إغلاق القائمة',
+    primaryNav: 'التنقل الرئيسي',
+    footerNav: 'تذييل الصفحة',
+    switchToLight: 'التبديل إلى الوضع الفاتح',
+    switchToDark: 'التبديل إلى الوضع الداكن',
+    switchLanguage: 'Switch to English',
+    opensInNewTab: '(يفتح في علامة تبويب جديدة)',
+    home: 'الصفحة الرئيسية لـ MOHAMED.AI',
+  },
+  nav: {
+    home: 'الرئيسية',
+    projects: 'المشاريع',
+    engineering: 'الهندسة',
+    ai: 'مختبر الذكاء الاصطناعي',
+    aiWorkflow: 'سير العمل مع الذكاء الاصطناعي',
+    stack: 'التقنيات',
+    about: 'نبذة',
+    experience: 'الخبرات',
+    playground: 'ساحة التجربة',
+    insights: 'مقالات',
+    contact: 'تواصل',
+    privacy: 'الخصوصية',
+  },
+  actions: {
+    letsTalk: 'لنتحدث',
+    startProject: 'ابدأ مشروعًا',
+    viewProjects: 'استعرض المشاريع',
+    downloadCv: 'تحميل السيرة الذاتية',
+    viewCaseStudy: 'اقرأ دراسة الحالة',
+    viewCode: 'الشيفرة المصدرية',
+    liveDemo: 'نسخة حيّة',
+    backTo: 'العودة إلى',
+    retry: 'حاول مجددًا',
+    copy: 'نسخ',
+    copied: 'تم النسخ',
+  },
+  common: {
+    languageShort: 'EN',
+    loading: 'جارٍ التحميل…',
+    errorTitle: 'حدث خطأ ما',
+    errorBody: 'تعذّر تحميل هذا القسم، وبقية الموقع تعمل بشكل طبيعي.',
+    offlineData: 'تُعرض البيانات المضمّنة لأن الخادم غير متاح حاليًا.',
+    location: 'دبي، الإمارات العربية المتحدة',
+    present: 'حتى الآن',
+  },
+  footer: {
+    tagline: 'أبني أنظمة ذكية، وأهندس حلولًا حقيقية.',
+    builtWith: 'مبني بـ React وFastAPI وPostgreSQL، صمّمه محمد ووجّهه وراجعه، ونُفِّذ بمساعدة الذكاء الاصطناعي.',
+    source: 'الشيفرة المصدرية لهذا الموقع',
+    rights: 'محمد عبد ربه',
+    apiStatus: 'حالة الخادم',
+    apiOnline: 'متصل',
+    apiOffline: 'غير متاح',
+  },
+  home: {
+    heroEyebrow: 'دبي، الإمارات · منفتح على الفرص',
+    heroTitle: 'أبني أنظمة ذكية،',
+    heroTitleAccent: 'وأهندس حلولًا حقيقية.',
+    heroIntro:
+      'أنا محمد عبد ربه، مطوّر Full Stack أعمل باستخدام FastAPI وReact وTypeScript وPostgreSQL. أصمّم الواجهات الخلفية وأبني الواجهات، وأستخدم أدوات الذكاء الاصطناعي لمضاعفة الإنتاجية الهندسية، مع مراجعة كل نتيجة واختبارها.',
+    photoAlt: 'صورة شخصية لمحمد عبد ربه',
+    codeComment: '// ملف موثّق، بلا أرقام مُختلَقة',
+  },
+  notFound: {
+    title: 'الصفحة غير موجودة',
+    body: 'الصفحة التي تبحث عنها غير موجودة أو تم نقلها.',
+    cta: 'العودة للرئيسية',
+  },
+}

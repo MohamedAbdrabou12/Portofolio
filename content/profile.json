@@ -1,0 +1,38 @@
+{
+  "name": { "en": "Mohamed Abdrabou", "ar": "محمد عبد ربه" },
+  "fullName": { "en": "Mohamed Abdrabou Abo Bakr Abdrabou", "ar": "محمد عبد ربه أبو بكر عبد ربه" },
+  "title": { "en": "Full Stack Developer", "ar": "مطوّر Full Stack" },
+  "roles": [
+    { "en": "Full Stack Developer", "ar": "مطوّر Full Stack" },
+    { "en": "AI-Assisted Software Engineer", "ar": "مهندس برمجيات يوظّف الذكاء الاصطناعي" },
+    { "en": "IT Specialist", "ar": "أخصائي تقنية معلومات" }
+  ],
+  "tagline": {
+    "en": "Building intelligent systems. Engineering real solutions.",
+    "ar": "أبني أنظمة ذكية، وأهندس حلولًا حقيقية."
+  },
+  "summary": {
+    "en": "Full Stack Developer building web platforms with Python (FastAPI, Django), React, TypeScript and PostgreSQL. On Itkan Academy, a multi-branch Quran school platform built by a five-developer team, I set up the backend architecture and delivered role-based access control, JWT authentication, branch-level data isolation, async migrations and Celery/Redis email notifications.",
+    "ar": "مطوّر Full Stack أبني منصات ويب باستخدام Python ‏(FastAPI وDjango) وReact وTypeScript وPostgreSQL. في منصة «إتقان أكاديمي» لإدارة مدارس تحفيظ القرآن متعددة الفروع، التي بناها فريق من خمسة مطورين، أسستُ معمارية الواجهة الخلفية ونفّذت نظام الصلاحيات المبني على الأدوار، والمصادقة عبر JWT، وعزل البيانات على مستوى الفرع، والترحيلات غير المتزامنة، وإشعارات البريد عبر Celery وRedis."
+  },
+  "location": { "en": "Dubai, United Arab Emirates", "ar": "دبي، الإمارات العربية المتحدة" },
+  "availability": {
+    "en": "Open to opportunities across the UAE",
+    "ar": "منفتح على الفرص في جميع أنحاء الإمارات"
+  },
+  "languages": [
+    { "name": { "en": "Arabic", "ar": "العربية" }, "level": { "en": "Native", "ar": "اللغة الأم" } },
+    { "name": { "en": "English", "ar": "الإنجليزية" }, "level": { "en": "Professional", "ar": "مستوى مهني" } }
+  ],
+  "contact": {
+    "email": "mohamedabdrabou840@gmail.com",
+    "phone": "+971551612360",
+    "phoneDisplay": "+971 55 161 2360",
+    "whatsapp": "https://wa.me/971551612360",
+    "linkedin": "https://www.linkedin.com/in/mohamed-abdrabou12/",
+    "github": "https://github.com/MohamedAbdrabou12",
+    "repository": "https://github.com/MohamedAbdrabou12/Portofolio"
+  },
+  "cv": "/cv/Mohamed_Abdrabou_CV.pdf",
+  "photo": "/assets/img/mohamed-abdrabou"
+}

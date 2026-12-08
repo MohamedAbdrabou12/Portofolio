@@ -7,17 +7,17 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 - ✅ Documentation set, prompt record, ADRs
 
 ## Phase 1: Foundation
-- ⬜ Backend skeleton: config, logging, errors, health, DB, Alembic, tests
-- ⬜ Frontend skeleton: Vite/React/TS/Tailwind, lint, tests
-- ⬜ Docker: Dockerfiles, compose (prod + dev), Caddy
-- ⬜ CI: GitHub Actions
+- ✅ Backend skeleton: config, logging, errors, health, DB, Alembic, tests
+- ✅ Frontend skeleton: Vite/React/TS/Tailwind, lint, tests
+- ✅ Docker: Dockerfiles, compose (prod + dev), Caddy
+- ✅ CI: GitHub Actions
 
 ## Phase 2: Design system
-- ⬜ Tokens, typography, color, both themes with no flash
-- ⬜ i18n EN/AR + RTL
-- ⬜ Layout shell: header, mobile nav, footer, skip link
-- ⬜ Primitives: Button, Card, Badge, Section, Eyebrow, CodeBlock
-- ⬜ Motion system (reduced-motion aware), grid background, brand mark
+- ✅ Tokens, typography, color, both themes with no flash
+- ✅ i18n EN/AR + RTL
+- ✅ Layout shell: header, mobile nav, footer, skip link
+- ✅ Primitives: Button, Card, Badge, Section, Eyebrow, Picture, Reveal (CodeBlock with the first page that needs it)
+- ✅ Motion system (reduced-motion aware), grid background, brand mark
 
 ## Phase 3: Core portfolio
 - ⬜ Content model (`content/*.json`) + content APIs (profile, projects, skills, experience, education)
