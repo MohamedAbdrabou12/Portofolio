@@ -14,8 +14,10 @@ from app.core.config import Settings, get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import BodySizeLimitMiddleware, RequestContextMiddleware
+from app.core.ratelimit import build_store
 from app.db.seed import seed
 from app.db.session import Database
+from app.modules.contact.router import router as contact_router
 from app.modules.health.router import router as health_router
 from app.modules.portfolio.router import router as portfolio_router
 from app.modules.projects.router import router as projects_router
@@ -69,6 +71,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(RequestContextMiddleware)
 
     app.state.settings = settings
+    app.state.ratelimit_store = build_store(settings)
     register_exception_handlers(app)
 
     api = APIRouter(prefix="/api")
@@ -76,6 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     v1 = APIRouter(prefix="/v1")
     v1.include_router(portfolio_router)
     v1.include_router(projects_router)
+    v1.include_router(contact_router)
     api.include_router(v1)
     app.include_router(api)
     return app
