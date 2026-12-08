@@ -8,4 +8,8 @@ Prompts and prompt excerpts that drive this phase. Full originals: `original-P00
 
 ## Follow-up prompts
 
+| Source (section) | Purpose | Expected output | Actual outcome |
+|---|---|---|---|
+| P003 §4–§6 | Admin dashboard UI; AI-assisted engineering profile section; LUMORA case study; richer project cards and links. | Responsive admin; truthful AI-workflow section; LUMORA marked In Progress. | Planned (see FEATURE_ROADMAP.md). |
+
 _Owner follow-up prompts for this phase are appended here with new IDs (P003, …)._

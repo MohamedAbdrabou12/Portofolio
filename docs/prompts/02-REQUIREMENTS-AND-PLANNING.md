@@ -9,4 +9,8 @@ Prompts and prompt excerpts that drive this phase. Full originals: `original-P00
 
 ## Follow-up prompts
 
+| Source (section) | Purpose | Expected output | Actual outcome |
+|---|---|---|---|
+| P003 §8–§10 | Act autonomously: inspect → decide → implement → test → merge → document → continue; new priority order; environment report each session. | Working software instead of plans. | Priorities adopted in FEATURE_ROADMAP.md; environment report in PROGRESS.md. |
+
 _Owner follow-up prompts for this phase are appended here with new IDs (P003, …)._

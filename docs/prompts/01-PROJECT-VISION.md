@@ -9,4 +9,8 @@ Prompts and prompt excerpts that drive this phase. Full originals: `original-P00
 
 ## Follow-up prompts
 
+| Source (section) | Purpose | Expected output | Actual outcome |
+|---|---|---|---|
+| P003 §5 | Present AI-assisted software engineering as a professional capability, honestly distinguishing experience, training, practice and this-project demonstrations. | New profile section. | Planned. |
+
 _Owner follow-up prompts for this phase are appended here with new IDs (P003, …)._

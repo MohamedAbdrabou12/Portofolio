@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 from httpx import AsyncClient
 from pydantic import ValidationError
+from sqlalchemy.engine import make_url
 
 from app.core.config import Settings
 
@@ -81,3 +82,28 @@ def test_production_rejects_insecure_defaults() -> None:
 def test_cors_origins_parse_from_comma_string() -> None:
     s = Settings(cors_origins="https://a.example, https://b.example")  # type: ignore[arg-type]
     assert s.cors_origins == ["https://a.example", "https://b.example"]
+
+
+def test_database_url_is_composed_from_parts_with_escaping() -> None:
+    s = Settings(
+        database_host="localhost",
+        database_port=5432,
+        database_name="Portofoilo",
+        database_user="postgres",
+        database_password="p@ss:w/rd#1",  # type: ignore[arg-type]
+    )
+    url = make_url(s.database_url)
+    assert url.drivername == "postgresql+asyncpg"
+    assert (url.host, url.port, url.database, url.username) == (
+        "localhost",
+        5432,
+        "Portofoilo",
+        "postgres",
+    )
+    assert url.password == "p@ss:w/rd#1"
+    assert "p@ss" not in s.database_url_safe
+
+
+def test_explicit_database_url_wins_over_parts() -> None:
+    s = Settings(database_url="sqlite+aiosqlite:///x.db", database_host="localhost")
+    assert s.database_url == "sqlite+aiosqlite:///x.db"

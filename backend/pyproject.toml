@@ -50,3 +50,8 @@ python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 packages = ["app"]
+
+[[tool.mypy.overrides]]
+# asyncpg ships no type information; it is only used directly by app.db.provision.
+module = ["asyncpg", "asyncpg.*"]
+ignore_missing_imports = true

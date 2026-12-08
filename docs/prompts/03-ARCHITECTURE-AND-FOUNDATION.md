@@ -8,4 +8,8 @@ Prompts and prompt excerpts that drive this phase. Full originals: `original-P00
 
 ## Follow-up prompts
 
+| Source (section) | Purpose | Expected output | Actual outcome |
+|---|---|---|---|
+| P003 §1–§3 | Use terminal, GitHub, browser and PostgreSQL 17; self-merge PRs; connect the real local database. | Verified tool access; DB wired via env vars. | ADR-013 (PR + squash), ADR-014 (DB topology), `app.db.provision`, `set-db-password.ps1`. |
+
 _Owner follow-up prompts for this phase are appended here with new IDs (P003, …)._

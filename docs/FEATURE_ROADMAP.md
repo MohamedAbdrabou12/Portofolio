@@ -26,13 +26,21 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 - ✅ CV download (hero, about, contact)
 - ✅ SEO: per-page meta + canonical, robots.txt, sitemap.xml (when a domain is set), OG image, JSON-LD, 404 noindex
 
+## P003 additions (owner directives, 2026-12-09)
+- 🟨 Environment: GitHub automation (PR + squash, ADR-013), local PostgreSQL 17 wiring (ADR-014). DB auth is pending the owner's password
+- ⬜ Contact: email notification outbox + providers (ADR-015); admin auth + API + `/admin` dashboard (ADR-016)
+- ⬜ Profile: "AI-Assisted Software Engineering & Development Workflow" section (truthful levels)
+- ⬜ LUMORA case study, shown as **In progress**
+- ⬜ Project gallery upgrade: covers, status, role, GitHub / demo / private indicators
+- ✅ Docs: NOVA renamed to **MIRA** (ADR-017). Code rename happens with Phase 5
+
 ## Phase 4: Engineering showcase
 - ⬜ Engineering workflow page
 - ⬜ Architecture explorer (interactive)
 - ⬜ Human-AI workflow + prompt explorer (real prompts)
 - ⬜ AI Lab · Playground (live API) · Insights (blog)
 
-## Phase 5: NOVA
+## Phase 5: MIRA
 - ⬜ Knowledge base + BM25 retriever
 - ⬜ Provider abstraction (Anthropic, OpenAI, offline)
 - ⬜ Guardrails, rate limiting, tool registry
@@ -58,4 +66,4 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 | Live API playground | Lets engineers poke the real backend | Medium |
 | Contribution explorer per project ("me vs team") | Honest attribution as a feature | Medium |
 | Knowledge graph (skills ↔ projects) | Visual discovery | Low |
-| NOVA guided tour | Onboarding | Low |
+| MIRA guided tour | Onboarding | Low |

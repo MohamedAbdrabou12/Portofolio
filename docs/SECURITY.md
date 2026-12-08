@@ -3,9 +3,9 @@
 ## Threat model (summary)
 | Asset | Threat | Control |
 |---|---|---|
-| Owner private data | Leakage through the site or NOVA | Private data never enters the repo, DB or knowledge base. References stay outside the repo |
+| Owner private data | Leakage through the site or MIRA | Private data never enters the repo, DB or knowledge base. References stay outside the repo |
 | LLM budget | Abuse / cost exhaustion | Per-client rate limit, global daily budget, input size cap, history trimming |
-| NOVA | Prompt injection → unwanted actions | Tools only *propose* allowlisted actions. Side effects need a user click. No file, env or shell access |
+| MIRA | Prompt injection → unwanted actions | Tools only *propose* allowlisted actions. Side effects need a user click. No file, env or shell access |
 | Forms | Spam / flooding | Rate limit, honeypot field, minimum fill time, size limits, Pydantic validation |
 | Admin API | Unauthorized access | JWT (short-lived), bcrypt hashes, admin routes isolated under `/api/v1/admin` |
 | API | Injection | SQLAlchemy parameterized queries only. Strict Pydantic schemas (`extra="forbid"`) |
@@ -28,6 +28,6 @@
 | Collaboration | name, email, company (optional), project type, budget range (optional), timeline, message | Same | Evaluating the request |
 | Feedback | rating (optional), message, email (optional) | Same | Improving the site |
 | Analytics | path + day aggregated counts | Indefinite (no personal data) | Understanding which pages are useful |
-| NOVA | Messages are **not stored** by default. Rate-limit counters use a salted hash of the IP, expiring in ≤ 24 h | — | Abuse prevention |
+| MIRA | Messages are **not stored** by default. Rate-limit counters use a salted hash of the IP, expiring in ≤ 24 h | — | Abuse prevention |
 
 No cookies are set for tracking. Theme and language preferences are stored in `localStorage`.

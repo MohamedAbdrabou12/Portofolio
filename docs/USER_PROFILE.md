@@ -107,7 +107,7 @@ Nook, so do not feature it.
 | RAG application (Django) | Training project | CV |
 | AI code assistants | Training + daily practice | CV, this repository |
 | Prompt engineering, context engineering, AI output review | Demonstrated practice | `docs/prompts/`, this project's history |
-| LLM tool calling, RAG, provider abstraction | **This-project demonstration** (NOVA) | `backend/app/modules/ai_assistant` |
+| LLM tool calling, RAG, provider abstraction | **This-project demonstration** (MIRA) | `backend/app/modules/ai_assistant` |
 | MCP (Model Context Protocol) | **This-project demonstration** if implemented; not production experience | — |
 | Agentic workflows | Independent exploration / this project | — |
 

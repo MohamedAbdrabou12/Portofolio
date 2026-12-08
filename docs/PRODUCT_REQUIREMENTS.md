@@ -26,7 +26,7 @@ Derived from P001 and P002 (`docs/prompts/`). Requirement IDs are referenced in 
 | FR-11 | Architecture explorer (interactive diagram of this platform) | R | 4 |
 | FR-12 | Playground: live API explorer against the public read-only API | O + R | 4 |
 | FR-13 | Blog / Insights structure (markdown-driven) | O | 4 |
-| FR-14 | NOVA assistant: floating, animated, persistent across routes, minimized and expanded states, RAG, tools, sources | O | 5 |
+| FR-14 | MIRA assistant: floating, animated, persistent across routes, minimized and expanded states, RAG, tools, sources | O | 5 |
 | FR-15 | CV download | O | 3 |
 | FR-16 | Dark/light theme: persisted, system default, no flash | O | 2 |
 | FR-17 | EN/AR with RTL | O | 2 |

@@ -11,6 +11,20 @@
 - Migrations: `docker compose run --rm backend alembic upgrade head` (also run automatically on container start)
 - Backups: `pg_dump` cron to an off-host location (documented in Phase 8)
 
+## Local PostgreSQL
+The owner's native PostgreSQL 17 (Windows service `postgresql-x64-17`, binaries in `E:\PostgreSqlin`)
+is the **local development** database (ADR-014). The Docker stack keeps its own `postgres` container.
+1. `pwsh -File backend/scripts/set-db-password.ps1`: hidden password prompt, which writes `DATABASE_HOST=localhost`,
+   `DATABASE_PORT=5432`, `DATABASE_NAME=Portofoilo`, `DATABASE_USER=postgres` and `DATABASE_PASSWORD`
+   to the git-ignored `backend/.env`.
+2. `cd backend; .venv\Scripts\python -m app.db.provision`: creates `Portofoilo` if it is missing
+   (`ENCODING 'UTF8'`, `LC_COLLATE/LC_CTYPE 'en-US'`, `LOCALE_PROVIDER libc`, `TEMPLATE template0`),
+   then prints owner, encoding and locale and flags any difference from the request. `--check` only reports.
+3. `.venv\Scripts\python -m alembic upgrade head`, then start the API.
+
+Inside Docker, `localhost` is the container itself. To point a container at the host database, use
+`host.docker.internal`. This is not used by default, to avoid two competing production databases.
+
 ## SEO configuration
 - `SITE_URL` (root `.env`, passed to the frontend build as `VITE_SITE_URL`): the public origin, such as
   `https://example.com`. When it is set, the build emits `sitemap.xml` (static routes + every project

@@ -17,7 +17,7 @@ The personal engineering ecosystem of **Mohamed Abdrabou**, Full Stack Developer
 
 ## 1. Project introduction
 MOHAMED.AI is more than a portfolio. It is a full-stack product: a bilingual (English / Arabic, RTL)
-web experience, a FastAPI backend with real data and forms, **NOVA** (a retrieval-grounded AI
+web experience, a FastAPI backend with real data and forms, **MIRA** (a retrieval-grounded AI
 assistant), and a documented, auditable record of how the project was directed and built with AI tools.
 
 ## 2. Vision and objectives
@@ -98,7 +98,7 @@ Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 See [`docs/TECH_STACK.md`](docs/TECH_STACK.md). Every choice is listed with its reason and the
 alternatives considered.
 
-## 10. NOVA AI assistant ⬜
+## 10. MIRA AI assistant ⬜
 A floating, animated assistant that answers from a curated public knowledge base (BM25 retrieval,
 cited sources). It runs through a provider abstraction (Anthropic / OpenAI / offline) and proposes
 allowlisted actions the visitor confirms. See [`docs/AI_ASSISTANT.md`](docs/AI_ASSISTANT.md).
@@ -112,7 +112,7 @@ allowlisted actions the visitor confirms. See [`docs/AI_ASSISTANT.md`](docs/AI_A
 | Portfolio pages + project case studies | ⬜ |
 | Contact / collaboration / feedback API | ⬜ |
 | Engineering, AI Workflow, AI Lab, Playground | ⬜ |
-| NOVA | ⬜ |
+| MIRA | ⬜ |
 | GitHub sync, analytics, admin | ⬜ |
 
 ## 12. Project structure
