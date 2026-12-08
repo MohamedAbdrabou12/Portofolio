@@ -17,6 +17,8 @@ export const routes = [
       { path: 'about', lazy: page(() => import('@/pages/AboutPage')) },
       { path: 'experience', lazy: page(() => import('@/pages/ExperiencePage')) },
       { path: 'stack', lazy: page(() => import('@/pages/StackPage')) },
+      { path: 'contact', lazy: page(() => import('@/pages/ContactPage')) },
+      { path: 'privacy', lazy: page(() => import('@/pages/PrivacyPage')) },
       { path: '*', lazy: page(() => import('@/pages/NotFoundPage')) },
     ],
   },
