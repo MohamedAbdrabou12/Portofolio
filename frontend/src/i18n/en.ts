@@ -2,6 +2,7 @@
 export const en = {
   meta: {
     siteName: 'MOHAMED.AI',
+    ogImageAlt: 'Mohamed Abdrabou, Full Stack Developer in Dubai, UAE: MOHAMED.AI',
     defaultTitle: 'Mohamed Abdrabou | Full Stack Developer',
     defaultDescription:
       'Mohamed Abdrabou: Full Stack Developer (FastAPI, React, TypeScript, PostgreSQL) and AI-assisted software engineer based in Dubai, UAE.',

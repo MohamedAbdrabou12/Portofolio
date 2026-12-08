@@ -6,7 +6,7 @@ export default function NotFoundPage() {
   const { t } = useI18n()
   return (
     <div className="container-page flex min-h-[60vh] flex-col items-start justify-center py-24">
-      <Seo title={t.notFound.title} />
+      <Seo title={t.notFound.title} noindex />
       <meta name="robots" content="noindex" />
       <p className="eyebrow mb-4">
         <span className="text-accent">404</span> / {t.notFound.title}

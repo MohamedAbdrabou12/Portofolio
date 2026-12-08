@@ -26,3 +26,8 @@ Chronological, factual log. Newest entries at the bottom.
   (there is no notification yet), and the privacy policy no longer promises a 12-month retention that the
   code does not enforce.
 - CI docker-stack failed once with "address already in use" on the runner. A re-run passed (a runner flake).
+- **SEO (feat/seo).** Build-time robots.txt/sitemap.xml plugin, generated OG image, JSON-LD, 404 noindex,
+  and the `SITE_URL` build arg through Docker. The new escaping test caught a no-op `'<'` replacement
+  in the JSON-LD serializer (in JS source it is just `<`), which was fixed to emit a literal `<`. Also
+  fixed duplicate Cache-Control headers in nginx, and gave the non-fingerprinted `/assets/img/` a
+  7-day cache instead of 1-year immutable.

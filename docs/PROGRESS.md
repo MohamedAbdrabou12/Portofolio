@@ -4,9 +4,8 @@
 > Last updated: 2026-12-09.
 
 ## Current phase
-**Phase 3: Core portfolio.** Content APIs, all portfolio pages, contact forms and the privacy page are
-done and merged to `main`. The remaining Phase 3 work is SEO (sitemap, robots, JSON-LD, OG image).
-Phase 4 (engineering showcase) follows.
+**Phase 3: Core portfolio.** Complete: content APIs, all portfolio pages, contact forms, the privacy
+page and SEO. Phase 4 (engineering showcase) is next.
 
 ## Completed
 "Pushed" means verified with `git ls-remote`. CI = GitHub Actions run (backend, frontend, docker-stack).
@@ -20,9 +19,18 @@ Phase 4 (engineering showcase) follows.
 | Portfolio pages: home, projects explorer, case studies, about, experience, stack | feat/portfolio-pages | c597a27 | 522414e ✅ | ✅ 48166413528 |
 | Submissions API (rate-limited) + contact/collaboration/feedback forms + privacy page | feat/contact | c7838a9, aa7a7d5 | 0fe3d34 ✅ | ✅ 48168320292 (docker-stack passed on re-run; see Known issues) |
 
-`main` = `0fe3d34`, verified on origin.
+| SEO: robots/sitemap plugin, OG image, JSON-LD, 404 noindex, image cache fix | feat/seo | see `git log` | see `git log --first-parent main` | see Actions for feat/seo |
 
-### Latest verified test results (run locally on feat/contact, 2026-12-09)
+`main` at the time of writing: `ef258d9` (+ the feat/seo merge), verified on origin.
+
+### Latest verified test results (run locally, 2026-12-09)
+- feat/seo: `vitest` **25 passed** (adds SEO tests, including a guard that JSON-LD never contains
+  private fields and that `<` is escaped). Lint, typecheck and build are clean. The build was checked
+  with and without `VITE_SITE_URL`. A real browser check (Playwright) found one canonical per page,
+  JSON-LD `WebSite`+`Person` on `/`, `Person` on `/about`, `noindex` without a canonical on unknown
+  routes, and no console errors.
+
+Earlier, on feat/contact:
 - Backend: `pytest`: **45 passed**. `ruff check` and `ruff format --check` are clean. `mypy` (strict, `app/`) is clean.
 - Frontend: `vitest`: **21 passed**. `eslint`, `tsc --noEmit` and `vite build` are clean. The contact route
   chunk is about 42 KB gzipped and loaded lazily.
@@ -51,12 +59,16 @@ Phase 4 (engineering showcase) follows.
 7. How should you be notified of new contact submissions (email via an SMTP provider, which needs
    credentials, or the admin dashboard only)?
 
+## Environment notes
+- On this Windows machine, run Vitest from a shell whose cwd uses the canonical drive-letter case
+  (`cd "/d/Personal Portofolio Ecosystem/Portofolio/frontend"`). A `d:` vs `D:` mismatch loads two
+  Vitest instances and every suite fails with "failed to find the current suite".
+
 ## Blockers
 - Docker is not installed locally, so container builds are verified in GitHub Actions CI instead.
 
 ## Next steps
-1. `feat/seo`: sitemap.xml, robots.txt, JSON-LD (Person + WebSite), per-page meta audit, OG image.
-2. Phase 4: Engineering page, architecture explorer of this platform, Human-AI workflow page with a
+1. Phase 4: Engineering page, architecture explorer of this platform, Human-AI workflow page with a
    prompt explorer built from `docs/prompts/`, AI Lab, Playground (live API), Insights.
-3. Phase 5: NOVA (knowledge base, retriever, provider abstraction, guardrails, widget).
-4. Re-add analytics and NOVA sections to the privacy policy when those features ship.
+2. Phase 5: NOVA (knowledge base, retriever, provider abstraction, guardrails, widget).
+3. Re-add analytics and NOVA sections to the privacy policy when those features ship.

@@ -73,6 +73,8 @@ jobs:
           curl -fsSk https://localhost/api/v1/projects | grep -q '"slug":"itkan-academy"'
           curl -fsSk https://localhost/ | grep -qi '<div id="root">'
           curl -fsSkI https://localhost/ | grep -qi 'content-security-policy'
+          curl -fsSk https://localhost/robots.txt | grep -q 'Disallow: /api/'
+          curl -fsSkI https://localhost/og.jpg | grep -qi 'content-type: image/jpeg'
       - if: failure()
         run: docker compose logs --no-color
       - if: always()

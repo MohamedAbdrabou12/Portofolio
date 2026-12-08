@@ -17,7 +17,10 @@ services:
       backend: { condition: service_healthy }
 
   frontend:
-    build: { context: ., dockerfile: frontend/Dockerfile }
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args: { VITE_SITE_URL: "${SITE_URL:-}" }
     restart: unless-stopped
 
   backend:
