@@ -1,0 +1,53 @@
+# Reference Inventory
+
+Original reference materials supplied by Mohamed. They are **project inputs**, not website assets.
+
+- **Location:** `../Referances/` (sibling of the repository root, spelled as supplied). It is outside
+  the Git working tree, so originals can never be committed by accident. `.gitignore` also blocks
+  `references/` and `Referances/` in case they are ever moved inside.
+- **Rule:** originals are never modified, renamed, deleted or served. Only optimized, approved
+  derivatives are placed in `frontend/public/assets/`.
+- **Inventory date:** 2026-12-09 (Phase 0).
+
+## Files
+
+| # | File | Type | Purpose | Information provided | Used in | Public? |
+|---|---|---|---|---|---|---|
+| 1 | `Mohamed_Abdrabou_Master_CV_Photo.pdf` | PDF 1.7, 2 pages, 159 KB | Master CV | Identity, title, summary, skills, experience (Itkan freelance, Orange IT support), projects, education, languages, public contacts, photo | `docs/USER_PROFILE.md`, `content/*.json`, NOVA knowledge base | **Yes, as a download.** The owner requested a "Download CV" feature. It contains only approved public contacts (UAE number, email, links) and no private fields. Copied unmodified to `frontend/public/cv/Mohamed_Abdrabou_CV.pdf` |
+| 2 | `Mohamed Abdrabou.png` | PNG 1254×1254 RGB, 1.8 MB | Professional headshot | Visual identity | Hero / About | **Yes** (owner: "use my supplied photo professionally"). Optimized to WebP/AVIF at 3 sizes |
+| 3 | `ITI certificate.png` | PNG 1448×1086 RGB, 1.4 MB | Certificate of completion | ITI "Full Stack Web Development Using Python Track", **Mar 2 – Jul 25, 2025** | About / Education / Credentials | **Yes** (owner: "use the actual uploaded ITI certificate"). Optimized WebP |
+| 4 | `Route Certificate.png` | PNG 1221×864 RGBA, 1.5 MB | Certificate of achievement | Route Academy Frontend Diploma, **10/2023 – 01/2024**, "for Outstanding Performance", dated 30/1/2024 | Education / Credentials | **Yes**, assumed by analogy with the ITI certificate (a public credential). *Owner to confirm.* Optimized WebP |
+| 5 | `info.txt` | Text, 400 B | Contact details | UAE phone/WhatsApp, **Egyptian phone (private)**, email, Microsoft/Teams account (same email), LinkedIn, GitHub, location (Dubai) | `docs/USER_PROFILE.md` | **Partially.** Egyptian number: never. Teams account: not published (same email anyway) |
+
+## External sources inspected (read-only)
+
+| Source | Findings | Used? |
+|---|---|---|
+| `github.com/MohamedAbdrabou12` (18 repos, 12 public) | See the repository classification below | Public metadata only |
+| `https://www.sequenx.com/` | Design/IA reference: numbered sections, two-line headlines with an emphasized second line, process steps, repeated "Let's talk" CTAs, uppercase eyebrow labels | Inspiration only. No branding, text, images or layout copied |
+
+### GitHub repository classification
+
+| Repo | Visibility | Class | Notes |
+|---|---|---|---|
+| Itkan-Academy | public | **Main** | Backend. Mohamed is the top contributor (30 commits) |
+| Itkan-Academy-org | public | Duplicate | Same history as Itkan-Academy. Not featured separately |
+| Itkan-Academy-FE | public | Main (supporting) | Team frontend |
+| Dar-ElRahman-FE | public | **Main** | Angular `^19.1.2` (README boilerplate says 16.2.4; package.json is authoritative). NklTsl (team lead) is the majority contributor |
+| inventory-management-system | public | Supporting (ITI) | Team of 3. Mohamed is the top committer |
+| DBMS-Bash | public | Supporting (ITI) | Co-built with a teammate |
+| CinemaHub | public | Supporting | Live on Netlify |
+| Examination_System | public | Supporting | Live on Netlify, co-developed |
+| E-library | public | **Excluded** | Single-commit mirror of Book Nook. Describes an AI recommendation feature that is *not* Mohamed's work |
+| LUMORA-ELITE-FITNESS | public | **Pending owner decision** | In-progress platform, not in CV. Not featured until confirmed |
+| Portofolio | public | This project | — |
+| Job_Tracker_UAE, wedding, NourPortfolio, Nourhan.B.D, Examination_System_Project, Login_Rejestration_form, My_Portfolio | **private** | Not published | Private repos are never referenced publicly without permission |
+
+## Conflicts
+
+| ID | Topic | Source A | Source B | Resolution used | Status |
+|---|---|---|---|---|---|
+| C1 | ITI training dates | CV: Mar 2025 – Sep 2025 | Certificate: Mar 2 – Jul 25, 2025 | Display **"Mar 2025 – Jul 2025"** (certificate is the primary document) | **Ask owner** |
+| C2 | Route Academy dates | CV: 2023 | Certificate: 10/2023 – 01/2024 | Display **"Oct 2023 – Jan 2024"** | **Ask owner** |
+| C3 | Dar El-Rahman Angular version | README: Angular CLI 16.2.4 | package.json: `^19.1.2`; CV: Angular 19 | Angular 19 | Resolved |
+| C4 | Prompt mentions `references/` | P002: `references/` in project root | Actual: `../Referances/` outside the repo | Use the actual location. It is safer because it is outside the repo | Resolved |
