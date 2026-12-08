@@ -5,6 +5,9 @@ COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY content/ /srv/content/
 COPY frontend/ ./
+# Public site origin (e.g. https://example.com). Empty: no sitemap; URLs use the request origin.
+ARG VITE_SITE_URL=
+ENV VITE_SITE_URL=${VITE_SITE_URL}
 RUN npm run build
 
 FROM nginx:1.29-alpine AS runtime

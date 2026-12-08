@@ -9,6 +9,7 @@ import { formatRange } from '@/features/content/format'
 import { useEducation } from '@/features/content/hooks'
 import profile from '@content/profile.json'
 import { site } from '@/lib/site'
+import { personJsonLd } from '@/lib/structuredData'
 
 export default function AboutPage() {
   const { t, l, locale } = useI18n()
@@ -17,11 +18,21 @@ export default function AboutPage() {
 
   return (
     <>
-      <Seo title={pa.eyebrow} description={pa.intro[0]} path="/about" />
+      <Seo
+        title={pa.eyebrow}
+        description={pa.intro[0]}
+        path="/about"
+        jsonLd={personJsonLd(locale)}
+      />
       <Section className="pt-14 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-start">
           <div>
-            <SectionHeader as="h1" eyebrow={pa.eyebrow} title={pa.title} titleMuted={pa.titleMuted} />
+            <SectionHeader
+              as="h1"
+              eyebrow={pa.eyebrow}
+              title={pa.title}
+              titleMuted={pa.titleMuted}
+            />
             <div className="prose-signal mt-8 grid gap-5 text-base md:text-lg">
               {pa.intro.map((p) => (
                 <p key={p}>{p}</p>
@@ -44,7 +55,9 @@ export default function AboutPage() {
             />
             <div className="p-4">
               <p className="font-display text-lg font-semibold">{l(profile.fullName)}</p>
-              <p className="text-sm text-muted">{l(profile.title)} · {l(profile.location)}</p>
+              <p className="text-sm text-muted">
+                {l(profile.title)} · {l(profile.location)}
+              </p>
             </div>
           </Reveal>
         </div>
@@ -57,7 +70,9 @@ export default function AboutPage() {
             <ol className="mt-6 grid gap-4">
               {pa.approach.map((a, i) => (
                 <li key={a} className="flex gap-4">
-                  <span className="font-mono text-xs text-accent pt-1">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-mono text-xs text-accent pt-1">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   <span className="leading-relaxed text-muted">{a}</span>
                 </li>
               ))}
@@ -65,7 +80,11 @@ export default function AboutPage() {
           </Reveal>
           <Reveal delay={0.05}>
             <div className="card relative h-full overflow-hidden p-6 md:p-8">
-              <div aria-hidden="true" className="absolute -end-20 -top-20 size-56 rounded-full opacity-20 blur-3xl" style={{ background: 'var(--signal)' }} />
+              <div
+                aria-hidden="true"
+                className="absolute -end-20 -top-20 size-56 rounded-full opacity-20 blur-3xl"
+                style={{ background: 'var(--signal)' }}
+              />
               <h2 className="text-2xl font-semibold">{pa.aiTitle}</h2>
               <p className="mt-4 leading-relaxed text-muted">{pa.ai}</p>
             </div>
@@ -74,7 +93,9 @@ export default function AboutPage() {
       </Section>
 
       <Section className="border-t border-line" labelledBy="education">
-        <h2 id="education" className="text-2xl font-semibold">{pa.educationTitle}</h2>
+        <h2 id="education" className="text-2xl font-semibold">
+          {pa.educationTitle}
+        </h2>
         <div className="mt-8 grid gap-6">
           {(data?.data ?? []).map((e) => (
             <Reveal key={e.id}>
@@ -89,7 +110,10 @@ export default function AboutPage() {
                   <ul className="mt-4 grid gap-2">
                     {e.highlights.map((h) => (
                       <li key={h.en} className="flex gap-3 text-sm leading-relaxed text-muted">
-                        <span aria-hidden="true" className="bg-accent mt-2 size-1 shrink-0 rounded-full" />
+                        <span
+                          aria-hidden="true"
+                          className="bg-accent mt-2 size-1 shrink-0 rounded-full"
+                        />
                         {l(h)}
                       </li>
                     ))}

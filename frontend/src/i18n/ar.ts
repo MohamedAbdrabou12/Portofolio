@@ -4,6 +4,7 @@ import type { Dictionary } from './en'
 export const ar: Dictionary = {
   meta: {
     siteName: 'MOHAMED.AI',
+    ogImageAlt: 'محمد عبد ربه، مطوّر Full Stack في دبي، الإمارات: MOHAMED.AI',
     defaultTitle: 'محمد عبد ربه | مطوّر Full Stack',
     defaultDescription:
       'محمد عبد ربه: مطوّر Full Stack ‏(FastAPI وReact وTypeScript وPostgreSQL) ومهندس برمجيات يوظّف الذكاء الاصطناعي، مقيم في دبي، الإمارات.',

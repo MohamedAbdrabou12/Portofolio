@@ -24,7 +24,7 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 - ✅ Home · About · Experience · Stack · Projects (search/filter) · Project detail
 - ✅ Contact (3 forms) + submissions API (rate-limited, anti-spam) + privacy page
 - ✅ CV download (hero, about, contact)
-- ⬜ SEO (sitemap, robots, OG image, JSON-LD); per-page meta already in place
+- ✅ SEO: per-page meta + canonical, robots.txt, sitemap.xml (when a domain is set), OG image, JSON-LD, 404 noindex
 
 ## Phase 4: Engineering showcase
 - ⬜ Engineering workflow page

@@ -104,8 +104,11 @@ retrieved passages, clearly labeled. It never pretends to be an LLM. See `AI_ASS
   I18n (EN/AR, sets `lang` and `dir` on `<html>`), Router.
 - `src/features/*` own their components, hooks and API calls. `src/components` holds design-system
   primitives.
-- SEO: per-route `<title>`/meta (React 19 native metadata hoisting), static `sitemap.xml`,
-  `robots.txt`, Open Graph image, JSON-LD `Person`.
+- SEO: per-route `<title>`/meta/canonical via `<Seo>` (React 19 native metadata hoisting);
+  `noindex` on the 404 page (an SPA serves it with status 200); build-time `robots.txt` and
+  `sitemap.xml` from a small Vite plugin in `vite.config.ts` (sitemap only when `VITE_SITE_URL` is
+  set); static default OG tags in `index.html` for non-JS scrapers; OG image `public/og.jpg`;
+  JSON-LD `WebSite` + `Person` built from verified content only (`src/lib/structuredData.ts`).
 
 ## 7. Data model (initial)
 

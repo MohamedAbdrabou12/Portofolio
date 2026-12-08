@@ -1,11 +1,21 @@
+import { useI18n } from '@/app/providers/i18n'
 import { Seo } from '@/components/Seo'
+import { personJsonLd, websiteJsonLd } from '@/lib/structuredData'
 import { Hero } from '@/features/home/Hero'
-import { Capabilities, CtaBand, ExperienceSnapshot, FeaturedWork, HumanAi, Principles } from '@/features/home/Sections'
+import {
+  Capabilities,
+  CtaBand,
+  ExperienceSnapshot,
+  FeaturedWork,
+  HumanAi,
+  Principles,
+} from '@/features/home/Sections'
 
 export default function HomePage() {
+  const { locale } = useI18n()
   return (
     <>
-      <Seo />
+      <Seo jsonLd={[websiteJsonLd(locale), personJsonLd(locale)]} />
       <Hero />
       <Capabilities />
       <FeaturedWork />
