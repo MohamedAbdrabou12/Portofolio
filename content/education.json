@@ -1,0 +1,51 @@
+{
+  "education": [
+    {
+      "id": "iti",
+      "order": 1,
+      "kind": "training",
+      "program": { "en": "Full Stack Web Development Using Python", "ar": "تطوير الويب المتكامل باستخدام Python" },
+      "institution": { "en": "Information Technology Institute (ITI)", "ar": "معهد تكنولوجيا المعلومات (ITI)" },
+      "location": { "en": "El Faiyum, Egypt · Hybrid", "ar": "الفيوم، مصر · هجين" },
+      "start": "2025-03",
+      "end": "2025-07",
+      "highlights": [
+        { "en": "Intensive full stack training: Python, Django, REST APIs, React, PostgreSQL, Linux and Bash, Git and Docker." },
+        { "en": "Agile teamwork with sprint planning, feature branches, pull requests and code reviews." },
+        { "en": "Generative AI module: AI code assistants, the OpenAI API for chat and image generation in Python, and a retrieval-augmented generation (RAG) application with Django." }
+      ],
+      "certificate": { "image": "/assets/img/cert-iti", "widths": [640, 1280], "width": 1448, "height": 1086 }
+    },
+    {
+      "id": "route",
+      "order": 2,
+      "kind": "training",
+      "program": { "en": "Front-End Development Diploma", "ar": "دبلومة تطوير الواجهات الأمامية" },
+      "institution": { "en": "Route Academy", "ar": "أكاديمية Route" },
+      "location": null,
+      "start": "2023-10",
+      "end": "2024-01",
+      "highlights": [
+        { "en": "HTML5, CSS3, JavaScript and responsive web design." },
+        { "en": "Certificate of Achievement for outstanding performance in the diploma." }
+      ],
+      "certificate": { "image": "/assets/img/cert-route", "widths": [640, 1220], "width": 1221, "height": 864 }
+    },
+    {
+      "id": "helwan",
+      "order": 3,
+      "kind": "degree",
+      "program": { "en": "Bachelor of Business Administration (BBA)", "ar": "بكالوريوس إدارة الأعمال" },
+      "institution": { "en": "Helwan University", "ar": "جامعة حلوان" },
+      "location": { "en": "Egypt", "ar": "مصر" },
+      "start": "2019",
+      "end": "2023",
+      "highlights": [
+        { "en": "Grade: B+." },
+        { "en": "Technical studies (MIS and IT): programming fundamentals (Python, C++), web development, databases and SQL (Microsoft SQL Server), operating systems and networking." },
+        { "en": "Business studies: management, management accounting, business development and sales, and data analysis with Excel and Power BI." }
+      ],
+      "certificate": null
+    }
+  ]
+}

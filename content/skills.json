@@ -1,0 +1,87 @@
+{
+  "categories": [
+    {
+      "id": "backend",
+      "title": { "en": "Backend", "ar": "الواجهات الخلفية" },
+      "summary": { "en": "APIs, data access and business rules in Python.", "ar": "واجهات برمجية ووصول للبيانات وقواعد عمل بلغة Python." },
+      "skills": [
+        { "name": "Python", "usage": { "en": "Primary backend language across Itkan Academy, Book Nook, ITI projects and this platform." } },
+        { "name": "FastAPI", "usage": { "en": "Itkan Academy backend architecture; Book Nook search, filtering and preferences endpoints; this platform's API." } },
+        { "name": "Django", "usage": { "en": "ITI Inventory Management System; ITI RAG application." } },
+        { "name": "SQLAlchemy (async)", "usage": { "en": "Migrated Itkan Academy to async SQLAlchemy with asyncpg." } },
+        { "name": "Alembic", "usage": { "en": "Itkan Academy migrations, including async migration support." } },
+        { "name": "Pydantic", "usage": { "en": "Request and response schemas in FastAPI services." } },
+        { "name": "Celery", "usage": { "en": "Itkan Academy async email notifications (activation, password reset)." } },
+        { "name": "REST APIs", "usage": { "en": "Resource design, pagination and validation in every backend project." } },
+        { "name": "JWT & RBAC", "usage": { "en": "Itkan Academy roles, permissions and role-permission mapping; Dar El-Rahman auth." } },
+        { "name": "Middleware", "usage": { "en": "Itkan Academy branch-level data isolation from JWT claims." } }
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": { "en": "Frontend", "ar": "الواجهات الأمامية" },
+      "summary": { "en": "Typed, validated, accessible interfaces.", "ar": "واجهات مكتوبة بأنواع صارمة ومتحقَّق منها وسهلة الوصول." },
+      "skills": [
+        { "name": "React", "usage": { "en": "Itkan Academy dashboards, Book Nook user journey, Learning Journey auth, CinemaHub." } },
+        { "name": "TypeScript", "usage": { "en": "Itkan Academy, Dar El-Rahman, Book Nook and Learning Journey; this platform." } },
+        { "name": "Angular", "usage": { "en": "Dar El-Rahman (Angular 19): landing page, registration and login." } },
+        { "name": "Tailwind CSS", "usage": { "en": "Styling across Itkan Academy, Dar El-Rahman, Book Nook, Learning Journey and CinemaHub." } },
+        { "name": "TanStack Query", "usage": { "en": "Server state in the Itkan Academy dashboards." } },
+        { "name": "React Hook Form + Zod", "usage": { "en": "Itkan Academy forms; shared Zod schemas in Learning Journey." } },
+        { "name": "Vite", "usage": { "en": "Learning Journey, CinemaHub and this platform." } },
+        { "name": "HTML5 / CSS3 / JavaScript", "usage": { "en": "Online Examination System; Route Academy diploma." } },
+        { "name": "Bootstrap", "usage": { "en": "Part of my front-end toolkit (CV); not used in the projects featured here." } }
+      ]
+    },
+    {
+      "id": "data",
+      "title": { "en": "Data", "ar": "البيانات" },
+      "summary": { "en": "Relational modelling, migrations and caching.", "ar": "نمذجة علائقية وترحيلات وتخزين مؤقت." },
+      "skills": [
+        { "name": "PostgreSQL", "usage": { "en": "Itkan Academy, Book Nook, ITI Inventory Management System." } },
+        { "name": "Data modelling", "usage": { "en": "Itkan Academy users, branches, students, parents, teachers and classes, with many-to-many relationships." } },
+        { "name": "Redis", "usage": { "en": "Celery broker in Itkan Academy; notifications in Dar El-Rahman." } },
+        { "name": "SQL Server", "usage": { "en": "University coursework (MIS)." } }
+      ]
+    },
+    {
+      "id": "devops",
+      "title": { "en": "DevOps & tooling", "ar": "DevOps والأدوات" },
+      "summary": { "en": "Reproducible environments and team workflows.", "ar": "بيئات قابلة لإعادة الإنتاج وسير عمل جماعي." },
+      "skills": [
+        { "name": "Docker & Compose", "usage": { "en": "Dar El-Rahman Docker configuration; Itkan Academy development environment." } },
+        { "name": "Git & GitHub", "usage": { "en": "Feature branches and pull-request reviews in team projects." } },
+        { "name": "Linux & Bash", "usage": { "en": "ITI DBMS in Bash; cross-platform run script for Itkan Academy." } },
+        { "name": "Jira", "usage": { "en": "Ticket-driven delivery on Itkan Academy." } },
+        { "name": "Postman / Swagger (OpenAPI)", "usage": { "en": "API testing and documentation." } }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": { "en": "AI engineering", "ar": "هندسة الذكاء الاصطناعي" },
+      "summary": {
+        "en": "Training plus practice: each item says which.",
+        "ar": "تدريب وممارسة، وكل عنصر يوضّح نوعه."
+      },
+      "skills": [
+        { "name": "OpenAI API", "level": "training", "usage": { "en": "ITI Generative AI module: chat and image generation in Python." } },
+        { "name": "RAG", "level": "training", "usage": { "en": "ITI: built a retrieval-augmented generation app with Django. Also demonstrated by NOVA on this site." } },
+        { "name": "AI coding assistants", "level": "practice", "usage": { "en": "Daily development workflow; this platform was built under my direction with Claude Code." } },
+        { "name": "Prompt & context engineering", "level": "practice", "usage": { "en": "Structured specifications, persistent project context (CLAUDE.md) and an auditable prompt record in this repository." } },
+        { "name": "AI output review", "level": "practice", "usage": { "en": "Reviewing, testing and correcting generated code and content before acceptance." } }
+      ]
+    },
+    {
+      "id": "it",
+      "title": { "en": "IT operations", "ar": "عمليات تقنية المعلومات" },
+      "summary": { "en": "From Orange International Company IT support.", "ar": "من خبرة الدعم الفني في شركة أورانج الدولية." },
+      "skills": [
+        { "name": "Troubleshooting", "usage": { "en": "Hardware, software and connectivity issues for clients." } },
+        { "name": "Networking & IP configuration", "usage": { "en": "Configured IP addresses and network settings for devices." } },
+        { "name": "OS installation", "usage": { "en": "Installed and maintained operating systems and applications." } },
+        { "name": "System monitoring", "usage": { "en": "Monitored systems and networks to catch issues early." } },
+        { "name": "Windows & Linux", "usage": { "en": "Supported both environments." } }
+      ]
+    }
+  ]
+}

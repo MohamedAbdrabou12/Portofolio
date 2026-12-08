@@ -70,6 +70,7 @@ jobs:
       - name: Smoke test through the reverse proxy
         run: |
           curl -fsSk https://localhost/api/health | tee /dev/stderr | grep -q '"status":"ok"'
+          curl -fsSk https://localhost/api/v1/projects | grep -q '"slug":"itkan-academy"'
           curl -fsSk https://localhost/ | grep -qi '<div id="root">'
           curl -fsSkI https://localhost/ | grep -qi 'content-security-policy'
       - if: failure()

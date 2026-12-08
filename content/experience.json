@@ -1,0 +1,49 @@
+{
+  "experience": [
+    {
+      "id": "freelance-itkan",
+      "order": 1,
+      "title": { "en": "Full Stack Developer", "ar": "مطوّر Full Stack" },
+      "org": { "en": "Freelance", "ar": "عمل حر" },
+      "context": {
+        "en": "Client project: Itkan Academy, a multi-branch Quran school management platform",
+        "ar": "مشروع عميل: إتقان أكاديمي، منصة لإدارة مدارس تحفيظ القرآن متعددة الفروع"
+      },
+      "location": { "en": "Remote", "ar": "عن بُعد" },
+      "employment": { "en": "Freelance", "ar": "عمل حر" },
+      "start": "2025-10",
+      "end": null,
+      "projectSlug": "itkan-academy",
+      "highlights": [
+        { "en": "Set up the modular FastAPI backend and migrated it to async SQLAlchemy (asyncpg) on PostgreSQL in a five-developer Agile team." },
+        { "en": "Built RBAC with JWT authentication, login by email or national ID, and token-based password reset." },
+        { "en": "Implemented multi-branch data isolation through custom request middleware driven by JWT claims." },
+        { "en": "Developed the student, teacher and parent modules with approval workflows, soft delete and pagination; contributed to the financial module." },
+        { "en": "Built async email notifications with Celery and Redis." },
+        { "en": "Built React 19 + TypeScript dashboards with TanStack Query, React Hook Form, Zod and Tailwind CSS." },
+        { "en": "Delivered through Jira tickets, Git feature branches and GitHub pull-request reviews." }
+      ],
+      "stack": ["FastAPI", "SQLAlchemy (async)", "PostgreSQL", "Alembic", "Celery", "Redis", "React 19", "TypeScript"]
+    },
+    {
+      "id": "orange-it-support",
+      "order": 2,
+      "title": { "en": "IT Support Specialist", "ar": "أخصائي دعم فني" },
+      "org": { "en": "Orange International Company", "ar": "شركة أورانج الدولية" },
+      "context": null,
+      "location": { "en": "Egypt · On-site", "ar": "مصر · من المقر" },
+      "employment": { "en": "Full-time", "ar": "دوام كامل" },
+      "start": "2023-08",
+      "end": "2023-11",
+      "projectSlug": null,
+      "highlights": [
+        { "en": "Diagnosed and resolved hardware, software and connectivity issues for clients." },
+        { "en": "Configured and managed IP addresses and network settings for computers and devices." },
+        { "en": "Installed, configured and maintained operating systems and software applications." },
+        { "en": "Monitored computer systems and network operations to catch issues early." },
+        { "en": "Worked with the IT team to resolve problems promptly with a customer-focused approach." }
+      ],
+      "stack": ["Windows", "Linux", "Networking", "Troubleshooting"]
+    }
+  ]
+}
