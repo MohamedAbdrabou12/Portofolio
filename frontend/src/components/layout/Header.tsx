@@ -75,7 +75,7 @@ export function Header() {
         scrolled || open ? 'glass border-line' : 'border-transparent',
       )}
     >
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+      <div className="container-page flex h-16 items-center justify-between gap-2">
         <Link to="/" className="flex items-center gap-2.5 rounded-lg" aria-label={t.a11y.home}>
           <LogoMark />
           <Wordmark />
@@ -93,10 +93,10 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <LocaleToggle />
           <ThemeToggle />
-          <ButtonLink to={CTA_ROUTE} size="sm" className="ms-2 hidden sm:inline-flex">
+          <ButtonLink to={CTA_ROUTE} size="sm" className="ms-2 max-sm:hidden">
             {t.actions.letsTalk}
           </ButtonLink>
           {primaryNav.length > 0 && (

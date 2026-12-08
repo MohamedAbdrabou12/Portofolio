@@ -20,8 +20,8 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 - ✅ Motion system (reduced-motion aware), grid background, brand mark
 
 ## Phase 3: Core portfolio
-- ⬜ Content model (`content/*.json`) + content APIs (profile, projects, skills, experience, education)
-- ⬜ Home · About · Experience · Stack · Projects (search/filter) · Project detail
+- ✅ Content model (`content/*.json`) + content APIs (profile, projects, skills, experience, education)
+- ✅ Home · About · Experience · Stack · Projects (search/filter) · Project detail
 - ⬜ Contact (3 forms) + submissions API + privacy page
 - ⬜ CV download, SEO (meta, sitemap, robots, OG, JSON-LD)
 

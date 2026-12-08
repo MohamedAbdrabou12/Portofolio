@@ -28,10 +28,15 @@ window.matchMedia ??= ((query: string) => ({
 window.scrollTo = (() => {}) as typeof window.scrollTo
 HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext
 
-// The footer polls /api/health; keep tests offline and deterministic.
+// Offline, deterministic network: /api/health is up; content endpoints are down (503), which
+// exercises the bundled-content fallback. Individual tests can override with vi.mocked(fetch).
 vi.stubGlobal(
   'fetch',
-  vi.fn(async () => new Response(JSON.stringify({ status: 'ok', version: 'test', database: 'ok' }))),
+  vi.fn(async (input: RequestInfo | URL) =>
+    String(input).endsWith('/health')
+      ? new Response(JSON.stringify({ status: 'ok', version: 'test', database: 'ok' }))
+      : new Response(JSON.stringify({ error: { code: 'unavailable', message: 'down' } }), { status: 503 }),
+  ),
 )
 
 afterEach(() => {
