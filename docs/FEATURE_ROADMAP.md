@@ -22,8 +22,9 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 ## Phase 3: Core portfolio
 - ✅ Content model (`content/*.json`) + content APIs (profile, projects, skills, experience, education)
 - ✅ Home · About · Experience · Stack · Projects (search/filter) · Project detail
-- ⬜ Contact (3 forms) + submissions API + privacy page
-- ⬜ CV download, SEO (meta, sitemap, robots, OG, JSON-LD)
+- ✅ Contact (3 forms) + submissions API (rate-limited, anti-spam) + privacy page
+- ✅ CV download (hero, about, contact)
+- ⬜ SEO (sitemap, robots, OG image, JSON-LD); per-page meta already in place
 
 ## Phase 4: Engineering showcase
 - ⬜ Engineering workflow page
@@ -39,7 +40,7 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 - ⬜ MCP server (read-only tools/resources) demo
 
 ## Phase 6: Backend advanced
-- ⬜ GitHub sync + cache · analytics · admin auth + API + dashboard
+- ⬜ GitHub sync + cache · analytics · admin auth + API + dashboard (incl. submissions inbox, notifications, retention purge)
 
 ## Phase 7: Quality
 - ⬜ Playwright E2E, responsive sweep, a11y, Lighthouse, security review
