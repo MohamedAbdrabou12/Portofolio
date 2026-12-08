@@ -13,6 +13,6 @@ Base path: `/api/v1`. The interactive OpenAPI docs are at `/api/docs` (Swagger U
 
 | Method | Path | Auth | Status | Description |
 |---|---|---|---|---|
-| GET | `/api/health` | — | planned | Liveness + DB check |
+| GET | `/api/health` | — | ✅ | Liveness + DB check. `200 {status:"ok", version, environment, database:"ok", time}` or `503` with `database:"unavailable"` |
 
 (Updated as modules land.)
