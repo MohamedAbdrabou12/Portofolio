@@ -1,0 +1,17 @@
+# Local development services only (run the apps natively with hot reload):
+#   docker compose -f docker-compose.dev.yml up -d
+#   DATABASE_URL=postgresql+asyncpg://mohamed_ai:dev@localhost:5432/mohamed_ai
+name: mohamed-ai-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: mohamed_ai, POSTGRES_PASSWORD: dev, POSTGRES_DB: mohamed_ai }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata_dev:/var/lib/postgresql/data]
+  redis:
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1:6379:6379"]
+
+volumes:
+  pgdata_dev:

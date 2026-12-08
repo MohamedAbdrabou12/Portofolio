@@ -1,0 +1,9 @@
+**/node_modules
+**/.venv
+**/dist
+**/__pycache__
+**/*.db
+**/.env
+.git
+frontend/playwright-report
+frontend/test-results

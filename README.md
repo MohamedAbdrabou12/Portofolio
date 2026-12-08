@@ -107,7 +107,7 @@ allowlisted actions the visitor confirms. See [`docs/AI_ASSISTANT.md`](docs/AI_A
 | Feature | Status |
 |---|---|
 | Documentation, ADRs, prompt record | ✅ |
-| Foundation (backend, frontend, Docker, CI) | ⬜ |
+| Foundation (backend, frontend, Docker, CI) | ✅ |
 | Design system, dark/light, EN/AR RTL | ⬜ |
 | Portfolio pages + project case studies | ⬜ |
 | Contact / collaboration / feedback API | ⬜ |
@@ -132,9 +132,40 @@ See [`docs/ARCHITECTURE.md §7`](docs/ARCHITECTURE.md).
 ## 16. API documentation
 OpenAPI at `/api/docs`. Summary: [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md).
 
-## 17. Docker setup ⬜
-## 18. Local development ⬜
-## 19. Testing and quality assurance ⬜
+## 17. Docker setup
+```bash
+cp .env.example .env          # fill POSTGRES_PASSWORD, JWT_SECRET, IP_HASH_SALT
+docker compose up -d --build  # proxy (Caddy) · frontend (nginx) · backend (FastAPI) · postgres · redis
+curl -k https://localhost/api/health
+```
+Migrations run automatically when the backend container starts (`alembic upgrade head`).
+CI builds and starts the full stack on every push and smoke-tests it through the proxy.
+
+## 18. Local development
+```bash
+# Backend (Python 3.12): SQLite by default, no services needed
+cd backend
+python -m venv .venv && .venv/Scripts/activate      # Windows (use bin/activate on macOS/Linux)
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload                        # http://localhost:8000/api/docs
+
+# Frontend (Node 22)
+cd frontend
+npm install
+npm run dev                                          # http://localhost:5173 (proxies /api → :8000)
+
+# Optional: PostgreSQL + Redis for local work
+docker compose -f docker-compose.dev.yml up -d
+```
+
+## 19. Testing and quality assurance
+| Layer | Command | Tools |
+|---|---|---|
+| Backend | `pytest` · `ruff check .` · `mypy` | pytest, httpx ASGI client, SQLite |
+| Migrations | `alembic upgrade head && alembic downgrade base` (CI, PostgreSQL 17) | Alembic |
+| Frontend | `npm run lint` · `npm run typecheck` · `npm test` · `npm run build` | ESLint, tsc, Vitest, Testing Library |
+| Stack | `docker compose up --wait` + HTTPS smoke test (CI) | Docker, Caddy |
+| E2E | `npm run e2e` | Playwright *(Phase 7)* |
 ## 20. Security and privacy
 See [`docs/SECURITY.md`](docs/SECURITY.md).
 ## 21. Deployment ⬜
