@@ -2,18 +2,25 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.exc import OperationalError, ProgrammingError
 
 from app.core.config import Settings, get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import BodySizeLimitMiddleware, RequestContextMiddleware
+from app.db.seed import seed
 from app.db.session import Database
 from app.modules.health.router import router as health_router
+from app.modules.portfolio.router import router as portfolio_router
+from app.modules.projects.router import router as projects_router
+
+logger = logging.getLogger("app.main")
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -24,6 +31,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         db = Database(settings)
         app.state.db = db
+        if settings.seed_on_startup:
+            try:
+                async with db.sessionmaker() as session:
+                    await seed(session, settings.content_dir)
+            except (OperationalError, ProgrammingError):
+                # Tables missing: migrations have not been applied yet.
+                logger.warning("seed_skipped_run_migrations")
         try:
             yield
         finally:
@@ -60,6 +74,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api = APIRouter(prefix="/api")
     api.include_router(health_router)
     v1 = APIRouter(prefix="/v1")
+    v1.include_router(portfolio_router)
+    v1.include_router(projects_router)
     api.include_router(v1)
     app.include_router(api)
     return app

@@ -1,0 +1,705 @@
+{
+  "projects": [
+    {
+      "slug": "itkan-academy",
+      "order": 1,
+      "featured": true,
+      "category": "main",
+      "kind": "client",
+      "title": {
+        "en": "Itkan Academy",
+        "ar": "إتقان أكاديمي"
+      },
+      "tagline": {
+        "en": "Multi-branch Quran school management platform",
+        "ar": "منصة لإدارة مدارس تحفيظ القرآن متعددة الفروع"
+      },
+      "period": {
+        "start": "2025-10",
+        "end": null
+      },
+      "teamSize": 5,
+      "role": {
+        "en": "Freelance Full Stack Developer: backend architecture, auth/RBAC, data isolation, React dashboards",
+        "ar": "مطوّر Full Stack مستقل: معمارية الواجهة الخلفية، المصادقة والصلاحيات، عزل البيانات، لوحات React"
+      },
+      "summary": {
+        "en": "A platform for academies that run several Quran memorization branches. It manages users, branches, students, parents, teachers and classes, and every user sees only the data of the branches they are assigned to. Built by a five-developer Agile team; I set up the backend architecture and owned authentication, authorization and branch isolation.",
+        "ar": "منصة للأكاديميات التي تدير عدة فروع لتحفيظ القرآن، تُدار فيها بيانات المستخدمين والفروع والطلاب وأولياء الأمور والمعلمين والحلقات، ولا يرى كل مستخدم إلا بيانات الفروع المسندة إليه. بناها فريق Agile من خمسة مطورين، وتوليتُ تأسيس معمارية الواجهة الخلفية والمصادقة والصلاحيات وعزل بيانات الفروع."
+      },
+      "problem": {
+        "en": "Academies with multiple branches need one system where administrators, teachers and parents work with the same records, without any branch being able to read another branch's data, and with account workflows (activation, password reset) that do not block the request cycle.",
+        "ar": "تحتاج الأكاديميات متعددة الفروع إلى نظام واحد يعمل فيه المشرفون والمعلمون وأولياء الأمور على السجلات نفسها، دون أن يطّلع أي فرع على بيانات فرع آخر، مع إجراءات حسابات (التفعيل واستعادة كلمة المرور) لا تُبطئ الطلبات."
+      },
+      "objectives": [
+        {
+          "en": "Modular backend that a five-person team can extend in parallel"
+        },
+        {
+          "en": "Role- and permission-based access control"
+        },
+        {
+          "en": "Strict per-branch data isolation enforced on every request"
+        },
+        {
+          "en": "Asynchronous email notifications"
+        },
+        {
+          "en": "Admin dashboards for student and parent management"
+        }
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy (async)",
+        "asyncpg",
+        "PostgreSQL",
+        "Alembic",
+        "Pydantic",
+        "Celery",
+        "Redis",
+        "Docker Compose",
+        "React 19",
+        "TypeScript",
+        "TanStack Query",
+        "React Hook Form",
+        "Zod",
+        "Tailwind CSS"
+      ],
+      "domains": [
+        "backend",
+        "frontend",
+        "auth",
+        "database"
+      ],
+      "architecture": {
+        "summary": {
+          "en": "Modular FastAPI monolith: each domain module has repository, service and API layers. A request middleware resolves the user and branch scope from the JWT before any handler runs. Celery workers send emails through Redis as the message broker. The React dashboards consume the REST API through TanStack Query.",
+          "ar": "تطبيق FastAPI أحادي معياري: لكل وحدة طبقات مستودع البيانات والخدمات والواجهة البرمجية. تستخرج طبقة وسيطة نطاق المستخدم وفرعه من رمز JWT قبل تنفيذ أي معالج، وترسل عمليات Celery الرسائل عبر Redis كوسيط رسائل، وتستهلك لوحات React الواجهة البرمجية عبر TanStack Query."
+        },
+        "layers": [
+          {
+            "name": "Client",
+            "items": [
+              "React 19 + TypeScript dashboards",
+              "TanStack Query",
+              "React Hook Form + Zod"
+            ]
+          },
+          {
+            "name": "API",
+            "items": [
+              "FastAPI routers",
+              "JWT auth",
+              "Branch-scope middleware",
+              "RBAC dependencies"
+            ]
+          },
+          {
+            "name": "Domain",
+            "items": [
+              "Services",
+              "Repositories",
+              "Pydantic schemas"
+            ]
+          },
+          {
+            "name": "Data",
+            "items": [
+              "PostgreSQL (asyncpg)",
+              "Async SQLAlchemy",
+              "Alembic migrations"
+            ]
+          },
+          {
+            "name": "Async",
+            "items": [
+              "Celery workers",
+              "Redis broker",
+              "HTML email templates"
+            ]
+          }
+        ]
+      },
+      "contributions": [
+        {
+          "en": "Set up the modular FastAPI project structure and migrated it to async SQLAlchemy (asyncpg) on PostgreSQL."
+        },
+        {
+          "en": "Designed data models and Alembic migrations, including async migration support, for users, branches, students, parents, teachers and classes, with many-to-many user–branch and student–class relationships."
+        },
+        {
+          "en": "Built the RBAC system (roles, permissions, role-permission mapping) with JWT authentication, login by email or national ID, and token-based forgot/reset-password workflows."
+        },
+        {
+          "en": "Implemented multi-branch data isolation through custom request middleware that reads the user and branch from the JWT, so each user can access only the data of their assigned branches."
+        },
+        {
+          "en": "Developed the student, teacher and parent modules (repository, service and API layers) with approval workflows, soft delete, parent–child linking rules and pagination; contributed to the financial module."
+        },
+        {
+          "en": "Built asynchronous email notifications (account activation, password reset) using Celery with Redis as the message broker and HTML templates."
+        },
+        {
+          "en": "Wrote the setup documentation and a cross-platform run script covering PostgreSQL, Redis and the Celery worker; worked with Docker Compose in development."
+        },
+        {
+          "en": "Built React 19 + TypeScript dashboards for student and parent management (full CRUD) and the authentication pages using TanStack Query, React Hook Form, Zod and Tailwind CSS."
+        }
+      ],
+      "teamContext": {
+        "en": "Five-developer Agile team working through Jira tickets, Git feature branches and GitHub pull-request reviews. Other modules (for example attendance, exams, evaluations and reports) were developed by the wider team.",
+        "ar": "فريق Agile من خمسة مطورين يعمل عبر تذاكر Jira وفروع Git ومراجعات طلبات الدمج على GitHub. طوّر بقية الفريق وحدات أخرى مثل الحضور والاختبارات والتقييمات والتقارير."
+      },
+      "engineering": [
+        {
+          "title": {
+            "en": "Branch isolation as middleware, not per-query discipline"
+          },
+          "body": {
+            "en": "Relying on every developer to remember a branch filter in every query does not scale across a team. Resolving the user's branch scope once per request, from the JWT, gives every module the same guarantee."
+          }
+        },
+        {
+          "title": {
+            "en": "Async end to end"
+          },
+          "body": {
+            "en": "Moving the data layer to async SQLAlchemy with asyncpg keeps FastAPI's event loop free. It also meant migrations needed async support in Alembic, which was added to the project setup."
+          }
+        },
+        {
+          "title": {
+            "en": "Email off the request path"
+          },
+          "body": {
+            "en": "Activation and reset emails are queued to Celery workers through Redis, so a slow mail provider never slows down a login or registration request."
+          }
+        },
+        {
+          "title": {
+            "en": "Soft delete and approval workflows"
+          },
+          "body": {
+            "en": "School records are referenced by other records and need an audit trail, so deletions are soft and sensitive changes go through approval states instead of being applied directly."
+          }
+        }
+      ],
+      "links": {
+        "repo": {
+          "url": "https://github.com/MohamedAbdrabou12/Itkan-Academy",
+          "label": {
+            "en": "Backend repository (public snapshot)"
+          }
+        },
+        "frontendRepo": {
+          "url": "https://github.com/MohamedAbdrabou12/Itkan-Academy-FE",
+          "label": {
+            "en": "Frontend repository"
+          }
+        }
+      },
+      "evidence": {
+        "en": "The public backend repository history shows my commits for the multi-module FastAPI structure, the async refactor, the async Alembic helper, the model setup, the roles-and-permissions system and the cross-platform run script."
+      },
+      "caseStudy": true
+    },
+    {
+      "slug": "dar-el-rahman",
+      "order": 2,
+      "featured": true,
+      "category": "main",
+      "kind": "team",
+      "title": {
+        "en": "Dar El-Rahman",
+        "ar": "دار الرحمن"
+      },
+      "tagline": {
+        "en": "Quran school management platform",
+        "ar": "منصة لإدارة مدارس تحفيظ القرآن"
+      },
+      "period": null,
+      "teamSize": 3,
+      "role": {
+        "en": "Full Stack Developer: architecture, data model, auth, Docker, Redis, Angular auth flows",
+        "ar": "مطوّر Full Stack: المعمارية، نموذج البيانات، المصادقة، Docker، Redis، شاشات الدخول في Angular"
+      },
+      "summary": {
+        "en": "An interactive platform for running Quran schools, built by a team of three. I worked on it from its initial architecture: project structure, data models, database design, migrations, middleware, branch management, and authentication and authorization, plus Docker, Redis-backed notifications and the Angular login and registration flows.",
+        "ar": "منصة تفاعلية لإدارة مدارس تحفيظ القرآن بناها فريق من ثلاثة مطورين. عملتُ عليها منذ المعمارية الأولى: هيكل المشروع ونماذج البيانات وتصميم قاعدة البيانات والترحيلات والطبقات الوسيطة وإدارة الفروع والمصادقة والصلاحيات، إضافة إلى Docker وإشعارات Redis وشاشات الدخول والتسجيل في Angular."
+      },
+      "problem": {
+        "en": "Quran schools need a central place to manage branches and users with proper access control, and a clear, modern sign-up and login experience for their community.",
+        "ar": "تحتاج مدارس التحفيظ إلى مكان مركزي لإدارة الفروع والمستخدمين بصلاحيات واضحة، وتجربة تسجيل ودخول حديثة وسهلة."
+      },
+      "objectives": [
+        {
+          "en": "Solid initial architecture and data model"
+        },
+        {
+          "en": "Branch management with authentication and authorization"
+        },
+        {
+          "en": "Containerized environment and notification support"
+        },
+        {
+          "en": "Modern, consistent auth UI"
+        }
+      ],
+      "stack": [
+        "Angular 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Docker",
+        "Redis"
+      ],
+      "domains": [
+        "backend",
+        "frontend",
+        "auth",
+        "database",
+        "devops"
+      ],
+      "architecture": null,
+      "contributions": [
+        {
+          "en": "Worked on the platform from its initial architecture: project structure, data models, database design, schemas and migrations."
+        },
+        {
+          "en": "Implemented middleware, branch management, and authentication and authorization."
+        },
+        {
+          "en": "Configured Docker and integrated Redis to support push notifications."
+        },
+        {
+          "en": "Implemented password-reset emails."
+        },
+        {
+          "en": "Built Angular front-end features, including the landing page and redesigned registration and login flows with Tailwind CSS and shared toast notifications."
+        }
+      ],
+      "teamContext": {
+        "en": "Team of three. The frontend repository is hosted on my GitHub account; the team lead (GitHub: NklTsl) is its largest contributor.",
+        "ar": "فريق من ثلاثة مطورين. مستودع الواجهة الأمامية مستضاف على حسابي في GitHub، وأكبر المساهمين فيه هو قائد الفريق (NklTsl على GitHub)."
+      },
+      "engineering": [],
+      "links": {
+        "repo": {
+          "url": "https://github.com/MohamedAbdrabou12/Dar-ElRahman-FE",
+          "label": {
+            "en": "Frontend repository"
+          }
+        }
+      },
+      "evidence": null,
+      "caseStudy": false
+    },
+    {
+      "slug": "book-nook",
+      "order": 3,
+      "featured": true,
+      "category": "main",
+      "kind": "team",
+      "title": {
+        "en": "Book Nook",
+        "ar": "بوك نوك"
+      },
+      "tagline": {
+        "en": "Online library and e-commerce platform",
+        "ar": "مكتبة إلكترونية ومنصة تجارة إلكترونية"
+      },
+      "period": {
+        "start": "2025-07",
+        "end": "2025-08"
+      },
+      "teamSize": 6,
+      "role": {
+        "en": "Full Stack Developer: user-facing React pages and FastAPI search, filtering and preferences endpoints",
+        "ar": "مطوّر Full Stack: صفحات React الموجّهة للمستخدم وواجهات FastAPI للبحث والتصفية والتفضيلات"
+      },
+      "summary": {
+        "en": "A platform where users borrow and buy books, built by a team of six. I built most of the user-facing React and TypeScript journey, from landing and registration to cart and checkout, and FastAPI endpoints for book search, filtering, logout and user-interest preferences.",
+        "ar": "منصة لاستعارة الكتب وشرائها بناها فريق من ستة مطورين. بنيتُ معظم رحلة المستخدم في React وTypeScript، من الصفحة الرئيسية والتسجيل حتى السلة وإتمام الطلب، إضافة إلى واجهات FastAPI للبحث في الكتب وتصفيتها وتسجيل الخروج وتفضيلات اهتمامات المستخدم."
+      },
+      "problem": {
+        "en": "Readers need one place to discover books and then either borrow or purchase them, with a smooth account and checkout flow.",
+        "ar": "يحتاج القرّاء إلى مكان واحد لاكتشاف الكتب ثم استعارتها أو شرائها، بتجربة حساب ودفع سلسة."
+      },
+      "objectives": [
+        {
+          "en": "Complete user journey from sign-up to checkout"
+        },
+        {
+          "en": "Fast search and filtering"
+        },
+        {
+          "en": "Personalization through user interests"
+        }
+      ],
+      "stack": [
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Tailwind CSS"
+      ],
+      "domains": [
+        "frontend",
+        "backend",
+        "auth"
+      ],
+      "architecture": null,
+      "contributions": [
+        {
+          "en": "Built the user-facing React + TypeScript pages: landing, registration, login, email verification, book details, borrowing, purchasing, cart and checkout."
+        },
+        {
+          "en": "Built reusable navbar, footer and theme-toggle components."
+        },
+        {
+          "en": "Developed FastAPI endpoints for book search and filtering, user logout and user-interest preferences."
+        },
+        {
+          "en": "Built the interest-selection page."
+        }
+      ],
+      "teamContext": {
+        "en": "Team of six. The repository belongs to a teammate (github.com/Naira98). Features outside the list above, including the AI-based book recommendations, were built by other team members.",
+        "ar": "فريق من ستة مطورين. المستودع مملوك لزميلة في الفريق (github.com/Naira98). الميزات غير المذكورة أعلاه، ومنها توصيات الكتب بالذكاء الاصطناعي، نفّذها أعضاء آخرون في الفريق."
+      },
+      "engineering": [],
+      "links": {
+        "repo": {
+          "url": "https://github.com/Naira98/Book-Nook",
+          "label": {
+            "en": "Team repository (Naira98)"
+          }
+        }
+      },
+      "evidence": null,
+      "caseStudy": false
+    },
+    {
+      "slug": "learning-journey",
+      "order": 4,
+      "featured": true,
+      "category": "main",
+      "kind": "team",
+      "title": {
+        "en": "Learning Journey",
+        "ar": "رحلة التعلّم"
+      },
+      "tagline": {
+        "en": "Arabic e-learning platform",
+        "ar": "منصة تعليم إلكتروني عربية"
+      },
+      "period": {
+        "start": "2025-09",
+        "end": "2025-10"
+      },
+      "teamSize": 6,
+      "role": {
+        "en": "Front-End Developer: authentication flows",
+        "ar": "مطوّر واجهات أمامية: مسارات المصادقة"
+      },
+      "summary": {
+        "en": "An Arabic-first e-learning platform with two front ends, built by a team of six. I built the registration and login flows for both front ends, with form validation, an authentication service layer, shared Zod schemas, dark mode and Arabic labels.",
+        "ar": "منصة تعليم إلكتروني عربية بواجهتين أماميتين بناها فريق من ستة مطورين. بنيتُ مسارات التسجيل وتسجيل الدخول للواجهتين، مع التحقق من النماذج وطبقة خدمات المصادقة ومخططات Zod مشتركة والوضع الداكن والتسميات العربية."
+      },
+      "problem": {
+        "en": "Two separate front ends had to share identical, reliable validation and authentication behaviour in an Arabic (RTL) interface.",
+        "ar": "كان على واجهتين منفصلتين مشاركة سلوك موحّد وموثوق في التحقق والمصادقة ضمن واجهة عربية من اليمين إلى اليسار."
+      },
+      "objectives": [
+        {
+          "en": "One validation source shared by both front ends"
+        },
+        {
+          "en": "Clean separation between UI and auth API calls"
+        },
+        {
+          "en": "Arabic labels and dark mode"
+        }
+      ],
+      "stack": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Zod"
+      ],
+      "domains": [
+        "frontend",
+        "auth"
+      ],
+      "architecture": null,
+      "contributions": [
+        {
+          "en": "Built the registration and login flows for both of the platform's front ends."
+        },
+        {
+          "en": "Implemented form validation with shared Zod schemas."
+        },
+        {
+          "en": "Built an authentication service layer separating API calls from UI components."
+        },
+        {
+          "en": "Added dark mode and Arabic labels."
+        }
+      ],
+      "teamContext": {
+        "en": "Team of six; repository owned by a teammate (github.com/AbdalhameedAhmed).",
+        "ar": "فريق من ستة مطورين، والمستودع مملوك لزميل في الفريق (github.com/AbdalhameedAhmed)."
+      },
+      "engineering": [],
+      "links": {
+        "repo": {
+          "url": "https://github.com/AbdalhameedAhmed/learning-journey",
+          "label": {
+            "en": "Team repository (AbdalhameedAhmed)"
+          }
+        }
+      },
+      "evidence": null,
+      "caseStudy": false
+    },
+    {
+      "slug": "cinemahub",
+      "order": 5,
+      "featured": false,
+      "category": "supporting",
+      "kind": "personal",
+      "title": {
+        "en": "CinemaHub",
+        "ar": "سينما هب"
+      },
+      "tagline": {
+        "en": "Movie discovery web app",
+        "ar": "تطبيق ويب لاكتشاف الأفلام"
+      },
+      "period": null,
+      "teamSize": null,
+      "role": {
+        "en": "Developer",
+        "ar": "مطوّر"
+      },
+      "summary": {
+        "en": "A responsive movie discovery app with categories, watchlists and dark/light themes, built with React, Vite and Tailwind CSS and deployed on Netlify.",
+        "ar": "تطبيق متجاوب لاكتشاف الأفلام يضم التصنيفات وقوائم المشاهدة والوضعين الداكن والفاتح، مبني بـ React وVite وTailwind CSS ومنشور على Netlify."
+      },
+      "problem": null,
+      "objectives": [],
+      "stack": [
+        "React",
+        "Vite",
+        "Tailwind CSS"
+      ],
+      "domains": [
+        "frontend"
+      ],
+      "architecture": null,
+      "contributions": [
+        {
+          "en": "Movie discovery with categories and pagination."
+        },
+        {
+          "en": "Watchlists."
+        },
+        {
+          "en": "Dark and light themes."
+        }
+      ],
+      "teamContext": null,
+      "engineering": [],
+      "links": {
+        "repo": {
+          "url": "https://github.com/MohamedAbdrabou12/CinemaHub",
+          "label": {
+            "en": "Repository"
+          }
+        },
+        "live": "https://mohamed-cinemahub.netlify.app"
+      },
+      "evidence": null,
+      "caseStudy": false
+    },
+    {
+      "slug": "online-examination-system",
+      "order": 6,
+      "featured": false,
+      "category": "supporting",
+      "kind": "team",
+      "title": {
+        "en": "Online Examination System",
+        "ar": "نظام الاختبارات الإلكترونية"
+      },
+      "tagline": {
+        "en": "Timed exams with instant results",
+        "ar": "اختبارات موقوتة بنتائج فورية"
+      },
+      "period": null,
+      "teamSize": null,
+      "role": {
+        "en": "Co-developer",
+        "ar": "مطوّر مشارك"
+      },
+      "summary": {
+        "en": "A co-developed exam web app with timed examinations, question marking for review and instant results, built with plain HTML5, CSS3 and JavaScript.",
+        "ar": "تطبيق اختبارات طُوّر بالمشاركة، يقدّم اختبارات موقوتة وتمييز الأسئلة للمراجعة ونتائج فورية، مبني بـ HTML5 وCSS3 وJavaScript."
+      },
+      "problem": null,
+      "objectives": [],
+      "stack": [
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "domains": [
+        "frontend"
+      ],
+      "architecture": null,
+      "contributions": [
+        {
+          "en": "Timed examinations."
+        },
+        {
+          "en": "Marking questions for later review."
+        },
+        {
+          "en": "Instant results on submission."
+        }
+      ],
+      "teamContext": {
+        "en": "Co-developed.",
+        "ar": "طُوّر بالمشاركة."
+      },
+      "engineering": [],
+      "links": {
+        "repo": {
+          "url": "https://github.com/MohamedAbdrabou12/Examination_System",
+          "label": {
+            "en": "Repository"
+          }
+        },
+        "live": "https://examysystem.netlify.app"
+      },
+      "evidence": null,
+      "caseStudy": false
+    },
+    {
+      "slug": "inventory-management-system",
+      "order": 7,
+      "featured": false,
+      "category": "training",
+      "kind": "training",
+      "title": {
+        "en": "Inventory Management System",
+        "ar": "نظام إدارة المخزون"
+      },
+      "tagline": {
+        "en": "ITI team project for a warehouse supplying supermarkets",
+        "ar": "مشروع فريق في ITI لمستودع يورّد للمتاجر"
+      },
+      "period": null,
+      "teamSize": 3,
+      "role": {
+        "en": "Developer: products module and deployment",
+        "ar": "مطوّر: وحدة المنتجات والنشر"
+      },
+      "summary": {
+        "en": "A Django + PostgreSQL system, co-developed in a team of three during ITI training, that tracks shipments from factories and orders to supermarkets, with manager approvals, role-based access and low-stock alerts. I built the products module and deployed the application to PythonAnywhere.",
+        "ar": "نظام مبني بـ Django وPostgreSQL طُوّر ضمن فريق من ثلاثة أثناء التدريب في ITI، يتتبّع الشحنات الواردة من المصانع والطلبات الصادرة للمتاجر، مع موافقات المدير والصلاحيات حسب الدور وتنبيهات انخفاض المخزون. بنيتُ وحدة المنتجات ونشرتُ التطبيق على PythonAnywhere."
+      },
+      "problem": null,
+      "objectives": [],
+      "stack": [
+        "Django",
+        "PostgreSQL",
+        "Tailwind CSS"
+      ],
+      "domains": [
+        "backend",
+        "frontend"
+      ],
+      "architecture": null,
+      "contributions": [
+        {
+          "en": "Built the products module (full CRUD) with a Tailwind CSS UI."
+        },
+        {
+          "en": "Deployed the application to PythonAnywhere."
+        }
+      ],
+      "teamContext": {
+        "en": "Team of three (ITI).",
+        "ar": "فريق من ثلاثة (ITI)."
+      },
+      "engineering": [],
+      "links": {
+        "repo": {
+          "url": "https://github.com/MohamedAbdrabou12/inventory-management-system",
+          "label": {
+            "en": "Repository"
+          }
+        }
+      },
+      "evidence": null,
+      "caseStudy": false
+    },
+    {
+      "slug": "dbms-bash",
+      "order": 8,
+      "featured": false,
+      "category": "training",
+      "kind": "training",
+      "title": {
+        "en": "DBMS in Bash",
+        "ar": "نظام قواعد بيانات بلغة Bash"
+      },
+      "tagline": {
+        "en": "SQL-like database engine on the Linux file system",
+        "ar": "محرك قواعد بيانات شبيه بـ SQL على نظام ملفات Linux"
+      },
+      "period": null,
+      "teamSize": 2,
+      "role": {
+        "en": "Co-developer",
+        "ar": "مطوّر مشارك"
+      },
+      "summary": {
+        "en": "A command-line database management system written in Bash with a teammate during ITI training. It supports SQL-like database, table and query operations stored on the Linux file system.",
+        "ar": "نظام إدارة قواعد بيانات بسطر الأوامر مكتوب بلغة Bash مع زميل أثناء التدريب في ITI، يدعم عمليات شبيهة بـ SQL على قواعد البيانات والجداول والاستعلامات المخزّنة في نظام ملفات Linux."
+      },
+      "problem": null,
+      "objectives": [],
+      "stack": [
+        "Bash",
+        "Linux"
+      ],
+      "domains": [
+        "devops"
+      ],
+      "architecture": null,
+      "contributions": [
+        {
+          "en": "Co-built database, table and query operations in Bash."
+        }
+      ],
+      "teamContext": {
+        "en": "Built with a teammate (ITI).",
+        "ar": "بُني مع زميل (ITI)."
+      },
+      "engineering": [],
+      "links": {
+        "repo": {
+          "url": "https://github.com/MohamedAbdrabou12/DBMS-Bash",
+          "label": {
+            "en": "Repository"
+          }
+        }
+      },
+      "evidence": null,
+      "caseStudy": false
+    }
+  ]
+}
