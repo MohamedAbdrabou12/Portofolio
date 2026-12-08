@@ -29,7 +29,11 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn('font-display text-[0.95rem] font-semibold tracking-tight', className)} dir="ltr">
+    <span
+      className={cn('text-[0.95rem] font-semibold tracking-tight whitespace-nowrap', className)}
+      style={{ fontFamily: "'Space Grotesk Variable', ui-sans-serif, sans-serif" }}
+      dir="ltr"
+    >
       MOHAMED<span className="text-signal-gradient">.AI</span>
     </span>
   )

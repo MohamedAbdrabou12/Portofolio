@@ -24,7 +24,7 @@ export function LocaleToggle() {
     <button
       type="button"
       onClick={() => setLocale(next)}
-      className={iconBtn + ' w-auto gap-1.5 px-3 font-mono text-xs'}
+      className={iconBtn + ' w-auto gap-1 px-2.5 font-mono text-xs'}
       aria-label={t.a11y.switchLanguage}
       title={t.a11y.switchLanguage}
       lang={next}

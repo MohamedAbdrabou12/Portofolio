@@ -6,10 +6,21 @@ export interface NavItem {
 }
 
 /** Header navigation. Only routes that exist are listed, so there are no dead links. */
-export const primaryNav: NavItem[] = []
+export const primaryNav: NavItem[] = [
+  { to: '/projects', key: 'projects' },
+  { to: '/stack', key: 'stack' },
+  { to: '/experience', key: 'experience' },
+  { to: '/about', key: 'about' },
+]
 
 /** Footer navigation (secondary pages). */
-export const footerNav: NavItem[] = [{ to: '/', key: 'home' }]
+export const footerNav: NavItem[] = [
+  { to: '/', key: 'home' },
+  { to: '/projects', key: 'projects' },
+  { to: '/stack', key: 'stack' },
+  { to: '/experience', key: 'experience' },
+  { to: '/about', key: 'about' },
+]
 
 /** Target of the persistent "Let's talk" call to action. */
 export const CTA_ROUTE = '/contact'

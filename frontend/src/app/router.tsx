@@ -12,6 +12,11 @@ export const routes = [
     errorElement: <RouteError />,
     children: [
       { index: true, lazy: page(() => import('@/pages/HomePage')) },
+      { path: 'projects', lazy: page(() => import('@/pages/ProjectsPage')) },
+      { path: 'projects/:slug', lazy: page(() => import('@/pages/ProjectDetailPage')) },
+      { path: 'about', lazy: page(() => import('@/pages/AboutPage')) },
+      { path: 'experience', lazy: page(() => import('@/pages/ExperiencePage')) },
+      { path: 'stack', lazy: page(() => import('@/pages/StackPage')) },
       { path: '*', lazy: page(() => import('@/pages/NotFoundPage')) },
     ],
   },
