@@ -9,6 +9,8 @@
 ## Planned procedures
 - `docker compose up -d --build`
 - Migrations: `docker compose run --rm backend alembic upgrade head` (also run automatically on container start)
+- Content: the entrypoint runs `python -m app.db.seed --sync` once before the workers start, so `content/*.json`
+  changes reach the database on every deploy and workers never race to seed a fresh database
 - Backups: `pg_dump` cron to an off-host location (documented in Phase 8)
 
 ## Local PostgreSQL

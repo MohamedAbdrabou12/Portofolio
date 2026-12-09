@@ -70,3 +70,8 @@ Chronological, factual log. Newest entries at the bottom.
   "Formal training" only, and RAG, LLM integration and tool calling "Being built here" until MIRA ships.
   It reuses the 10-step loop and real course corrections from `/ai-workflow`. Tests pin these limits so a
   later edit cannot quietly inflate a claim. The original CV is untouched; no generated CV was created.
+- **CI found a real race.** The docker-stack job failed twice: first on a runner that already held port 443
+  (fixed with configurable host ports, 8080/8443 in CI), then with an unhealthy backend. The logs showed two
+  uvicorn workers seeding a fresh database at once and one dying on a unique-key violation. Seeding now
+  runs once in the entrypoint (`--sync`, so content changes reach deployed databases, which the old
+  insert-only seed never did), and the startup hook tolerates a concurrent seed. A regression test covers it.

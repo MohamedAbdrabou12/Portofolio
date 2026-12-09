@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy.exc import OperationalError, ProgrammingError
+from sqlalchemy.exc import IntegrityError, OperationalError, ProgrammingError
 
 from app.core.config import Settings, get_settings
 from app.core.errors import register_exception_handlers
@@ -39,6 +39,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             try:
                 async with db.sessionmaker() as session:
                     await seed(session, settings.content_dir)
+            except IntegrityError:
+                # Another worker seeded the same rows at the same moment; theirs won.
+                logger.info("seed_skipped_concurrent_worker")
             except (OperationalError, ProgrammingError):
                 # Tables missing: migrations have not been applied yet.
                 logger.warning("seed_skipped_run_migrations")
