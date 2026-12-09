@@ -31,3 +31,12 @@ Chronological, factual log. Newest entries at the bottom.
   in the JSON-LD serializer (in JS source it is just `<`), which was fixed to emit a literal `<`. Also
   fixed duplicate Cache-Control headers in nginx, and gave the non-fingerprinted `/assets/img/` a
   7-day cache instead of 1-year immutable.
+- **P003 received.** Stored verbatim. Environment verified: gh is authenticated; PostgreSQL 17.4 is
+  running, but scram auth needs the owner's password (a hidden-input setup script was added); there is
+  no Docker and no browser MCP. Merged branches were deleted after an ancestry check. PR #1 was
+  squash-merged.
+- **Phase 4 (feat/engineering-showcase).** `/engineering` has an architecture explorer (data model
+  of the real repo; a test fails if any linked file disappears). `/ai-workflow` has roles, the 10-step loop
+  and a verbatim prompt explorer (bundled via a `@docs` alias with `?raw`, plus a safe mini markdown
+  renderer). Nav: Stack moved to the footer to fit Engineering and AI Workflow at 1024 px (verified,
+  no overflow in EN/AR). The prompt texts were checked for private data before publishing.

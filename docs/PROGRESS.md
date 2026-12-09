@@ -37,6 +37,9 @@ final engineering and deployment.
 | Progress checkpoint docs | docs/progress-contact | 2c11c50 | ef258d9 ✅ | n/a (docs) |
 | SEO: robots/sitemap plugin, OG image, JSON-LD, 404 noindex, image cache fix | feat/seo | f3c39e2 | 8d87646 ✅ | ✅ 48171235587 |
 
+| P003 record, DB wiring, NOVA → MIRA | PR #1 (docs/p003-directives) | squash | 36cfd6e ✅ | ✅ backend, frontend, docker-stack |
+| Phase 4: `/engineering` architecture explorer + `/ai-workflow` prompt explorer | PR (feat/engineering-showcase) | squash | see `git log` | see PR checks |
+
 From P003 onward, features merge through squash-merged PRs (ADR-013). Merged branches have been
 deleted from origin after an ancestry check (only `main` remains).
 
@@ -87,9 +90,7 @@ Earlier, on feat/contact:
 - The local PostgreSQL password is required for the real-database verification (owner action above).
 
 ## Next steps
-1. Phase 4: architecture explorer of this platform, Human-AI collaboration page with a prompt
-   explorer built from `docs/prompts/`, workflow diagrams.
-2. Contact: notification outbox + email providers; admin auth, API and `/admin` dashboard.
-3. Portfolio: AI-assisted engineering profile section, LUMORA case study, richer project cards.
-4. MIRA (Phase 5), then quality, security and deployment.
-5. Re-add analytics and MIRA sections to the privacy policy when those features ship.
+1. Contact: notification outbox + email providers; admin auth, API and `/admin` dashboard.
+2. Portfolio: AI-assisted engineering profile section, LUMORA case study, richer project cards.
+3. MIRA (Phase 5), then quality, security and deployment.
+4. Re-add analytics and MIRA sections to the privacy policy when those features ship.

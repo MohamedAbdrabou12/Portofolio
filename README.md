@@ -108,12 +108,16 @@ allowlisted actions the visitor confirms. See [`docs/AI_ASSISTANT.md`](docs/AI_A
 |---|---|
 | Documentation, ADRs, prompt record | ✅ |
 | Foundation (backend, frontend, Docker, CI) | ✅ |
-| Design system, dark/light, EN/AR RTL | ⬜ |
-| Portfolio pages + project case studies | ⬜ |
-| Contact / collaboration / feedback API | ⬜ |
-| Engineering, AI Workflow, AI Lab, Playground | ⬜ |
+| Design system, dark/light, EN/AR RTL | ✅ |
+| Portfolio pages + project case studies | ✅ |
+| Contact / collaboration / feedback forms + API (rate-limited) | ✅ |
+| SEO (meta, sitemap, robots, OG image, JSON-LD) | ✅ |
+| Engineering page: interactive architecture explorer | ✅ |
+| AI Workflow page: roles, loop, verbatim prompt explorer | ✅ |
+| Email notifications + admin dashboard | ⬜ |
+| AI Lab, Playground | ⬜ |
 | MIRA | ⬜ |
-| GitHub sync, analytics, admin | ⬜ |
+| GitHub sync, analytics | ⬜ |
 
 ## 12. Project structure
 See [`CLAUDE.md §3`](CLAUDE.md).

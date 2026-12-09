@@ -8,7 +8,8 @@ export interface NavItem {
 /** Header navigation. Only routes that exist are listed, so there are no dead links. */
 export const primaryNav: NavItem[] = [
   { to: '/projects', key: 'projects' },
-  { to: '/stack', key: 'stack' },
+  { to: '/engineering', key: 'engineering' },
+  { to: '/ai-workflow', key: 'aiWorkflow' },
   { to: '/experience', key: 'experience' },
   { to: '/about', key: 'about' },
   { to: '/contact', key: 'contact' },
@@ -18,6 +19,8 @@ export const primaryNav: NavItem[] = [
 export const footerNav: NavItem[] = [
   { to: '/', key: 'home' },
   { to: '/projects', key: 'projects' },
+  { to: '/engineering', key: 'engineering' },
+  { to: '/ai-workflow', key: 'aiWorkflow' },
   { to: '/stack', key: 'stack' },
   { to: '/experience', key: 'experience' },
   { to: '/about', key: 'about' },
