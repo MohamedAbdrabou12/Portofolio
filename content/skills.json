@@ -27,7 +27,7 @@
         { "name": "Angular", "usage": { "en": "Dar El-Rahman (Angular 19): landing page, registration and login.", "ar": "Dar El-Rahman (Angular 19): الصفحة الرئيسية والتسجيل وتسجيل الدخول." } },
         { "name": "Tailwind CSS", "usage": { "en": "Styling across Itkan Academy, Dar El-Rahman, Book Nook, Learning Journey and CinemaHub.", "ar": "تنسيق الواجهات في أكاديمية إتقان وDar El-Rahman وBook Nook وLearning Journey وCinemaHub." } },
         { "name": "TanStack Query", "usage": { "en": "Server state in the Itkan Academy dashboards.", "ar": "إدارة حالة الخادم في لوحات تحكم أكاديمية إتقان." } },
-        { "name": "React Hook Form + Zod", "usage": { "en": "Itkan Academy forms; shared Zod schemas in Learning Journey.", "ar": "النماذج في أكاديمية إتقان؛ ومخططات Zod المشتركة في Learning Journey." } },
+        { "name": "React Hook Form + Zod", "usage": { "en": "Itkan Academy forms; sign-up and login validation in Learning Journey.", "ar": "النماذج في أكاديمية إتقان؛ والتحقق من نماذج التسجيل والدخول في Learning Journey." } },
         { "name": "Vite", "usage": { "en": "Learning Journey, CinemaHub and this platform.", "ar": "Learning Journey وCinemaHub وهذه المنصة." } },
         { "name": "HTML5 / CSS3 / JavaScript", "usage": { "en": "Online Examination System; Route Academy diploma.", "ar": "نظام الاختبارات الإلكترونية؛ ودبلومة أكاديمية Route." } },
         { "name": "Bootstrap", "usage": { "en": "Part of my front-end toolkit (CV); not used in the projects featured here.", "ar": "ضمن أدواتي في الواجهات الأمامية (السيرة الذاتية)؛ ولم أستخدمها في المشاريع المعروضة هنا." } }

@@ -70,8 +70,14 @@ def build_store(settings: Settings) -> Store:
     return RedisStore(settings.redis_url) if settings.redis_url else MemoryStore()
 
 
-def client_ip(request: Request, trusted_proxies: int) -> str:
-    """Client IP, honouring X-Forwarded-For only for the configured number of trusted proxies."""
+def client_ip(request: Request, trusted_proxies: int, proxy_header: bool = False) -> str:
+    """Client IP, honouring X-Forwarded-For only for the configured number of trusted proxies.
+
+    With ``proxy_header`` (PROXY_SECRET set), ProxySecretMiddleware has already verified that the
+    request came through the edge proxy, which sets X-Client-IP itself, so that value is trusted.
+    """
+    if proxy_header and (ip := request.headers.get("x-client-ip", "").strip()):
+        return ip[:64]
     if trusted_proxies > 0:
         forwarded = request.headers.get("x-forwarded-for", "")
         hops = [h.strip() for h in forwarded.split(",") if h.strip()]
@@ -81,7 +87,7 @@ def client_ip(request: Request, trusted_proxies: int) -> str:
 
 
 def client_fingerprint(request: Request, settings: Settings) -> str:
-    ip = client_ip(request, settings.trusted_proxy_count)
+    ip = client_ip(request, settings.trusted_proxy_count, settings.proxy_secret is not None)
     salt = settings.ip_hash_salt.get_secret_value().encode()
     return hmac.new(salt, ip.encode(), hashlib.sha256).hexdigest()[:32]
 

@@ -70,6 +70,10 @@ class Settings(BaseSettings):
     )
     max_body_bytes: int = 64 * 1024
     trusted_proxy_count: int = 0
+    # Free hosting (docs/DEPLOYMENT.md#free-hosting): when set, every API request except the
+    # liveness probes must carry X-Proxy-Secret, so only the edge proxy can reach the backend,
+    # and the client IP is taken from the proxy's X-Client-IP header.
+    proxy_secret: SecretStr | None = None
 
     # Secrets
     jwt_secret: SecretStr = SecretStr(_INSECURE_DEFAULT)
@@ -134,6 +138,27 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             return [o.strip() for o in value.split(",") if o.strip()]
         return value
+
+    @field_validator("database_url", mode="after")
+    @classmethod
+    def _async_driver(cls, value: str) -> str:
+        """Accept the plain libpq URLs hosted databases hand out (e.g. Neon).
+
+        ``postgres://`` and ``postgresql://`` become ``postgresql+asyncpg://``;
+        libpq's ``sslmode`` and
+        ``channel_binding`` (unknown to asyncpg) become asyncpg's ``ssl`` parameter.
+        """
+        if not value.startswith(("postgres://", "postgresql://")):
+            return value
+        url = make_url(value.replace("postgres://", "postgresql://", 1)).set(
+            drivername="postgresql+asyncpg"
+        )
+        query = dict(url.query)
+        sslmode = query.pop("sslmode", None)
+        query.pop("channel_binding", None)
+        if sslmode and sslmode != "disable" and "ssl" not in query:
+            query["ssl"] = "require"
+        return url.set(query=query).render_as_string(hide_password=False)
 
     @model_validator(mode="after")
     def _compose_database_url(self) -> Settings:

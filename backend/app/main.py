@@ -13,7 +13,11 @@ from sqlalchemy.exc import IntegrityError, OperationalError, ProgrammingError
 from app.core.config import Settings, get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
-from app.core.middleware import BodySizeLimitMiddleware, RequestContextMiddleware
+from app.core.middleware import (
+    BodySizeLimitMiddleware,
+    ProxySecretMiddleware,
+    RequestContextMiddleware,
+)
 from app.core.ratelimit import build_store
 from app.db.seed import seed
 from app.db.session import Database
@@ -85,6 +89,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         max_age=600,
     )
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_body_bytes)
+    if settings.proxy_secret is not None:
+        app.add_middleware(ProxySecretMiddleware, secret=settings.proxy_secret.get_secret_value())
     app.add_middleware(RequestContextMiddleware)
 
     app.state.settings = settings

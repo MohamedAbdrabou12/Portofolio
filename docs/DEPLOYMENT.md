@@ -2,8 +2,8 @@
 
 > Status: the Docker stack is complete and verified in CI on every pull request (build, health checks,
 > TLS proxy, reads, a database write, MIRA, admin auth, migrations at head, data surviving a restart).
-> It has **not** been deployed to a public server yet: hosting and a domain need the owner's approval
-> because they cost money.
+> A **free** deployment (Cloudflare Pages + Render + Neon + Resend, no card) is prepared: see
+> [Free hosting](#free-hosting). It needs the owner's one-time sign-ups. Until then nothing is live.
 
 ## Topology
 ```
@@ -152,7 +152,93 @@ is the **local development** database (ADR-014). The Docker stack keeps its own 
    (`--check` only reports).
 3. `.venv\Scripts\python -m alembic upgrade head`, then start the API.
 
-## Hosting options (owner decision)
+## Free hosting
+
+The no-cost deployment (P007, ADR-018). Every service below has a free plan that needs **no
+card**: sign in to each with your GitHub account. Secrets go **only** into the dashboards, never into chat,
+Git or this document.
+
+```
+Visitor ──HTTPS──> Cloudflare Pages (static site + _headers)
+                     └─ /api/* Pages Function ──X-Proxy-Secret, X-Client-IP──> Render (FastAPI, Docker)
+                                                                               ├─ Neon (Postgres)
+                                                                               └─ Resend (email API)
+GitHub Actions keep-alive ──every 10 min──> https://<site>/api/live   (no database query)
+```
+
+Pick the Pages project name first (below: `mohamed-ai`). The site will be `https://mohamed-ai.pages.dev`.
+If the name is taken, use your own name in every step.
+
+### 1. Database: Neon
+1. <https://neon.tech> → sign up with GitHub → **New project**: Postgres 17, region **AWS Europe Central 1
+   (Frankfurt)** (same region as the API).
+2. **Connect** → turn **Connection pooling off** (the direct host, without `-pooler`) → copy the connection
+   string. It looks like `postgresql://user:…@ep-….eu-central-1.aws.neon.tech/neondb?sslmode=require`.
+   The backend accepts it unchanged.
+
+### 2. Email: Resend
+1. <https://resend.com> → sign up **with mohamedabdrabou840@gmail.com** (without a verified domain,
+   Resend only delivers to the account's own address, which is the notification inbox).
+2. **API Keys** → create a key with *Sending access* → copy it.
+
+### 3. API: Render
+1. <https://render.com> → sign up with GitHub → **New → Blueprint** → choose this repository. Render reads
+   `render.yaml` and asks for the values marked `sync: false`:
+   - `DATABASE_URL`: the Neon string from step 1
+   - `SITE_URL` and `CORS_ORIGINS`: `https://mohamed-ai.pages.dev`
+   - `RESEND_API_KEY`: the key from step 2
+2. **Apply.** The first build takes a few minutes. Migrations and the content seed run on start.
+3. Note the service URL (`https://mohamed-ai-api.onrender.com` or similar). In **Environment**, reveal
+   and copy the generated `PROXY_SECRET`.
+4. If Render asks for a card at the Blueprint step, use **New → Web Service** instead: Docker, *Free*
+   instance, Dockerfile path `./backend/Dockerfile`, build context `.`, health check path `/api/live`.
+   Then add the variables from `render.yaml` by hand. For the three `generateValue` keys, use long random
+   strings, e.g. `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
+
+Check it: `https://<render-url>/api/live` returns `{"status":"ok"}`, and `/api/v1/profile` returns **403**.
+The 403 is correct: only the Pages proxy may call it.
+
+### 4. Website: Cloudflare Pages
+1. <https://dash.cloudflare.com> → sign up → **Workers & Pages → Create → Pages → Connect to Git** →
+   this repository, production branch `main`.
+2. Build settings: framework preset *None*, root directory **`frontend`**, build command
+   **`npm run build`**, output directory **`dist`**.
+3. Variables (**Settings → Variables and Secrets**, production):
+   - `NODE_VERSION` = `22` and `VITE_SITE_URL` = `https://mohamed-ai.pages.dev` (both used at build time;
+     the second emits `sitemap.xml` and canonical URLs)
+   - `API_ORIGIN` = the Render URL from step 3
+   - `PROXY_SECRET` = the value copied from Render (type **Secret**)
+4. Save and deploy (or **Retry deployment** after adding the variables). Every push to `main` redeploys
+   both the site and, through `autoDeploy`, the API.
+
+### 5. Keep-alive and admin
+1. GitHub → repository **Settings → Secrets and variables → Actions → Variables** → new variable
+   `SITE_URL` = `https://mohamed-ai.pages.dev`. The `keep-alive` workflow then pings `/api/live` every
+   10 minutes, so visitors don't wait about a minute for a cold start. Without the variable it does nothing.
+2. Create your admin account from this machine. Both the Neon string and the password are typed with hidden input:
+   `pwsh -File backend/scripts/remote-admin.ps1 -Email mohamedabdrabou840@gmail.com`
+
+### 6. Verify (before calling it deployed)
+- `https://mohamed-ai.pages.dev` loads in EN/AR, dark/light. A deep link like `/projects/itkan-academy`
+  loads directly.
+- `https://mohamed-ai.pages.dev/api/health` → `"database":"ok"`. MIRA answers.
+- Send a contact message → it appears in `/admin` → **the email arrives** in Gmail (only then is
+  email delivery verified).
+- `curl -sI https://mohamed-ai.pages.dev` shows the CSP and HSTS headers from `frontend/public/_headers`.
+
+### Free-plan limits
+| Service | Limit that matters | Effect here |
+|---|---|---|
+| Render | 512 MB RAM, 750 instance-hours/month, sleeps after 15 idle minutes | One service fits; keep-alive avoids cold starts |
+| Neon | 0.5 GB storage, monthly compute hours, scales to zero when idle | `/api/live` never queries it; the retry sweep is hourly |
+| Resend | 100 emails/day, 3,000/month, own address only without a domain | Far above contact-form volume |
+| Cloudflare Pages | 500 builds/month, 100,000 Function requests/day | Far above expected traffic |
+| GitHub Actions | Scheduled workflows pause after 60 days without repository activity | Push anything or re-enable the workflow |
+
+A custom domain is optional and is the only part that costs money. Pages and Resend both accept one
+later, without code changes.
+
+## Hosting options (paid, owner decision)
 | Option | Fit | Notes |
 |---|---|---|
 | Small Linux VPS + Docker Compose | Best fit: runs this exact stack, including Postgres and Redis | Lowest monthly cost of the three; compare current prices |
