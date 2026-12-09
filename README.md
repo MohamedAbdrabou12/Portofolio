@@ -1,6 +1,6 @@
 <div align="center">
 
-# MOHAMED.AI
+# Mohamed Abdrabou.ai
 
 ### Building intelligent systems. Engineering real solutions.
 
@@ -16,7 +16,7 @@ The personal engineering ecosystem of **Mohamed Abdrabou**, Full Stack Developer
 ---
 
 ## 1. Project introduction
-MOHAMED.AI is more than a portfolio. It is a full-stack product: a bilingual (English / Arabic, RTL)
+Mohamed Abdrabou.ai (formerly MOHAMED.AI) is more than a portfolio. It is a full-stack product: a bilingual (English / Arabic, RTL)
 web experience, a FastAPI backend with real data and forms, **MIRA** (a retrieval-grounded AI
 assistant), and a documented, auditable record of how the project was directed and built with AI tools.
 

@@ -1,40 +1,48 @@
-import { useId } from 'react'
 import { cn } from '@/lib/cn'
 
-/** The "M" mark: two nodes joined by a signal trace. */
+/**
+ * The monogram: a single-stroke "m" whose last stem ends in the accent dot of ".ai".
+ * Ink-on-paper in light mode, paper-on-ink in dark mode (it follows --fg / --bg).
+ */
 export function LogoMark({ className }: { className?: string }) {
-  const id = useId()
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn('size-8', className)}>
-      <defs>
-        <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="var(--accent)" />
-          <stop offset="1" stopColor="var(--signal)" />
-        </linearGradient>
-      </defs>
-      <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="var(--bg-elev)" stroke="var(--line)" />
+    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn('size-7 shrink-0', className)}>
+      <rect width="32" height="32" rx="9" fill="var(--fg)" />
       <path
-        d="M8 23V10l8 8 8-8v13"
+        d="M9 22v-7.2a3.3 3.3 0 0 1 6.6 0V22m0-7.2a3.3 3.3 0 0 1 6.6 0V19"
         fill="none"
-        stroke={`url(#${id})`}
-        strokeWidth="2.6"
+        stroke="var(--bg)"
+        strokeWidth="2.3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="8" cy="23" r="2.2" fill="var(--accent)" />
-      <circle cx="24" cy="23" r="2.2" fill="var(--signal)" />
+      <circle cx="22.2" cy="22.6" r="1.9" fill="var(--accent)" />
     </svg>
   )
 }
 
+/** "Mohamed Abdrabou.ai": the brand name, always Latin and left-to-right, in every locale. */
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span
-      className={cn('text-[0.95rem] font-semibold tracking-tight whitespace-nowrap', className)}
-      style={{ fontFamily: "'Space Grotesk Variable', ui-sans-serif, sans-serif" }}
+      className={cn(
+        'text-[0.95rem] leading-none font-semibold tracking-[-0.02em] whitespace-nowrap',
+        className,
+      )}
+      style={{ fontFamily: "'Inter Variable', ui-sans-serif, sans-serif" }}
       dir="ltr"
+      translate="no"
     >
-      MOHAMED<span className="text-signal-gradient">.AI</span>
+      Mohamed Abdrabou
+      <span
+        className="text-accent ms-px text-[1.12em] font-normal"
+        style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', letterSpacing: 0 }}
+      >
+        .ai
+      </span>
     </span>
   )
 }
+
+/** Plain-text brand, for titles and metadata. */
+export const BRAND = 'Mohamed Abdrabou.ai'

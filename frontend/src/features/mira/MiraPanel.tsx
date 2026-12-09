@@ -1,5 +1,7 @@
-import { ArrowUp, Download, ExternalLink, FileText, RotateCcw, Sparkles, X } from 'lucide-react'
+import { ArrowUp, Download, ExternalLink, FileText, RotateCcw, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { MiraBot } from './MiraBot'
+import { sequenceMira, setMiraMood, useMiraMood } from './mood'
 import { Link, useLocation } from 'react-router'
 import { primaryNav, footerNav } from '@/app/nav'
 import { bundled } from '@/features/content/bundled'
@@ -83,12 +85,19 @@ export default function MiraPanel({
     setMessages((prev) => [...prev, { id: nextId++, role: 'user', content: question }])
     setInput('')
     setPending(true)
+    setMiraMood('think')
     try {
       const reply = await askMira(history, locale, pathname)
       setMessages((prev) => [...prev, { id: nextId++, role: 'assistant', ...reply }])
+      // A beat of "speaking" proportional to the answer, then a small happy reaction.
+      sequenceMira([
+        ['speak', Math.min(2600, 700 + reply.reply.length * 6)],
+        ['success', 1300],
+      ])
     } catch (e) {
       const content = e instanceof ApiError && e.status === 429 ? m.errorRate : m.errorNetwork
       setMessages((prev) => [...prev, { id: nextId++, role: 'error', content }])
+      setMiraMood('curious', 1800)
     } finally {
       setPending(false)
       inputRef.current?.focus()
@@ -96,6 +105,7 @@ export default function MiraPanel({
   }
 
   const last = messages.at(-1)
+  const mood = useMiraMood()
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -132,7 +142,7 @@ export default function MiraPanel({
         hidden={!open}
         aria-hidden="true"
         onClick={onClose}
-        className="fixed inset-0 z-40 bg-black/40 md:hidden"
+        className="fixed inset-0 z-40 bg-black/45 backdrop-blur-[2px] md:hidden"
       />
       <div
         ref={dialogRef}
@@ -141,11 +151,11 @@ export default function MiraPanel({
         aria-labelledby={titleId}
         hidden={!open}
         onKeyDown={onKeyDown}
-        className="bg-bg fixed inset-x-2 top-16 bottom-2 z-50 flex flex-col overflow-hidden rounded-2xl border border-line-strong shadow-2xl shadow-black/30 md:inset-x-auto md:end-6 md:top-auto md:bottom-6 md:h-[min(40rem,calc(100vh-6rem))] md:w-[26rem]"
+        className="mira-panel bg-bg fixed inset-x-2 top-3 bottom-2 z-50 flex flex-col overflow-hidden rounded-3xl border border-line-strong shadow-2xl shadow-black/30 md:inset-x-auto md:end-6 md:top-auto md:bottom-6 md:h-[min(40rem,calc(100dvh-5rem))] md:w-[26rem]"
       >
         <header className="flex items-start gap-3 border-b border-line px-4 py-3">
-          <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-[color-mix(in_oklab,var(--accent)_15%,transparent)] text-accent">
-            <Sparkles className="size-4" aria-hidden="true" />
+          <span className="-my-1 grid size-12 shrink-0 place-items-center rounded-2xl bg-sunken ring-1 ring-line">
+            <MiraBot mood={mood} className="size-11" />
           </span>
           <div className="min-w-0 flex-1">
             <h2 id={titleId} className="font-semibold">
@@ -220,7 +230,12 @@ export default function MiraPanel({
             </div>
           )}
           {pending && (
-            <p role="status" className="mt-4 text-sm text-muted motion-safe:animate-pulse">
+            <p role="status" className="mt-4 flex items-center gap-2 text-sm text-muted">
+              <span aria-hidden="true" className="mira-typing">
+                <span />
+                <span />
+                <span />
+              </span>
               {m.thinking}
             </p>
           )}

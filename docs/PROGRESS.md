@@ -1,7 +1,7 @@
 # Progress
 
 > The authoritative checkpoint. Update it at the end of every feature and every session.
-> Last updated: 2026-12-09.
+> Last updated: 2026-12-10.
 
 ## Current phase
 **Phase 3 complete. P003 priorities are now being executed** (P003 §9 order): environment →
@@ -50,7 +50,40 @@ final engineering and deployment.
 From P003 onward, features merge through squash-merged PRs (ADR-013). Merged branches have been
 deleted from origin after an ancestry check (only `main` remains).
 
-### Latest verified test results (run locally, 2026-12-09)
+### Latest verified test results (run locally, 2026-12-10)
+- **P011 backup (before any redesign commit):**
+  - Pre-redesign state `e6b9f8e`, preserved as branch `backup/pre-redesign-2026-12-10` and annotated tag
+    `backup-pre-redesign-2026-12-10`, both pushed and verified with `git ls-remote`.
+  - Archive `D:\Personal Portofolio Ecosystem\Backups\MOHAMED_AI_BACKUP_PRE_REDESIGN_2026-12-10.zip`:
+    2,480,432 bytes, SHA-256 `91686da1…45fb44`, with a manifest and restore guide beside it. It holds
+    the exact tree, a `git bundle --all`, secret-free extras, and the redesign WIP as a separate patch.
+  - Secret scan of the archive and the history: 0 hits.
+  - Restore drill in a temporary folder: the checksum is OK, `git fsck` is clean, and the tree is
+    identical to `e6b9f8e` (284 files). See ADR-021.
+- **P010 "Atelier" redesign** (feat/redesign-atelier, ADR-020, `DESIGN_SYSTEM.md`):
+  - **Brand:** Mohamed Abdrabou.ai across the UI, meta, OG image, favicon, JSON-LD, admin, emails and
+    MIRA.
+  - **Mobile menu:** root-caused (the header's `backdrop-filter` became the containing block of the
+    fixed drawer) and fixed with a `<body>` portal, inert background, scroll lock, focus trap, and
+    Escape/backdrop/link close.
+  - **Hero:** compact and asymmetric, with a 64px portrait inside an identity card that shows the live
+    API status.
+  - **Home sections:** an editorial capabilities index, a new Meet MIRA section, and a process rail.
+  - **MIRA:** an original SVG character with 7 moods (idle, greet, curious, think, speak, success,
+    sleep) and a scroll lean. A shared mood store drives the panel's think → speak → success sequence.
+  - **Motion:** CSS-only reveals and staggers, and scroll timelines behind `@supports`.
+  - **Bugs found and fixed during QA:**
+    - In RTL under reduced motion, the drawer stayed off-screen (specificity).
+    - A latent RTL mask-reveal had the same flaw.
+    - The light `--warn` contrast was too low (now 6.1:1).
+  - **Checks:**
+    - `e2e/mobile-nav.spec.ts`: **19 passed** (9 widths × EN/AR plus a Tab-trap test).
+    - Full `npm run e2e`: **29 passed**.
+    - `vitest`: **51 passed** (6 new).
+    - `npm run audit`: **0 problems**.
+    - lint, typecheck and build are clean.
+    - Backend `pytest`: **135 passed**; ruff and mypy are clean.
+  - **Bundle** (gzip, measured against live): entry JS 135.2 → 138.4 KB, CSS 10.8 → 13.9 KB.
 - P008/P009 free deployment, **live** at https://mohamed-ai.pages.dev (ADR-019). Cloudflare Pages
   (site + `/api` proxy) → Vercel Hobby (FastAPI, `fra1`, https://mohamed-ai-api-peach.vercel.app,
   403 unless called through the proxy) → Neon Free (Frankfurt; 3 migrations at head, 13 content rows

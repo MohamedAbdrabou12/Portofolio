@@ -44,17 +44,17 @@ export default function AboutPage() {
               {t.actions.downloadCv}
             </ButtonAnchor>
           </div>
-          <Reveal className="card mx-auto w-full max-w-sm p-2 lg:sticky lg:top-24">
+          <Reveal className="card flex w-full items-center gap-4 p-3 sm:max-w-sm lg:ms-auto lg:block lg:max-w-[17rem] lg:p-2 lg:sticky lg:top-24">
             <Picture
               base={site.photo}
-              widths={[320, 640, 960]}
-              sizes="(min-width: 1024px) 380px, 80vw"
+              widths={[320, 640]}
+              sizes="(min-width: 1024px) 272px, 80px"
               alt={t.home.photoAlt}
               width={640}
               height={640}
-              className="aspect-square w-full rounded-xl object-cover"
+              className="size-20 shrink-0 rounded-xl object-cover lg:aspect-square lg:size-auto lg:w-full"
             />
-            <div className="p-4">
+            <div className="min-w-0 lg:p-3">
               <p className="font-display text-lg font-semibold">{l(profile.fullName)}</p>
               <p className="text-sm text-muted">
                 {l(profile.title)} · {l(profile.location)}

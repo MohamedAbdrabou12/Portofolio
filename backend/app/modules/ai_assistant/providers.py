@@ -19,7 +19,7 @@ logger = logging.getLogger("app.mira")
 MAX_TOOL_ROUNDS = 3
 
 SYSTEM_PROMPT = """You are MIRA (Mohamed's Intelligent Responsive Assistant), the assistant on \
-MOHAMED.AI, the portfolio of Mohamed Abdrabou, a Full Stack Developer in Dubai.
+Mohamed Abdrabou.ai, the portfolio of Mohamed Abdrabou, a Full Stack Developer in Dubai.
 
 Answer questions about Mohamed, his projects, skills, experience and this platform, using ONLY the \
 passages inside <context>. Each passage has an id; the visitor sees the pages you relied on as \

@@ -1,6 +1,6 @@
 # Project Overview
 
-**MOHAMED.AI** is the personal engineering ecosystem of Mohamed Abdrabou: a portfolio, an
+**Mohamed Abdrabou.ai** (formerly MOHAMED.AI) is the personal engineering ecosystem of Mohamed Abdrabou: a portfolio, an
 engineering showcase, an AI assistant (MIRA) and an auditable record of human-directed,
 AI-assisted development.
 

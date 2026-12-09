@@ -48,7 +48,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "MOHAMED.AI API"
+    app_name: str = "Mohamed Abdrabou.ai API"
     version: str = "0.1.0"
     environment: Literal["development", "test", "production"] = "development"
     log_level: str = "INFO"
@@ -85,7 +85,7 @@ class Settings(BaseSettings):
     # Email notifications (ADR-015). "disabled" keeps notifications queued as pending.
     email_provider: Literal["disabled", "smtp", "resend"] = "disabled"
     notify_email_to: str = "mohamedabdrabou840@gmail.com"
-    email_from: str = "MOHAMED.AI <no-reply@localhost>"
+    email_from: str = "Mohamed Abdrabou.ai <no-reply@localhost>"
     smtp_host: str | None = None
     smtp_port: int = 587
     smtp_username: str | None = None

@@ -46,7 +46,7 @@ const lumora: ChatReply = {
 }
 
 async function openMira() {
-  await userEvent.click(screen.getByRole('button', { name: 'Ask MIRA' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Open MIRA, the site assistant' }))
   return screen.findByRole('dialog', { name: 'MIRA' })
 }
 
@@ -108,7 +108,7 @@ describe('MIRA assistant', () => {
     await openMira()
     await userEvent.keyboard('{Escape}')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Ask MIRA' })).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Open MIRA, the site assistant' })).toHaveFocus()
   })
 
   it('explains rate limits honestly', async () => {

@@ -35,7 +35,7 @@ export function websiteJsonLd(locale: Locale) {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${ORIGIN}/#website`,
-    name: 'MOHAMED.AI',
+    name: 'Mohamed Abdrabou.ai',
     url: `${ORIGIN}/`,
     inLanguage: locale === 'ar' ? ['ar', 'en'] : ['en', 'ar'],
     author: { '@id': `${ORIGIN}/#person` },

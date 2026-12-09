@@ -1,9 +1,9 @@
 ---
-title: About this platform (MOHAMED.AI)
+title: About this platform (Mohamed Abdrabou.ai)
 url: /engineering
 ---
-# What MOHAMED.AI is
-MOHAMED.AI is Mohamed Abdrabou's personal engineering platform. It is a working product, not a template: a React 19 and TypeScript front end, a FastAPI backend with PostgreSQL, real forms with rate limiting, a protected admin dashboard with email notifications, and MIRA, the assistant you are talking to. It is bilingual (English and Arabic with right-to-left layout) and has dark and light themes.
+# What Mohamed Abdrabou.ai is
+Mohamed Abdrabou.ai (formerly branded MOHAMED.AI) is Mohamed Abdrabou's personal engineering platform. It is a working product, not a template: a React 19 and TypeScript front end, a FastAPI backend with PostgreSQL, real forms with rate limiting, a protected admin dashboard with email notifications, and MIRA, the assistant you are talking to. It is bilingual (English and Arabic with right-to-left layout) and has dark and light themes.
 
 # How it was built
 Mohamed is the product owner and AI workflow director of this platform. He wrote the requirements, made the product and architecture decisions, and reviewed the work. Claude Code, an AI coding assistant, implemented it under his direction, one feature per branch, with tests and a pull request for every change. Every instruction he gave is stored verbatim in the public prompt record, and the architecture can be explored on the Engineering page.

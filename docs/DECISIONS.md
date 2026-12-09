@@ -185,3 +185,58 @@ The Cloudflare proxy (`PROXY_SECRET`, `X-Client-IP`), Neon, Resend and the keep-
 is; overages pause the account instead of billing it. Cold starts take about 6 s (warm about 1 s through
 the proxy), so the keep-alive stays. Deploys are manual (`infra/deploy-free.ps1`) until long-lived
 tokens are added as GitHub secrets. In-memory rate limits are per instance.
+
+### ADR-020 "Atelier" redesign and MIRA as an animated character
+**Context:** P010 asked for a premium, original visual identity with the brand **Mohamed Abdrabou.ai**,
+a smaller portrait and a compact hero, a working mobile menu, scroll-driven storytelling, and MIRA as
+an animated character inspired by (not copied from) a Dribbble "AI bot" Lottie, all without heavy
+dependencies or changes to backend contracts.
+**Decision:**
+- **Identity:** charcoal and warm paper palettes, one muted-blue accent with a restrained violet,
+  Inter plus a single Instrument Serif italic accent (latin 400 italic only, 22 KB woff2), and the
+  compact type scale in `DESIGN_SYSTEM.md`. Space Grotesk and the canvas `SignalField` were removed.
+- **Mobile menu root cause:** the header's `backdrop-filter` (`.glass`) makes it the containing
+  block for `position: fixed` descendants, so the drawer was clipped to the 64px header once the
+  page scrolled. The drawer is now portalled to `<body>`: a modal dialog with an inert background,
+  scroll lock, a focus trap, and closing on Escape, the backdrop or a link.
+- **MIRA:** a hand-built inline SVG plus CSS keyframes keyed by `data-mood`, not Lottie. Lottie
+  would add a player runtime of tens of KB, and there is no licensed animation file to play. A
+  `useSyncExternalStore` mood store lets the launcher, the panel and the home section share one
+  state. Moods are cosmetic and never alter answers, safety or tools.
+- **Motion:** CSS only. IntersectionObserver reveals (one observer per block, disconnected after
+  the first hit), CSS scroll and view timelines behind `@supports` for the progress bar and
+  parallax, and no animation library. Reduced motion turns everything off with `!important`
+  overrides, so no RTL or variant selector can outrank them.
+- **Brand rename:** applied to visible and operational strings: titles, Open Graph, JSON-LD, admin,
+  the email subject, MIRA's prompt and knowledge (with a "formerly MOHAMED.AI" note), and the API
+  title. Verbatim prompt records keep the old name.
+
+**Consequences:**
+- Measured against the live pre-P010 build (gzip -9): the entry JS grows from 135.2 to 138.4 KB
+  (+3.2 KB: MIRA's SVG character and mood store now ship with the always-present launcher; the canvas
+  `SignalField` is gone), and the CSS grows from 10.8 to 13.9 KB. Fonts: Space Grotesk is removed and
+  one 22 KB Instrument Serif italic woff2 (latin only) is added; the stylesheet references 26 font
+  files instead of 28.
+- The backend change is limited to strings, so the API must be redeployed for the email subject and
+  MIRA's wording. The production `EMAIL_FROM` display name lives in the Vercel dashboard and is
+  unchanged.
+- New regression coverage:
+  - `e2e/mobile-nav.spec.ts`: 9 widths × EN/AR with real interactions, plus a Tab-trap test;
+  - unit tests for the mood store and the menu portal;
+  - `scripts/visual-snapshots.mjs` for screenshot QA.
+
+### ADR-021 Verified backups before large changes
+**Context:** P011 (sent during P010) required a complete, verified backup before the redesign.
+**Decision:** before a large or risky change:
+1. Create an annotated tag `backup-<purpose>-<date>` and a branch `backup/<purpose>-<date>` on the
+   stable commit, and push both.
+2. Build a ZIP outside the repository (`D:\Personal Portofolio Ecosystem\Backups\`) containing the
+   exact `git archive` tree, a full `git bundle --all`, git-ignored project extras without secrets,
+   any uncommitted work as a separate patch, and a state file.
+3. Secret-scan the ZIP and the history, store a SHA-256 checksum, a manifest and a restore guide
+   next to it, and run a restore drill in a temporary folder.
+
+**Consequences:** the pre-P010 state (`e6b9f8e`) can be restored offline, byte-for-byte (284 files
+verified). Backups exclude `.env`, local databases, `node_modules`, virtual environments and build
+output, so secrets and production data stay in their own stores (dashboards, Neon point-in-time
+restore).

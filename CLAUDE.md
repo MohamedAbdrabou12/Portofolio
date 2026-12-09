@@ -1,4 +1,4 @@
-# CLAUDE.md — MOHAMED.AI operating instructions
+# CLAUDE.md — Mohamed Abdrabou.ai (formerly MOHAMED.AI) operating instructions
 
 This file is the permanent operating manual for AI collaborators (Claude Code and others)
 working in this repository. Read it at the start of every session, together with
@@ -6,7 +6,7 @@ working in this repository. Read it at the start of every session, together with
 
 ## 1. What we are building and why
 
-**MOHAMED.AI** is the personal engineering ecosystem of **Mohamed Abdrabou**, a Full Stack Developer,
+**Mohamed Abdrabou.ai** is the personal engineering ecosystem of **Mohamed Abdrabou**, a Full Stack Developer,
 AI-assisted software engineer and IT specialist based in Dubai, UAE.
 
 It is not a template portfolio. It is a production-quality product:
@@ -103,10 +103,13 @@ project inputs and are **never committed**. Approved, optimized derivatives live
 
 ## 6. Design principles
 
-Original identity (not a template, not a copy of the reference site): deep navy / charcoal,
-electric blue + signal cyan accents, technical grid, mono code details, restrained glass, subtle
-and meaningful motion that respects `prefers-reduced-motion`. Full dark and light themes
-(no flash of the wrong theme), and EN/AR with logical CSS properties for RTL.
+Brand: **Mohamed Abdrabou.ai** ("Atelier", ADR-020): charcoal / warm paper, one muted-blue accent and a
+restrained violet, Inter with a single Instrument Serif italic accent, a compact type scale, a small
+real portrait, and MIRA as an original SVG character whose moods are cosmetic only. CSS-only motion
+(IntersectionObserver reveals, scroll timelines behind `@supports`) that is fully off under
+`prefers-reduced-motion`. Full dark and light themes (no flash of the wrong theme), and EN/AR with
+logical CSS properties for RTL. Anything `position: fixed` that must cover the page (drawers, dialogs)
+is portalled to `<body>`: the header's `backdrop-filter` would otherwise clip it.
 See `docs/DESIGN_SYSTEM.md`.
 
 ## 7. Git workflow

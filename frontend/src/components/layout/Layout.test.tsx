@@ -44,3 +44,33 @@ describe('layout', () => {
     expect(await screen.findByText(/online · vtest/)).toBeInTheDocument()
   })
 })
+
+describe('mobile menu', () => {
+  it('opens as a modal drawer portalled to <body>, locks the page, and closes on Escape', async () => {
+    renderWithApp(<p>page</p>)
+    const toggle = screen.getByRole('button', { name: 'Open menu' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await userEvent.click(toggle)
+
+    const drawer = screen.getByRole('dialog', { name: 'Menu' })
+    // Outside #root: no transformed/filtered ancestor can clip a fixed-position drawer.
+    expect(document.getElementById('root')?.contains(drawer) ?? false).toBe(false)
+    expect(drawer.closest('header')).toBeNull()
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(document.documentElement.style.overflow).toBe('hidden')
+    expect(within(drawer).getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects')
+    expect(within(drawer).getByRole('link', { name: 'Home' })).toHaveFocus()
+
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog', { name: 'Menu' })).not.toBeInTheDocument()
+    expect(document.documentElement.style.overflow).toBe('')
+    expect(toggle).toHaveFocus()
+  })
+
+  it('closes when a destination is chosen', async () => {
+    renderWithApp(<p>page</p>)
+    await userEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+    await userEvent.click(within(screen.getByRole('dialog', { name: 'Menu' })).getByRole('link', { name: 'Contact' }))
+    expect(screen.queryByRole('dialog', { name: 'Menu' })).not.toBeInTheDocument()
+  })
+})

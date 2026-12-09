@@ -72,7 +72,7 @@ export default function ProjectDetailPage() {
           {p.caseStudy && <> · {t.pages.projects.caseStudy}</>}
         </p>
         {p.status && <StatusBadge status={p.status} className="mb-4" />}
-        <h1 className="text-[clamp(2.25rem,6vw,4rem)] leading-[1.05] font-semibold">{l(p.title)}</h1>
+        <h1 className="text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.02em] text-balance">{l(p.title)}</h1>
         <p className="mt-3 text-lg text-muted md:text-xl">{l(p.tagline)}</p>
         <SourceNotice source={data?.source} settled={isFetched} />
       </header>

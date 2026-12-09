@@ -10,7 +10,7 @@ export default function NotFoundPage() {
       <p className="eyebrow mb-4">
         <span className="text-accent">404</span> / {t.notFound.title}
       </p>
-      <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-semibold">{t.notFound.title}</h1>
+      <h1 className="text-[clamp(2rem,4.6vw,3.25rem)] font-semibold tracking-[-0.02em]">{t.notFound.title}</h1>
       <p className="prose-signal mt-4 max-w-md">{t.notFound.body}</p>
       <ButtonLink to="/" className="mt-8">
         {t.notFound.cta}

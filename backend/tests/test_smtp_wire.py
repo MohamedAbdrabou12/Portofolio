@@ -65,7 +65,7 @@ async def test_smtp_provider_speaks_real_smtp() -> None:
         smtp_host="127.0.0.1",
         smtp_port=server.port,
         smtp_starttls=False,
-        email_from="MOHAMED.AI <owner@example.com>",
+        email_from="Mohamed Abdrabou.ai <owner@example.com>",
     )
     message_id = await SmtpProvider(settings).send(
         EmailMessage(

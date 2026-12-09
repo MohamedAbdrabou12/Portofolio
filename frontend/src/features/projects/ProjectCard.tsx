@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { useI18n } from '@/app/providers/i18n'
 import { Badge } from '@/components/ui/Badge'
 import type { Project } from '@/features/content/types'
+import { reactMira } from '@/features/mira/mood'
 import { fmt } from '@/lib/format'
 import { ProjectCover, ProjectLinks, StatusBadge } from './ProjectVisual'
 
@@ -10,7 +11,12 @@ export function ProjectCard({ project, index }: { project: Project; index?: numb
   const { t, l } = useI18n()
   const pt = t.pages.projects
   return (
-    <article className="card card-interactive group relative flex h-full flex-col overflow-hidden">
+    <article
+      className="card card-interactive group relative flex h-full flex-col overflow-hidden"
+      // MIRA glances at the work a visitor is looking at (ignored while she is busy or asleep).
+      onPointerEnter={() => reactMira('curious', 1400)}
+      onFocus={() => reactMira('curious', 1400)}
+    >
       <div className="relative border-b border-line">
         <ProjectCover
           project={project}

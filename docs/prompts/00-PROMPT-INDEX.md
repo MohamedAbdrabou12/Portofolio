@@ -20,6 +20,8 @@ A chronological, auditable record of how Mohamed directs AI tools in this projec
 | P007 | Free deployment (no money) and owner confirmation that he used Zod (resolves C5) | 2026-12-09 | final | Deploy on free tiers; restore Zod in Learning Journey | Deployment, Content | Implemented | ADR-018, `DEPLOYMENT.md#free-hosting` |
 | P008 | Autonomous deployment: take ownership, configure Cloudflare Pages, Render, Neon, Resend and GitHub; stop only at human-only steps | 2026-12-09 | final | Execute the deployment instead of describing it | Deployment | Implemented (Render replaced in P009) | `DEPLOYMENT.md#free-hosting` |
 | P009 | Render needs a card: replace it with a genuinely free no-card host, finish deployment, full production QA | 2026-12-09 | final | Live, verified free deployment | Deployment, QA | Implemented | ADR-019, `DEPLOYMENT.md#free-hosting` |
+| P010 | Complete creative UI/UX redesign ("Mohamed Abdrabou.ai"), mobile navigation fix, MIRA as an animated character, scroll storytelling, QA and deploy | 2026-12-09 | final | A premium, original, accessible redesign, shipped | Design, Frontend, QA, Deployment | Implemented | ADR-020, `DESIGN_SYSTEM.md`, `original-P010-creative-redesign-and-mira-character.md` |
+| P011 | Verified pre-redesign backup (ZIP outside the repo, git bundle, checkpoint branch and tag, manifest, restore guide and drill) before any redesign change | 2026-12-10 | final | A restorable copy of the stable state | Operations | Implemented | ADR-021, `original-P011-pre-redesign-backup.md` |
 
 P004 is stored verbatim except for one redacted value (a temporary local database password), per P003 §3.
 

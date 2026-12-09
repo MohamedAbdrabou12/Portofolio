@@ -1,4 +1,4 @@
-"""Application factory for the MOHAMED.AI API."""
+"""Application factory for the Mohamed Abdrabou.ai API."""
 
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         title=settings.app_name,
         version=settings.version,
         description=(
-            "Public and administrative API behind MOHAMED.AI, the personal engineering "
+            "Public and administrative API behind Mohamed Abdrabou.ai, the personal engineering "
             "ecosystem of Mohamed Abdrabou."
         ),
         docs_url="/api/docs",
