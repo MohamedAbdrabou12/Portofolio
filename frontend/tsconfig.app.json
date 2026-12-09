@@ -19,7 +19,7 @@
     "moduleDetection": "force",
     "noEmit": true,
     "skipLibCheck": true,
-    "paths": { "@/*": ["./src/*"], "@content/*": ["../content/*"] }
+    "paths": { "@/*": ["./src/*"], "@content/*": ["../content/*"], "@docs/*": ["../docs/*"] }
   },
   "include": ["src", "../content/*.json"]
 }

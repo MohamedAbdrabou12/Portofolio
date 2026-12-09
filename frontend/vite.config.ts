@@ -6,7 +6,17 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 
 /** Public, indexable routes. Keep in sync with src/app/router.tsx. */
-const STATIC_ROUTES = ['/', '/projects', '/stack', '/experience', '/about', '/contact', '/privacy']
+const STATIC_ROUTES = [
+  '/',
+  '/projects',
+  '/engineering',
+  '/ai-workflow',
+  '/stack',
+  '/experience',
+  '/about',
+  '/contact',
+  '/privacy',
+]
 
 /**
  * Emits robots.txt always, and sitemap.xml only when VITE_SITE_URL is set: sitemaps need
@@ -65,6 +75,7 @@ export default defineConfig(({ mode }) => ({
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
       '@content': fileURLToPath(new URL('../content', import.meta.url)),
+      '@docs': fileURLToPath(new URL('../docs', import.meta.url)),
     },
   },
   server: {
