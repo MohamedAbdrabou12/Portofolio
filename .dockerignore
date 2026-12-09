@@ -7,3 +7,8 @@
 .git
 frontend/playwright-report
 frontend/test-results
+**/.env.*
+!**/.env.example
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache

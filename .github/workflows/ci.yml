@@ -78,6 +78,23 @@ jobs:
           curl -fsSkI https://localhost:8443/ | grep -qi 'content-security-policy'
           curl -fsSk https://localhost:8443/robots.txt | grep -q 'Disallow: /api/'
           curl -fsSkI https://localhost:8443/og.jpg | grep -qi 'content-type: image/jpeg'
+          # SPA deep links resolve to the app shell.
+          curl -fsSk https://localhost:8443/projects/lumora | grep -qi '<div id="root">'
+          # Admin API refuses anonymous access.
+          test "$(curl -sk -o /dev/null -w '%{http_code}' https://localhost:8443/api/v1/admin/stats)" = 401
+          # MIRA answers in offline mode, through the proxy.
+          curl -fsSk -X POST https://localhost:8443/api/v1/assistant/chat -H 'Content-Type: application/json'             -d '{"messages":[{"role":"user","content":"What did he build in Book Nook?"}],"locale":"en"}'             | grep -q '"mode":"offline"'
+          # A real write: a contact submission is stored in PostgreSQL.
+          curl -fsSk -X POST https://localhost:8443/api/v1/submissions -H 'Content-Type: application/json'             -d '{"kind":"contact","name":"CI smoke","email":"ci@example.com","subject":"Smoke test","message":"Stored by the CI smoke test.","elapsed_ms":5000}'             | grep -q '"id":[0-9]'
+      - name: Migrations are at head and data survives a restart
+        run: |
+          docker compose exec -T backend alembic check
+          count() { docker compose exec -T postgres psql -U mohamed_ai -d mohamed_ai -tAc "select count(*) from submissions"; }
+          before="$(count)"; test "$before" -ge 1
+          docker compose down
+          docker compose up -d --wait --wait-timeout 180
+          test "$(count)" = "$before"
+          curl -fsSk https://localhost:8443/api/v1/projects | grep -q '"slug":"itkan-academy"'
       - if: failure()
         run: docker compose logs --no-color
       - if: always()

@@ -316,6 +316,9 @@ export const ar: Dictionary = {
       title: 'الخبرة المهنية',
       titleMuted: 'أدوار موثّقة ومسؤوليات حقيقية.',
       relatedProject: 'دراسة الحالة المرتبطة',
+      educationTitle: 'التعليم والتدريب',
+      educationMore: 'الشهادات والتفاصيل',
+      caseStudies: 'استعرض دراسات الحالة',
     },
     stack: {
       eyebrow: 'التقنيات',

@@ -51,6 +51,14 @@ From P003 onward, features merge through squash-merged PRs (ADR-013). Merged bra
 deleted from origin after an ancestry check (only `main` remains).
 
 ### Latest verified test results (run locally, 2026-12-09)
+- feat/p006-design-polish (P006 priorities 2 and 4): page-by-page review in light and dark, EN and AR,
+  desktop and mobile. Experience now shows education and training beside the timeline with the CV and
+  case studies one click away; the Engineering explorer no longer stretches into an empty band; the
+  projects filter labels have room to breathe. Docker: the CI smoke test now proves a stored write,
+  MIRA offline, admin `401`, SPA deep links, `alembic check` inside the container, and persistence of
+  the submission across `down`/`up`. `.dockerignore` also excludes `.env.*` and tool caches.
+  `DEPLOYMENT.md` is a complete runbook (first deploy, verification, updates, rollback, backups and
+  restore, security checklist). `npm run audit` 0 problems, `npm run e2e` 10 passed.
 - feat/p006-arabic-complete (P006 priorities 1 and 3): every bilingual content field now has Arabic
   (127 strings across projects, skills, experience and education). MIRA action chips, sources and
   architecture layer names follow the visitor's language. `npm run audit` (axe WCAG 2.2 AA, horizontal
