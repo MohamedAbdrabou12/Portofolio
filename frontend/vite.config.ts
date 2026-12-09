@@ -33,7 +33,7 @@ function seoFiles(siteUrl: string | undefined): Plugin {
       // No canonical/og:url here: index.html is served for every route; <Seo> adds per-route ones.
       const tags = [
         '<meta property="og:type" content="website" />',
-        '<meta property="og:site_name" content="MOHAMED.AI" />',
+        '<meta property="og:site_name" content="Mohamed Abdrabou.ai" />',
         '<meta property="og:title" content="Mohamed Abdrabou | Full Stack Developer" />',
         '<meta property="og:description" content="Full Stack Developer (FastAPI, React, TypeScript, PostgreSQL) and AI-assisted software engineer based in Dubai, UAE." />',
         `<meta property="og:image" content="${origin}/og.jpg" />`,

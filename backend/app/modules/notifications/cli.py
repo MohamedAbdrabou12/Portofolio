@@ -96,9 +96,12 @@ async def _test_email(settings: Settings, to: str, verify: bool = False) -> int:
     now = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
     message = EmailMessage(
         to=to,
-        subject="MOHAMED.AI: test notification",
-        text=f"This is a delivery test from MOHAMED.AI, sent at {now}.\n",
-        html=f"<p>This is a delivery test from <strong>MOHAMED.AI</strong>, sent at {now}.</p>",
+        subject="Mohamed Abdrabou.ai: test notification",
+        text=f"This is a delivery test from Mohamed Abdrabou.ai, sent at {now}.\n",
+        html=(
+            "<p>This is a delivery test from <strong>Mohamed Abdrabou.ai</strong>, "
+            f"sent at {now}.</p>"
+        ),
     )
     try:
         message_id = await provider.send(message)

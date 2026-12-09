@@ -26,24 +26,29 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const content = (
     <>
-      <p className="eyebrow mb-4">
-        {index && <span className="text-accent">{index} / </span>}
+      <p className="eyebrow mb-4 flex items-center gap-2.5">
+        {index && (
+          <>
+            <span className="text-accent">{index}</span>
+            <span aria-hidden="true" className="h-px w-6 bg-line-strong" />
+          </>
+        )}
         {eyebrow}
       </p>
       <H
         id={id}
         className={cn(
-          'font-semibold',
+          'font-semibold tracking-[-0.02em] text-balance',
           H === 'h1'
-            ? 'text-[clamp(2.25rem,6vw,4.25rem)] leading-[1.05]'
-            : 'text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.1]',
+            ? 'text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.06]'
+            : 'text-[clamp(1.6rem,3.2vw,2.35rem)] leading-[1.12]',
         )}
       >
         {title}
         {titleMuted && (
           <>
             <br />
-            <span className="text-muted">{titleMuted}</span>
+            <span className="serif-accent text-muted">{titleMuted}</span>
           </>
         )}
       </H>
@@ -61,14 +66,22 @@ export function Section({
   className,
   id,
   labelledBy,
+  hint,
 }: {
   children: ReactNode
   className?: string
   id?: string
   labelledBy?: string
+  /** Key into `mira.bubble.sections`: MIRA reacts when this section scrolls into view. */
+  hint?: string
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn('py-20 md:py-28', className)}>
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      data-mira-hint={hint}
+      className={cn('py-16 md:py-24', className)}
+    >
       <div className="container-page">{children}</div>
     </section>
   )

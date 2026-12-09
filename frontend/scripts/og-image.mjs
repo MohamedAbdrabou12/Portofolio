@@ -31,25 +31,33 @@ const grid = Array.from(
   )
   .join('')
 
+const serif = "'Georgia', 'Times New Roman', serif"
+
+// Atelier palette (docs/DESIGN_SYSTEM.md): charcoal ground, warm off-white type, one blue accent.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
-    <radialGradient id="glow" cx="0.82" cy="0.3" r="0.7">
-      <stop offset="0" stop-color="#4F8CFF" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#070B14" stop-opacity="0"/>
+    <radialGradient id="glow" cx="0.8" cy="0.32" r="0.65">
+      <stop offset="0" stop-color="#7b93ff" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#0c0d10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.15" cy="0.95" r="0.5">
+      <stop offset="0" stop-color="#b8a4ff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0c0d10" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="${W}" height="${H}" fill="#070B14"/>
-  <g stroke="#1B2740" stroke-width="1" opacity="0.6">${grid}</g>
+  <rect width="${W}" height="${H}" fill="#0c0d10"/>
+  <g stroke="#22252c" stroke-width="1" opacity="0.55">${grid}</g>
   <rect width="${W}" height="${H}" fill="url(#glow)"/>
-  <rect x="72" y="72" width="56" height="56" rx="14" fill="#0E1626" stroke="#22D3EE" stroke-opacity="0.5"/>
-  <path d="M86 116 V86 L100 104 L114 86 V116" fill="none" stroke="#4F8CFF" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="146" y="110" font-family="${font}" font-size="28" font-weight="700" fill="#E6ECF7">MOHAMED<tspan fill="#4F8CFF">.AI</tspan></text>
-  <text x="72" y="268" font-family="${mono}" font-size="22" letter-spacing="4" fill="#22D3EE">FULL STACK DEVELOPER · DUBAI, UAE</text>
-  <text x="72" y="350" font-family="${font}" font-size="62" font-weight="700" fill="#F4F7FC">Mohamed Abdrabou</text>
-  <text x="72" y="420" font-family="${font}" font-size="32" fill="#9AA8C2">Building intelligent systems.</text>
-  <text x="72" y="462" font-family="${font}" font-size="32" fill="#9AA8C2">Engineering real solutions.</text>
-  <text x="72" y="560" font-family="${mono}" font-size="22" fill="#5B6B8C">FastAPI · React · TypeScript · PostgreSQL</text>
-  <circle cx="${W - 72 - PHOTO / 2}" cy="${H / 2}" r="${PHOTO / 2 + 6}" fill="none" stroke="#4F8CFF" stroke-opacity="0.6" stroke-width="2"/>
+  <rect width="${W}" height="${H}" fill="url(#glow2)"/>
+  <rect x="72" y="72" width="56" height="56" rx="16" fill="#edebe6"/>
+  <path d="M88 113v-12.6a5.8 5.8 0 0 1 11.6 0V113m0-12.6a5.8 5.8 0 0 1 11.6 0V107.6" fill="none" stroke="#0c0d10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="111" cy="111.6" r="3.3" fill="#7b93ff"/>
+  <text x="146" y="110" font-family="${font}" font-size="28" font-weight="600" fill="#edebe6">Mohamed Abdrabou<tspan font-family="${serif}" font-style="italic" font-weight="400" fill="#7b93ff">.ai</tspan></text>
+  <text x="72" y="268" font-family="${mono}" font-size="21" letter-spacing="4" fill="#9b9da6">FULL STACK DEVELOPER · DUBAI, UAE</text>
+  <text x="72" y="350" font-family="${font}" font-size="60" font-weight="600" fill="#edebe6">I build web platforms</text>
+  <text x="72" y="418" font-family="${serif}" font-size="58" font-style="italic" fill="#7b93ff">end to end.</text>
+  <text x="72" y="560" font-family="${mono}" font-size="21" fill="#6b6e78">FastAPI · Django · React · TypeScript · PostgreSQL</text>
+  <rect x="${W - 72 - PHOTO - 8}" y="${(H - PHOTO) / 2 - 8}" width="${PHOTO + 16}" height="${PHOTO + 16}" rx="44" fill="none" stroke="#343842" stroke-width="2"/>
 </svg>`
 
 async function run() {
@@ -58,7 +66,7 @@ async function run() {
     .composite([
       {
         input: Buffer.from(
-          `<svg width="${PHOTO}" height="${PHOTO}"><circle cx="${PHOTO / 2}" cy="${PHOTO / 2}" r="${PHOTO / 2}"/></svg>`,
+          `<svg width="${PHOTO}" height="${PHOTO}"><rect width="${PHOTO}" height="${PHOTO}" rx="36"/></svg>`,
         ),
         blend: 'dest-in',
       },

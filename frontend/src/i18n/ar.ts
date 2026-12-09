@@ -3,9 +3,9 @@ import type { Dictionary } from './en'
 /** Arabic UI strings. Must satisfy `Dictionary`, so missing keys fail the typecheck. */
 export const ar: Dictionary = {
   meta: {
-    siteName: 'MOHAMED.AI',
-    ogImageAlt: 'محمد عبد ربه، مطوّر Full Stack في دبي، الإمارات: MOHAMED.AI',
-    defaultTitle: 'محمد عبد ربه | مطوّر Full Stack',
+    siteName: 'Mohamed Abdrabou.ai',
+    ogImageAlt: 'محمد عبد ربه، مطوّر Full Stack في دبي، الإمارات: Mohamed Abdrabou.ai',
+    defaultTitle: 'Mohamed Abdrabou.ai | محمد عبد ربه، مطوّر Full Stack',
     defaultDescription:
       'محمد عبد ربه: مطوّر Full Stack ‏(FastAPI وReact وTypeScript وPostgreSQL) ومهندس برمجيات يوظّف الذكاء الاصطناعي، مقيم في دبي، الإمارات.',
   },
@@ -19,9 +19,10 @@ export const ar: Dictionary = {
     switchToDark: 'التبديل إلى الوضع الداكن',
     switchLanguage: 'Switch to English',
     opensInNewTab: '(يفتح في علامة تبويب جديدة)',
-    home: 'الصفحة الرئيسية لـ MOHAMED.AI',
+    home: 'الصفحة الرئيسية لـ Mohamed Abdrabou.ai',
   },
   nav: {
+    menu: 'القائمة',
     home: 'الرئيسية',
     projects: 'المشاريع',
     engineering: 'الهندسة',
@@ -76,6 +77,8 @@ export const ar: Dictionary = {
     heroIntro:
       'واجهات خلفية بـ FastAPI وDjango، وواجهات أمامية بـ React وAngular، وقاعدة بيانات PostgreSQL. خبرتي العملية في الدعم الفني وشهادتي في إدارة الأعمال توجّهان طريقة بنائي لمستخدمين حقيقيين، وأوجّه أدوات الذكاء الاصطناعي مع اختبار ومراجعة كل نتيجة.',
     askMira: 'اسأل MIRA عن أعمالي',
+    stackLabel: 'التقنيات التي أعمل بها',
+    profileLabel: 'الملف الشخصي والروابط',
     proofLabel: 'نظرة سريعة',
     proof: {
       client: { label: 'منصة لعميل', value: 'أكاديمية إتقان: صلاحيات حسب الأدوار وعزل بيانات كل فرع' },
@@ -140,6 +143,13 @@ export const ar: Dictionary = {
       workTitle: 'مشاريع حقيقية،',
       workTitleMuted: 'بشفافية تامة حول من بنى ماذا.',
       workCta: 'كل المشاريع',
+      meetEyebrow: 'تعرّف على MIRA',
+      meetTitle: 'مرشدة تعرف هذا الموقع جيدًا.',
+      meetTitleMuted: 'وتقول ذلك بصراحة حين لا تعرف.',
+      meetBody:
+        'MIRA هي المساعد المدمج في هذه المنصة. تجيب عن أسئلتك حول مشاريع محمد ومهاراته وخبراته اعتمادًا فقط على ما هو منشور هنا، وتعرض مصادرها، ويمكنها تجهيز مسودة رسالة لتراجعها بنفسك.',
+      meetNote:
+        'تعتمد على محتوى هذا الموقع فقط. لا وعود بأسعار أو مواعيد توفر، ولا تُحفظ المحادثات، ولا يُرسل أي شيء دون تأكيدك.',
       principlesEyebrow: 'طريقة عملي',
       principlesTitle: 'مبادئ هندسية',
       principlesTitleMuted: 'تحكم كل تعديل أقوم به.',
@@ -514,6 +524,18 @@ export const ar: Dictionary = {
   },
   mira: {
     open: 'اسأل MIRA',
+    openLabel: 'افتح MIRA، مساعد الموقع',
+    bubble: {
+      hello: 'مرحبًا، أنا MIRA. اسألني أي شيء عن أعمال محمد.',
+      sections: {
+        work: 'هذه مشاريع حقيقية. اسألني من بنى ماذا.',
+        caps: 'هل تريد معرفة طريقة عمله؟ يمكنني شرح أيٍّ منها.',
+        mira: 'هذه أنا! جرّب أحد الأسئلة.',
+        journey: 'هل تريد ملخصًا لمسيرته؟ اسألني فقط.',
+        contact: 'تحتاج إلى مسودة رسالة؟ يمكنني تجهيزها لك.',
+        project: 'اسألني عن دوره بالتحديد في هذا المشروع.',
+      },
+    },
     title: 'MIRA',
     subtitle: 'إجابات من المعلومات الموثّقة على هذا الموقع',
     close: 'إغلاق المساعد',

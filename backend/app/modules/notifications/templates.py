@@ -33,7 +33,7 @@ def _rows(submission: Submission) -> list[tuple[str, str]]:
 
 def render(submission: Submission, recipient: str, admin_url: str | None) -> EmailMessage:
     label = KIND_LABELS.get(submission.kind, "New submission")
-    subject = f"[MOHAMED.AI] {label} #{submission.id}"
+    subject = f"[Mohamed Abdrabou.ai] {label} #{submission.id}"
     if submission.subject:
         subject += f": {submission.subject[:80]}"
     rows = _rows(submission)

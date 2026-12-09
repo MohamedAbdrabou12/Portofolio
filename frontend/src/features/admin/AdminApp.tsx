@@ -35,7 +35,7 @@ export function AdminApp() {
 
   return (
     <div className="min-h-dvh bg-bg">
-      <title>Admin · MOHAMED.AI</title>
+      <title>Admin · Mohamed Abdrabou.ai</title>
       <meta name="robots" content="noindex, nofollow" />
       <header className="border-b border-line">
         <div className="container-page flex h-16 items-center justify-between gap-4">
@@ -122,7 +122,7 @@ function LoginForm({ api, onSuccess }: { api: AdminApi; onSuccess: (s: Session) 
           <LockKeyhole className="size-5" aria-hidden="true" />
         </span>
         <h1 className="mt-4 text-2xl font-semibold">Admin sign-in</h1>
-        <p className="mt-1 text-sm text-muted">Private dashboard for MOHAMED.AI submissions.</p>
+        <p className="mt-1 text-sm text-muted">Private dashboard for Mohamed Abdrabou.ai submissions.</p>
         <form onSubmit={submit} className="mt-6 grid gap-4">
           <label className="grid gap-1.5 text-sm font-medium">
             Email

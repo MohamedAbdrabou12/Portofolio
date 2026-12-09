@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/space-grotesk'
+import '@fontsource/instrument-serif/latin-400-italic.css'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import '@fontsource/ibm-plex-sans-arabic/400.css'

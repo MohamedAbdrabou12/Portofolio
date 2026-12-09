@@ -1,9 +1,9 @@
 /** English UI strings: the typed source of truth. `ar.ts` must match this shape (ADR-009). */
 export const en = {
   meta: {
-    siteName: 'MOHAMED.AI',
-    ogImageAlt: 'Mohamed Abdrabou, Full Stack Developer in Dubai, UAE: MOHAMED.AI',
-    defaultTitle: 'Mohamed Abdrabou | Full Stack Developer',
+    siteName: 'Mohamed Abdrabou.ai',
+    ogImageAlt: 'Mohamed Abdrabou, Full Stack Developer in Dubai, UAE: Mohamed Abdrabou.ai',
+    defaultTitle: 'Mohamed Abdrabou.ai | Full Stack Developer',
     defaultDescription:
       'Mohamed Abdrabou: Full Stack Developer (FastAPI, React, TypeScript, PostgreSQL) and AI-assisted software engineer based in Dubai, UAE.',
   },
@@ -17,9 +17,10 @@ export const en = {
     switchToDark: 'Switch to dark theme',
     switchLanguage: 'التبديل إلى العربية',
     opensInNewTab: '(opens in a new tab)',
-    home: 'MOHAMED.AI home',
+    home: 'Mohamed Abdrabou.ai home',
   },
   nav: {
+    menu: 'Menu',
     home: 'Home',
     projects: 'Projects',
     engineering: 'Engineering',
@@ -74,6 +75,8 @@ export const en = {
     heroIntro:
       'FastAPI and Django backends, React and Angular front ends, PostgreSQL underneath. Hands-on IT support experience and a business degree shape how I build for real users, and I direct AI tools with tests and review behind every result.',
     askMira: 'Ask MIRA about my work',
+    stackLabel: 'Technologies I work with',
+    profileLabel: 'Profile and links',
     proofLabel: 'At a glance',
     proof: {
       client: { label: 'Client platform', value: 'Itkan Academy: RBAC and per-branch data isolation' },
@@ -138,6 +141,13 @@ export const en = {
       workTitle: 'Real projects.',
       workTitleMuted: 'Honest about who built what.',
       workCta: 'All projects',
+      meetEyebrow: 'Meet MIRA',
+      meetTitle: 'A guide that knows this site.',
+      meetTitleMuted: 'And says so when it doesn’t know.',
+      meetBody:
+        'MIRA is the assistant built into this platform. She answers questions about Mohamed’s projects, skills and experience using only what is published here, shows her sources, and can prepare a draft message for you to review.',
+      meetNote:
+        'Grounded in this site’s content only. No rates or availability promises, conversations are not stored, and nothing is sent without your confirmation.',
       principlesEyebrow: 'How I work',
       principlesTitle: 'Engineering principles',
       principlesTitleMuted: 'that shape every commit.',
@@ -516,6 +526,18 @@ export const en = {
   },
   mira: {
     open: 'Ask MIRA',
+    openLabel: 'Open MIRA, the site assistant',
+    bubble: {
+      hello: 'Hi, I’m MIRA. Ask me anything about Mohamed’s work.',
+      sections: {
+        work: 'These are real projects. Ask me who built what.',
+        caps: 'Curious how he works? I can explain any of these.',
+        mira: 'That’s me! Try one of the questions.',
+        journey: 'Want the short version of his path? Just ask.',
+        contact: 'Need a draft message? I can prepare one for you.',
+        project: 'Ask me about his exact role in this project.',
+      },
+    },
     title: 'MIRA',
     subtitle: 'Answers from verified information on this site',
     close: 'Close assistant',

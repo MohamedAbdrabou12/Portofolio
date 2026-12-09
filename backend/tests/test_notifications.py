@@ -173,7 +173,7 @@ def test_blank_env_values_fall_back_to_defaults(monkeypatch: pytest.MonkeyPatch)
     for name in ("EMAIL_FROM", "SMTP_HOST", "SMTP_PORT", "SITE_URL", "RESEND_API_KEY"):
         monkeypatch.setenv(name, "")
     s = Settings()
-    assert s.email_from == "MOHAMED.AI <no-reply@localhost>"
+    assert s.email_from == "Mohamed Abdrabou.ai <no-reply@localhost>"
     assert s.smtp_port == 587
     assert s.smtp_host is None and s.site_url is None and s.resend_api_key is None
 

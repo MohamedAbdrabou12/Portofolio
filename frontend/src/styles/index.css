@@ -1,7 +1,8 @@
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------
- * "Signal" design tokens. See docs/DESIGN_SYSTEM.md.
+ * "Atelier" design tokens (P010, ADR-020). See docs/DESIGN_SYSTEM.md.
+ * Ink (dark) and Paper (light) neutrals, one periwinkle accent, one restrained violet.
  * Themes switch via [data-theme] on <html> (set before paint by /theme-init.js).
  * ------------------------------------------------------------------ */
 
@@ -9,42 +10,52 @@
 
 :root,
 [data-theme='dark'] {
-  --bg: #070b14;
-  --bg-elev: #0c1322;
-  --bg-sunken: #050810;
-  --line: #1b2638;
-  --line-strong: #2a3a55;
-  --fg: #e6edf7;
-  --fg-muted: #93a1b8;
-  --accent: #4f8cff;
-  --accent-fg: #04122e;
-  --signal: #22d3ee;
-  --success: #34d399;
-  --warn: #fbbf24;
-  --danger: #f87171;
-  --glass: rgb(7 11 20 / 0.72);
-  --grid-line: rgb(79 140 255 / 0.07);
-  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
+  --bg: #0c0d10;
+  --bg-elev: #14161b;
+  --bg-sunken: #090a0c;
+  --line: #22252c;
+  --line-strong: #343842;
+  --fg: #edebe6;
+  --fg-muted: #9b9da6;
+  --accent: #7b93ff;
+  --accent-fg: #0b1020;
+  --signal: #b8a4ff;
+  --success: #5ad1a0;
+  --warn: #f2c46b;
+  --danger: #f28b82;
+  --glass: rgb(12 13 16 / 0.74);
+  --grid-line: rgb(237 235 230 / 0.045);
+  --aura: rgb(123 147 255 / 0.16);
+  --aura-2: rgb(184 164 255 / 0.1);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.035) inset, 0 30px 60px -30px rgb(0 0 0 / 0.7);
+  --mira-shell: #e9e7f3;
+  --mira-shell-2: #c9c6dc;
+  --mira-visor: #101320;
   color-scheme: dark;
 }
 
 [data-theme='light'] {
-  --bg: #f6f8fc;
-  --bg-elev: #ffffff;
-  --bg-sunken: #edf1f8;
-  --line: #dce3ee;
-  --line-strong: #c3cede;
-  --fg: #0b1220;
-  --fg-muted: #4a5872;
-  --accent: #1d5fe0;
+  --bg: #f5f3ee;
+  --bg-elev: #fdfcf9;
+  --bg-sunken: #ece9e2;
+  --line: #e2ded5;
+  --line-strong: #cdc7bb;
+  --fg: #15161a;
+  --fg-muted: #5b5e67;
+  --accent: #3d55d6;
   --accent-fg: #ffffff;
-  --signal: #0e7490;
+  --signal: #6d4fd0;
   --success: #047857;
-  --warn: #b45309;
-  --danger: #dc2626;
-  --glass: rgb(246 248 252 / 0.78);
-  --grid-line: rgb(29 95 224 / 0.07);
-  --shadow: 0 1px 2px rgb(11 18 32 / 0.04), 0 20px 40px -24px rgb(11 18 32 / 0.18);
+  --warn: #8c4a02;
+  --danger: #c62828;
+  --glass: rgb(245 243 238 / 0.82);
+  --grid-line: rgb(21 22 26 / 0.05);
+  --aura: rgb(61 85 214 / 0.1);
+  --aura-2: rgb(109 79 208 / 0.07);
+  --shadow: 0 1px 2px rgb(21 22 26 / 0.04), 0 24px 48px -28px rgb(21 22 26 / 0.22);
+  --mira-shell: #ffffff;
+  --mira-shell-2: #dcd8ea;
+  --mira-visor: #151a2e;
   color-scheme: light;
 }
 
@@ -67,11 +78,13 @@
 }
 
 @theme {
-  --font-display: 'Space Grotesk Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Inter Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease-signal: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --radius-card: 1rem;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-card: 1.25rem;
 }
 
 /* Arabic uses one family for display + body for consistent shaping. */
@@ -90,6 +103,7 @@ html[lang='ar'] {
     @apply bg-bg text-fg font-sans antialiased;
     min-height: 100dvh;
     overflow-x: clip;
+    font-feature-settings: 'cv11', 'ss01';
     transition:
       background-color 250ms var(--ease-signal),
       color 250ms var(--ease-signal);
@@ -99,12 +113,12 @@ html[lang='ar'] {
   h3,
   h4 {
     @apply font-display text-balance;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
   /* Arabic script needs taller lines (ascenders, dots, diacritics) and no tracking. */
   html[lang='ar'] :is(h1, h2, h3, h4) {
     letter-spacing: 0;
-    line-height: 1.3 !important;
+    line-height: 1.35 !important;
   }
   p {
     @apply text-pretty;
@@ -127,18 +141,25 @@ html[lang='ar'] {
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 75rem;
+    max-width: 72rem;
     margin-inline: auto;
-    padding-inline: clamp(1rem, 4vw, 2rem);
+    padding-inline: clamp(1.125rem, 4vw, 2rem);
   }
 
-  /* Technical grid with a radial fade. Decorative only. */
+  /* Faint drafting grid with a radial fade. Decorative only. */
   .bg-grid {
     background-image:
       linear-gradient(var(--grid-line) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
+  }
+
+  /* Soft two-tone light behind a composition. Decorative only. */
+  .aura {
+    background:
+      radial-gradient(40% 50% at 70% 30%, var(--aura), transparent 70%),
+      radial-gradient(35% 45% at 25% 70%, var(--aura-2), transparent 70%);
   }
 
   .text-signal-gradient {
@@ -148,14 +169,31 @@ html[lang='ar'] {
     color: transparent;
   }
 
+  /* The editorial accent: a serif italic word inside a sans headline. */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-size: 1.07em;
+    line-height: 1;
+    color: var(--accent);
+  }
+  html[lang='ar'] .serif-accent {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-weight: 600;
+  }
+
   .card {
     @apply bg-elev border-line shadow-card rounded-[var(--radius-card)] border;
     transition:
-      border-color 250ms var(--ease-signal),
-      transform 250ms var(--ease-signal);
+      border-color 300ms var(--ease-soft),
+      transform 300ms var(--ease-soft),
+      box-shadow 300ms var(--ease-soft);
   }
   .card-interactive:hover {
-    border-color: color-mix(in oklab, var(--accent) 55%, var(--line));
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
   }
 
   .glass {
@@ -165,7 +203,7 @@ html[lang='ar'] {
   }
 
   .eyebrow {
-    @apply font-mono text-xs tracking-[0.16em] text-muted uppercase;
+    @apply font-mono text-[0.7rem] tracking-[0.18em] text-muted uppercase;
   }
   html[lang='ar'] .eyebrow {
     letter-spacing: 0;
@@ -173,11 +211,31 @@ html[lang='ar'] {
     font-size: 0.8rem;
   }
 
+  /* Small mono tag used for technologies and metadata. */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 font-mono text-[0.72rem] text-muted;
+  }
+
   .prose-signal {
     @apply text-muted leading-relaxed;
   }
   .prose-signal strong {
     @apply text-fg font-semibold;
+  }
+
+  /* Underline that draws in from the start edge on hover/focus. */
+  .link-draw {
+    background: linear-gradient(currentColor, currentColor) no-repeat;
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    transition: background-size 350ms var(--ease-soft);
+  }
+  html[dir='rtl'] .link-draw {
+    background-position: 100% 100%;
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
   }
 }
 
@@ -197,7 +255,14 @@ html[lang='ar'] :is([class*='tracking-'], .font-mono) {
   letter-spacing: 0;
 }
 
-/* Entrance motion (CSS only). The hero headline only lifts, so it paints immediately (LCP). */
+/* ------------------------------------------------------------------
+ * Motion system (ADR-020): CSS transitions/animations on transform and opacity only.
+ * Reveals are triggered once by an IntersectionObserver (Reveal.tsx); scroll-linked effects use
+ * CSS scroll timelines, so there is no JavaScript scroll listener. All of it is off under
+ * prefers-reduced-motion.
+ * ------------------------------------------------------------------ */
+
+/* Entrance on load. The hero headline only lifts, so it paints immediately (LCP). */
 @keyframes rise {
   from {
     opacity: 0;
@@ -211,31 +276,213 @@ html[lang='ar'] :is([class*='tracking-'], .font-mono) {
 }
 .rise,
 .lift {
-  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: rise 0.6s var(--ease-soft) both;
   animation-delay: var(--rise-delay, 0s);
 }
 .lift {
   animation-name: lift;
 }
+
+/* Scroll reveals: up (default), fade, scale, mask (an image wipes in from the start edge). */
 .reveal {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(18px);
   transition:
-    opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity 0.7s var(--ease-soft),
+    transform 0.7s var(--ease-soft),
+    clip-path 0.9s var(--ease-soft);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.reveal[data-reveal='fade'] {
+  transform: none;
+}
+.reveal[data-reveal='scale'] {
+  transform: scale(0.97);
+}
+.reveal[data-reveal='mask'] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 100% 0 0 round var(--radius-card));
+}
+html[dir='rtl'] .reveal[data-reveal='mask']:not(.is-shown) {
+  clip-path: inset(0 0 0 100% round var(--radius-card));
 }
 .reveal.is-shown {
   opacity: 1;
   transform: none;
+  clip-path: inset(0 0 0 0 round var(--radius-card));
 }
+/* Children of a staggered group appear one after another (set --i on each child). */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s var(--ease-soft),
+    transform 0.6s var(--ease-soft);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.stagger.is-shown > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reading progress along the top edge, driven by the document scroll timeline. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    transform-origin: 0 50%;
+    animation: progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  html[dir='rtl'] .scroll-progress {
+    transform-origin: 100% 50%;
+  }
+  /* Gentle parallax for imagery inside its frame, driven by the element's own view timeline. */
+  .parallax {
+    animation: parallax linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes parallax {
+  from {
+    transform: translateY(-4%) scale(1.08);
+  }
+  to {
+    transform: translateY(4%) scale(1.08);
+  }
+}
+
+/* Live status dot. */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.status-dot {
+  position: relative;
+  display: inline-flex;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--success);
+}
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse-ring 2.4s var(--ease-soft) infinite;
+}
+
+/* Slow drift for decorative floating elements. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+.drift {
+  animation: drift 7s ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rise,
-  .lift {
-    animation: none;
+  .lift,
+  .drift,
+  .status-dot::after,
+  .scroll-progress,
+  .parallax {
+    animation: none !important;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
+  .scroll-progress {
+    display: none;
+  }
+  .reveal,
+  .reveal[data-reveal],
+  .stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
     transition: none;
   }
+}
+
+/* Mobile navigation drawer: slides in from the inline-end edge, links follow in sequence. */
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* One keyframe for both directions: the start offset is a variable, so a single rule (and the
+   reduced-motion override below) controls the animation in LTR and RTL alike. */
+@keyframes menu-slide {
+  from {
+    transform: translateX(var(--menu-from, 100%));
+  }
+}
+.menu-backdrop {
+  animation: menu-fade 0.3s var(--ease-soft) both;
+}
+.menu-panel {
+  --menu-from: 100%;
+  animation: menu-slide 0.42s var(--ease-soft) both;
+}
+html[dir='rtl'] .menu-panel {
+  --menu-from: -100%;
+}
+.menu-links > li {
+  animation: rise 0.5s var(--ease-soft) both;
+  animation-delay: calc(80ms + var(--i, 0) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-backdrop,
+  .menu-panel,
+  .menu-links > li {
+    animation: none;
+  }
+}
+
+/* Hero identity-card links: equal, touch-sized tiles. */
+.hero-link {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--line);
+  font-weight: 500;
+  color: var(--muted);
+  transition:
+    color 0.2s var(--ease-soft),
+    border-color 0.2s var(--ease-soft),
+    background-color 0.2s var(--ease-soft);
+}
+.hero-link:hover {
+  color: var(--fg);
+  border-color: var(--line-strong);
+  background: color-mix(in oklab, var(--fg) 4%, transparent);
 }

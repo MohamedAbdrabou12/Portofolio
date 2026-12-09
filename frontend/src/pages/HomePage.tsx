@@ -9,6 +9,7 @@ import {
   ExperienceSnapshot,
   FeaturedWork,
   HumanAi,
+  MeetMira,
   Principles,
 } from '@/features/home/Sections'
 
@@ -21,6 +22,7 @@ export default function HomePage() {
       <Paths />
       <Capabilities />
       <FeaturedWork />
+      <MeetMira />
       <Principles />
       <HumanAi />
       <ExperienceSnapshot />

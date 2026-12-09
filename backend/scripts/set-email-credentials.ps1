@@ -5,7 +5,7 @@
 .DESCRIPTION
   Gmail needs an App Password (not your account password):
     Google Account -> Security -> 2-Step Verification (must be on) -> App passwords
-    -> create one named "MOHAMED.AI" and copy the 16 characters.
+    -> create one named "Mohamed Abdrabou.ai" and copy the 16 characters.
   The password is read with hidden input, so it never appears in terminal history,
   a chat transcript or any committed file. Unrelated lines in backend/.env are kept.
 
@@ -33,7 +33,7 @@ $values = [ordered]@{
   SMTP_SSL        = 'false'
   SMTP_USERNAME   = $Account
   SMTP_PASSWORD   = $plain
-  EMAIL_FROM      = "MOHAMED.AI <$Account>"
+  EMAIL_FROM      = "Mohamed Abdrabou.ai <$Account>"
   NOTIFY_EMAIL_TO = $NotifyTo
 }
 $lines = if (Test-Path $envFile) { @(Get-Content $envFile) } else { @('# Local development settings. Never commit this file.') }

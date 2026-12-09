@@ -1,7 +1,7 @@
 [project]
 name = "mohamed-ai-backend"
 version = "0.1.0"
-description = "MOHAMED.AI backend: FastAPI modular monolith"
+description = "Mohamed Abdrabou.ai backend: FastAPI modular monolith"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.165,<1",
