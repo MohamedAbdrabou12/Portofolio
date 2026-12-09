@@ -2,6 +2,7 @@ import { useI18n } from '@/app/providers/i18n'
 import { Seo } from '@/components/Seo'
 import { personJsonLd, websiteJsonLd } from '@/lib/structuredData'
 import { Hero } from '@/features/home/Hero'
+import { Paths } from '@/features/home/Paths'
 import {
   Capabilities,
   CtaBand,
@@ -17,6 +18,7 @@ export default function HomePage() {
     <>
       <Seo jsonLd={[websiteJsonLd(locale), personJsonLd(locale)]} />
       <Hero />
+      <Paths />
       <Capabilities />
       <FeaturedWork />
       <Principles />

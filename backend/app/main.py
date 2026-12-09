@@ -39,7 +39,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if settings.seed_on_startup:
             try:
                 async with db.sessionmaker() as session:
-                    await seed(session, settings.content_dir)
+                    # Outside production, content/ edits always win (the container entrypoint
+                    # syncs once before workers start, see docker-entrypoint.sh).
+                    await seed(session, settings.content_dir, sync=not settings.is_production)
             except IntegrityError:
                 # Another worker seeded the same rows at the same moment; theirs won.
                 logger.info("seed_skipped_concurrent_worker")

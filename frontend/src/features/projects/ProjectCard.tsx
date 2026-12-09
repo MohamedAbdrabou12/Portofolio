@@ -42,7 +42,10 @@ export function ProjectCard({ project, index }: { project: Project; index?: numb
           />
         </h3>
         <p className="mt-1 text-sm text-muted">{l(project.tagline)}</p>
-        <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-muted">{l(project.summary)}</p>
+        <p className="mt-4 text-sm leading-relaxed">
+          <span className="font-medium text-fg">{pt.myRole}: </span>
+          <span className="text-muted">{l(project.role)}</span>
+        </p>
         <div className="mt-auto pt-6">
           <ul className="flex flex-wrap gap-1.5" aria-label={t.pages.project.stack}>
             {project.stack.slice(0, 5).map((s) => (

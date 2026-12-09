@@ -1,94 +1,72 @@
-import {
-  Database,
-  ExternalLink,
-  LayoutTemplate,
-  Lock,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  Workflow,
-  type LucideIcon,
-} from 'lucide-react'
+import { ExternalLink, Lock } from 'lucide-react'
 import { useI18n } from '@/app/providers/i18n'
 import { GithubIcon } from '@/components/ui/BrandIcons'
 import { Picture } from '@/components/ui/Picture'
-import type { Domain, Project, ProjectStatus } from '@/features/content/types'
+import type { Project, ProjectStatus } from '@/features/content/types'
 import { cn } from '@/lib/cn'
+import { projectLayers } from './layers'
 
-const DOMAIN_ICON: Record<Domain, LucideIcon> = {
-  backend: Server,
-  frontend: LayoutTemplate,
-  auth: ShieldCheck,
-  database: Database,
-  devops: Workflow,
-  ai: Sparkles,
-}
-
-/** Small deterministic hash so each project gets stable, distinct artwork. */
+/** Small deterministic hash so each project gets a stable accent placement. */
 function seed(text: string): number {
   let h = 2166136261
   for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
   return h >>> 0
 }
 
-/** Short display name: the part of the title before a colon. */
-function shortName(project: Project): string {
-  return (project.title.en.split(':')[0] ?? project.title.en).trim()
+/** First words of an architecture item ("React 19 + TypeScript dashboards" -> "React 19"). */
+function chip(item: string): string {
+  const short = item.split(/[,(:+]| with | and | for /)[0]!.trim()
+  return short.length > 22 ? `${short.slice(0, 21)}…` : short
 }
 
 /**
- * Generated cover artwork for projects without a verified screenshot. It is decorative
- * (the card already names the project), so it is hidden from assistive technology and never
- * pretends to be a screenshot.
+ * Cover for projects without a verified screenshot: a blueprint of the project's real layers and
+ * stack, so every card shows something true about how it is built. It repeats information that
+ * the card and case study give in text, so it is hidden from assistive technology.
  */
-function ArtCover({ project }: { project: Project }) {
+function BlueprintCover({ project }: { project: Project }) {
   const s = seed(project.slug)
-  const x = 20 + (s % 60)
-  const y = 15 + ((s >> 8) % 50)
+  const glowX = 55 + (s % 35)
+  const glowY = 10 + ((s >> 8) % 40)
   const hue = s % 2 === 0 ? 'var(--accent)' : 'var(--signal)'
-  const other = s % 2 === 0 ? 'var(--signal)' : 'var(--accent)'
-  // A few deterministic "trace" lines, echoing an architecture diagram.
-  const traces = Array.from({ length: 4 }, (_, i) => {
-    const r = seed(`${project.slug}:${i}`)
-    const y0 = 20 + (r % 60)
-    const x1 = 30 + ((r >> 4) % 40)
-    const y1 = 20 + ((r >> 10) % 60)
-    return `M0 ${y0} H${x1} V${y1} H100`
-  })
+  const layers = projectLayers(project)
   return (
     <div
       aria-hidden="true"
+      dir="ltr"
       className="bg-sunken relative size-full overflow-hidden"
       style={{
-        backgroundImage: `radial-gradient(circle at ${x}% ${y}%, color-mix(in oklab, ${hue} 32%, transparent), transparent 60%), radial-gradient(circle at ${100 - x}% ${100 - y / 2}%, color-mix(in oklab, ${other} 18%, transparent), transparent 55%)`,
+        backgroundImage: `radial-gradient(circle at ${glowX}% ${glowY}%, color-mix(in oklab, ${hue} 22%, transparent), transparent 55%)`,
       }}
     >
-      <div className="bg-grid absolute inset-0 opacity-60" />
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
-        {traces.map((d, i) => (
-          <path
-            key={d}
-            d={d}
-            fill="none"
-            stroke={i % 2 ? other : hue}
-            strokeOpacity={0.35}
-            strokeWidth={0.4}
-            vectorEffect="non-scaling-stroke"
-          />
+      <div className="bg-grid absolute inset-0 opacity-50" />
+      <ol className="absolute inset-x-5 top-1/2 grid -translate-y-1/2 gap-2 sm:inset-x-6">
+        {layers.map((layer, i) => (
+          <li key={layer.name} className="relative flex items-center gap-3">
+            {/* connector between layers */}
+            {i < layers.length - 1 && (
+              <span className="absolute start-[0.3rem] top-1/2 h-[calc(100%+0.5rem)] w-px bg-[color-mix(in_oklab,var(--accent)_35%,transparent)]" />
+            )}
+            <span
+              className="relative size-[0.65rem] shrink-0 rounded-full border-2 bg-sunken"
+              style={{ borderColor: i === 0 ? hue : 'var(--line-strong)' }}
+            />
+            <span className="w-14 shrink-0 font-mono text-[0.62rem] tracking-[0.14em] text-muted uppercase">
+              {layer.name}
+            </span>
+            <span className="flex min-w-0 flex-wrap gap-1.5 overflow-hidden" style={{ maxHeight: '1.6rem' }}>
+              {layer.items.slice(0, 3).map((item) => (
+                <span
+                  key={item}
+                  className="rounded-md border border-line bg-[color-mix(in_oklab,var(--bg-elev)_80%,transparent)] px-2 py-0.5 text-[0.7rem] whitespace-nowrap text-fg/85"
+                >
+                  {chip(item)}
+                </span>
+              ))}
+            </span>
+          </li>
         ))}
-      </svg>
-      <span className="absolute end-4 top-4 flex gap-1.5 text-muted">
-        {project.domains.slice(0, 4).map((d) => {
-          const Icon = DOMAIN_ICON[d]
-          return <Icon key={d} className="size-4" />
-        })}
-      </span>
-      <p
-        dir="ltr"
-        className="absolute inset-x-5 bottom-4 line-clamp-2 text-[clamp(1.4rem,3.2vw,2rem)] leading-[1.05] font-semibold tracking-tight text-fg/85"
-      >
-        {shortName(project)}
-      </p>
+      </ol>
     </div>
   )
 }
@@ -120,7 +98,7 @@ export function ProjectCover({
           className="size-full object-cover object-top"
         />
       ) : (
-        <ArtCover project={project} />
+        <BlueprintCover project={project} />
       )}
     </div>
   )

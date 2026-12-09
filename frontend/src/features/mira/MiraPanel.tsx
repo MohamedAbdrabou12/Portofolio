@@ -25,7 +25,16 @@ const FOCUSABLE =
 
 let nextId = 1
 
-export default function MiraPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function MiraPanel({
+  open,
+  ask,
+  onClose,
+}: {
+  open: boolean
+  /** A question handed over by another part of the site (see bus.ts); sent once per id. */
+  ask?: { id: number; text: string } | null
+  onClose: () => void
+}) {
   const { t, locale } = useI18n()
   const m = t.mira
   const titleId = useId()
@@ -43,6 +52,16 @@ export default function MiraPanel({ open, onClose }: { open: boolean; onClose: (
   useEffect(() => {
     endRef.current?.scrollIntoView?.({ block: 'end' })
   }, [messages, pending])
+
+  const handled = useRef<number | null>(null)
+  useEffect(() => {
+    if (open && ask && handled.current !== ask.id && !pending) {
+      handled.current = ask.id
+      void send(ask.text)
+    }
+    // send is stable enough for this hand-off; re-running on its identity would resend.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, ask, pending])
 
   async function send(text: string) {
     const question = text.trim().slice(0, MAX_INPUT)

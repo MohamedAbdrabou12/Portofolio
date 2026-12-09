@@ -183,3 +183,39 @@ def test_enabled_provider_without_credentials_is_rejected() -> None:
         Settings(email_provider="smtp")
     with pytest.raises(ValidationError, match="RESEND_API_KEY"):
         Settings(email_provider="resend")
+
+
+def test_imap_delivery_check(monkeypatch: pytest.MonkeyPatch) -> None:
+    """--verify searches the inbox read-only for the exact Message-ID and polls until found."""
+    from app.modules.notifications import cli
+
+    calls: list[tuple[str, ...]] = []
+
+    class FakeImap:
+        def __init__(self, host: str, port: int, timeout: float) -> None:
+            assert (host, port) == ("imap.gmail.com", 993)
+            self.searches = 0
+
+        def __enter__(self) -> FakeImap:
+            return self
+
+        def __exit__(self, *exc: object) -> None:
+            return None
+
+        def login(self, user: str, password: str) -> None:
+            calls.append(("login", user))
+
+        def select(self, mailbox: str, readonly: bool) -> None:
+            assert mailbox == "INBOX" and readonly is True
+
+        def search(self, charset: object, *criteria: str) -> tuple[str, list[bytes]]:
+            calls.append(criteria)
+            self.searches += 1
+            return "OK", [b"7" if self.searches > 1 else b""]
+
+    monkeypatch.setattr(cli.imaplib, "IMAP4_SSL", FakeImap)
+    monkeypatch.setattr(cli.time, "sleep", lambda _s: None)
+    assert cli.find_in_inbox("imap.gmail.com", "me@gmail.com", "pw", "<id@x>", timeout=60)
+    assert calls[0] == ("login", "me@gmail.com")
+    assert calls[1] == ("HEADER", "Message-ID", '"<id@x>"')
+    assert len(calls) == 3  # polled twice
