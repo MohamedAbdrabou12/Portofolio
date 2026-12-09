@@ -5,7 +5,8 @@ services:
   proxy:
     image: caddy:2.10-alpine
     restart: unless-stopped
-    ports: ["80:80", "443:443"]
+    # Host ports are configurable so CI runners (where 80/443 may be taken) can use high ports.
+    ports: ["${HTTP_PORT:-80}:80", "${HTTPS_PORT:-443}:443"]
     environment:
       DOMAIN: ${DOMAIN:-localhost}
     volumes:

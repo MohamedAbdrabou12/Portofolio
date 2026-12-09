@@ -1,5 +1,6 @@
 import { ArrowRight, Boxes, BrainCircuit, Database, LayoutPanelTop, ServerCog, Wrench } from 'lucide-react'
 import { CTA_ROUTE } from '@/app/nav'
+import { Link } from 'react-router'
 import { useI18n } from '@/app/providers/i18n'
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
@@ -115,6 +116,13 @@ export function HumanAi() {
             <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
             <span className="sr-only">{t.a11y.opensInNewTab}</span>
           </ButtonAnchor>
+          <Link
+            to="/about#ai-engineering"
+            className="mt-4 ms-1 inline-flex items-center gap-1.5 text-sm text-accent hover:underline sm:ms-5"
+          >
+            {h.aiProfileCta}
+            <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </Section>

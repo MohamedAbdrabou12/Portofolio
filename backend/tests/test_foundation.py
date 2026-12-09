@@ -107,3 +107,20 @@ def test_database_url_is_composed_from_parts_with_escaping() -> None:
 def test_explicit_database_url_wins_over_parts() -> None:
     s = Settings(database_url="sqlite+aiosqlite:///x.db", database_host="localhost")
     assert s.database_url == "sqlite+aiosqlite:///x.db"
+
+
+async def test_startup_survives_a_concurrent_seed(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two workers seeding a fresh database at once must not crash the loser (CI regression)."""
+    from sqlalchemy.exc import IntegrityError
+
+    import app.main as main_module
+
+    async def racing_seed(*_: object, **__: object) -> None:
+        raise IntegrityError("INSERT", {}, Exception("duplicate key"))
+
+    monkeypatch.setattr(main_module, "seed", racing_seed)
+    app = main_module.create_app(settings)
+    async with app.router.lifespan_context(app):
+        assert app.state.db is not None

@@ -1,10 +1,11 @@
-import { Download } from 'lucide-react'
+import { ArrowDown, Download } from 'lucide-react'
 import { useI18n } from '@/app/providers/i18n'
 import { Seo } from '@/components/Seo'
 import { ButtonAnchor } from '@/components/ui/Button'
 import { Picture } from '@/components/ui/Picture'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section, SectionHeader } from '@/components/ui/Section'
+import { AiProfileSection } from '@/features/aiProfile/AiProfileSection'
 import { formatRange } from '@/features/content/format'
 import { useEducation } from '@/features/content/hooks'
 import profile from '@content/profile.json'
@@ -87,10 +88,19 @@ export default function AboutPage() {
               />
               <h2 className="text-2xl font-semibold">{pa.aiTitle}</h2>
               <p className="mt-4 leading-relaxed text-muted">{pa.ai}</p>
+              <a
+                href="#ai-engineering"
+                className="relative mt-6 inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
+              >
+                {pa.aiProfile.title}
+                <ArrowDown className="size-4" aria-hidden="true" />
+              </a>
             </div>
           </Reveal>
         </div>
       </Section>
+
+      <AiProfileSection />
 
       <Section className="border-t border-line" labelledBy="education">
         <h2 id="education" className="text-2xl font-semibold">

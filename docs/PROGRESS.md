@@ -42,7 +42,9 @@ final engineering and deployment.
 | P003 record, DB wiring, NOVA → MIRA | PR #1 (docs/p003-directives) | squash | 36cfd6e ✅ | ✅ backend, frontend, docker-stack |
 | Phase 4: `/engineering` architecture explorer + `/ai-workflow` prompt explorer | PR #2 (feat/engineering-showcase) | squash | e724541 ✅ | ✅ backend, frontend, docker-stack |
 | Contact & administration: notification outbox + protected `/admin` dashboard | PR #3 (feat/admin-notifications) | squash | ddd0e04 ✅ | ✅ backend, frontend, docker-stack (incl. PostgreSQL container) |
-| LUMORA case study + project gallery (covers, status, link icons) | PR #4 (feat/portfolio-expansion) | squash | see `git log` | see PR checks |
+| LUMORA case study + project gallery (covers, status, link icons) | PR #4 (feat/portfolio-expansion) | squash | 6a82dfc ✅ | ✅ |
+| P004 setup: PostgreSQL connected, admin account, Gmail tooling, LUMORA as client | PR #5 | squash | da71d15 ✅ | ✅ |
+| AI-assisted engineering profile section | PR #6 (feat/ai-profile) | squash | see `git log` | see PR checks |
 
 From P003 onward, features merge through squash-merged PRs (ADR-013). Merged branches have been
 deleted from origin after an ancestry check (only `main` remains).
@@ -78,9 +80,7 @@ Earlier, on feat/contact:
   `/contact?type=collaboration` and `/privacy`: no horizontal overflow and no console errors.
 
 ## Known issues
-- CI `docker-stack` can fail intermittently with "address already in use" when the proxy binds its
-  ports on the GitHub runner. A re-run passes and the compose file is unchanged. If it recurs, consider
-  mapping the proxy to high ports in CI only.
+- ~~CI `docker-stack` "address already in use" on ports 80/443~~ fixed in PR #6: the proxy's host ports are now `HTTP_PORT`/`HTTPS_PORT` (default 80/443), and CI uses 8080/8443.
 - Email notifications are built but **not yet delivering**: the owner must set `EMAIL_PROVIDER` and
   credentials (see `DEPLOYMENT.md#email-notifications`), then confirm one real delivery in `/admin`.
 - Admin sign-in is not yet verified against PostgreSQL (only SQLite), pending the DB password.
@@ -110,6 +110,6 @@ Earlier, on feat/contact:
 
 ## Next steps
 1. Owner: Gmail App Password → `set-email-credentials.ps1` → `cli test-email` (the admin account exists).
-2. Portfolio: AI-assisted engineering profile section (LUMORA and the project gallery are done).
-3. MIRA (Phase 5), then quality, security and deployment.
+2. MIRA (Phase 5): knowledge base, retrieval, provider abstraction, guardrails, safe tools, widget. Then flip the "Being built here" AI capabilities to "Shown on this site".
+3. Quality, accessibility, performance and security pass; Docker and deployment preparation.
 4. Re-add analytics and MIRA sections to the privacy policy when those features ship.
