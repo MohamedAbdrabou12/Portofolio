@@ -317,6 +317,9 @@ export const en = {
       title: 'Professional experience',
       titleMuted: 'Verified roles and real responsibilities.',
       relatedProject: 'Related case study',
+      educationTitle: 'Education and training',
+      educationMore: 'Certificates and details',
+      caseStudies: 'See the case studies',
     },
     stack: {
       eyebrow: 'Stack',

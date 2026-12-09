@@ -67,7 +67,7 @@ export function ArchitectureExplorer() {
         ))}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.35fr_1fr]">
+      <div className="grid gap-6 xl:grid-cols-[1.35fr_1fr] xl:items-start">
         <div className="card relative flex flex-col overflow-hidden p-4 md:p-6">
           <div
             aria-hidden="true"

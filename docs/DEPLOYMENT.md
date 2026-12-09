@@ -1,36 +1,118 @@
 # Deployment
 
-> Status: Phase 1 scaffolding. Hosting is not chosen yet (it needs owner approval for any cost).
+> Status: the Docker stack is complete and verified in CI on every pull request (build, health checks,
+> TLS proxy, reads, a database write, MIRA, admin auth, migrations at head, data surviving a restart).
+> It has **not** been deployed to a public server yet: hosting and a domain need the owner's approval
+> because they cost money.
 
 ## Topology
-`Caddy (80/443)` → `frontend` (nginx, static build) and `/api/*` → `backend` (uvicorn) →
-`postgres` (volume `pgdata`) + `redis`.
+```
+Internet ─► Caddy (80/443, automatic HTTPS, security headers, CSP)
+              ├─ /api/*  ─► backend  (uvicorn, 2 workers, FastAPI)  ─► postgres (volume pgdata)
+              │                                                       └► redis (rate limits, cache)
+              └─ /*      ─► frontend (nginx, static SPA build)
+```
+Only Caddy publishes ports. Every service has a health check, and Caddy starts only after the frontend
+and backend report healthy. The backend container applies migrations and syncs `content/*.json` on
+every start (`backend/docker-entrypoint.sh`), so a deploy is always `build → up`.
 
-## Planned procedures
-- `docker compose up -d --build`
-- Migrations: `docker compose run --rm backend alembic upgrade head` (also run automatically on container start)
-- Content: the entrypoint runs `python -m app.db.seed --sync` once before the workers start, so `content/*.json`
-  changes reach the database on every deploy and workers never race to seed a fresh database
-- Backups: `pg_dump` cron to an off-host location (documented in Phase 8)
+## What CI verifies on every pull request
+The `docker-stack` job in `.github/workflows/ci.yml` builds every image with throwaway secrets, starts
+the stack with `--wait`, and then, through the HTTPS proxy:
+- `/api/health` is `ok`; projects are served from PostgreSQL; the SPA shell, a deep link, `robots.txt`
+  and `og.jpg` are served; the CSP header is present;
+- the admin API returns `401` without a session; MIRA answers in offline mode;
+- a contact submission is **stored** (numeric id returned);
+- `alembic check` passes inside the backend container (schema at head);
+- after `docker compose down` and `up` again, the stored submission is still there (the `pgdata`
+  volume persists) and the API serves projects again.
 
-## Local PostgreSQL
-The owner's native PostgreSQL 17 (Windows service `postgresql-x64-17`, binaries in `E:\PostgreSql\bin`)
-is the **local development** database (ADR-014). The Docker stack keeps its own `postgres` container.
-1. `pwsh -File backend/scripts/set-db-password.ps1`: hidden password prompt, which writes `DATABASE_HOST=localhost`,
-   `DATABASE_PORT=5432`, `DATABASE_NAME=Portofoilo`, `DATABASE_USER=postgres` and `DATABASE_PASSWORD`
-   to the git-ignored `backend/.env`.
-2. `cd backend; .venv\Scripts\python -m app.db.provision`: creates `Portofoilo` if it is missing
-   (`ENCODING 'UTF8'`, `LC_COLLATE/LC_CTYPE 'en-US'`, `LOCALE_PROVIDER libc`, `TEMPLATE template0`),
-   then prints owner, encoding and locale and flags any difference from the request. `--check` only reports.
-3. `.venv\Scripts\python -m alembic upgrade head`, then start the API.
+## Prerequisites (owner decisions)
+1. **A server** that runs Docker: a small Linux VPS with 1–2 GB RAM is enough. Compare current
+   prices before choosing; see "Hosting options" below. **Needs approval: monthly cost.**
+2. **A domain** with an `A` record (and `AAAA` for IPv6) pointing at the server. **Needs approval:
+   yearly cost.**
+3. Ports 80 and 443 open to the internet (Caddy needs 80 for the certificate challenge).
 
-Inside Docker, `localhost` is the container itself. To point a container at the host database, use
-`host.docker.internal`. This is not used by default, to avoid two competing production databases.
+## First deployment
+On the server (Ubuntu shown; any Linux with Docker Engine and the Compose plugin works):
+```bash
+# 1. Docker Engine + Compose plugin (official convenience script; review it first if you prefer)
+curl -fsSL https://get.docker.com | sh
+
+# 2. Code
+git clone https://github.com/MohamedAbdrabou12/Portofolio.git && cd Portofolio
+
+# 3. Configuration: never commit this file
+cp .env.example .env
+python3 -c "import secrets; print(secrets.token_urlsafe(32))"   # POSTGRES_PASSWORD
+python3 -c "import secrets; print(secrets.token_urlsafe(48))"   # JWT_SECRET
+python3 -c "import secrets; print(secrets.token_urlsafe(48))"   # IP_HASH_SALT
+nano .env   # set DOMAIN, SITE_URL=https://<domain>, the three secrets, and (optional) email below
+chmod 600 .env
+
+# 4. Build and start (first build takes a few minutes)
+docker compose up -d --build --wait
+
+# 5. Create your admin account (hidden password prompt; never an env variable)
+docker compose exec backend python -m app.modules.admin.cli create-admin --email you@example.com
+```
+
+### Environment variables (root `.env`)
+| Variable | Required | Purpose |
+|---|---|---|
+| `DOMAIN` | yes | Hostname Caddy serves and gets a certificate for (`localhost` for a local trial) |
+| `SITE_URL` | yes for production | `https://<domain>`: canonical URLs, sitemap, Open Graph tags, links in emails |
+| `POSTGRES_PASSWORD`, `JWT_SECRET`, `IP_HASH_SALT` | yes | Random secrets (commands above); the stack refuses to start without them |
+| `POSTGRES_USER`, `POSTGRES_DB` | no | Default `mohamed_ai` |
+| `HTTP_PORT`, `HTTPS_PORT` | no | Host ports, default 80/443 |
+| `EMAIL_PROVIDER` + SMTP/Resend settings | no | See "Email notifications"; `disabled` queues notifications |
+| `LLM_PROVIDER` | no | `offline` (default, free). `anthropic` needs `ANTHROPIC_API_KEY` and is optional |
+
+## Verify a deployment
+```bash
+docker compose ps                                   # every service "healthy"
+curl -fsS https://<domain>/api/health               # {"status":"ok",...}
+curl -fsS https://<domain>/api/v1/projects | head -c 200
+curl -sI https://<domain>/ | grep -i strict-transport-security
+```
+Then in a browser: the home page in EN and AR, a case study, MIRA, the contact form (a real
+message), and `/admin` (sign in, the message is in the inbox).
+
+## Updates and rollback
+```bash
+git pull && docker compose up -d --build --wait     # migrations + content sync run on start
+docker compose logs -f --tail=100 backend           # watch the start
+```
+Rollback: `git checkout <previous-tag-or-commit> && docker compose up -d --build --wait`. Migrations
+are additive so far; before downgrading across a migration, take a backup and run
+`docker compose exec backend alembic downgrade <revision>`.
+
+## Backups and restore
+The database is the only state worth keeping (submissions, notes, admin users). Content lives in Git.
+```bash
+# Backup (daily cron example: 0 3 * * * cd /path/Portofolio && ./backup.sh)
+docker compose exec -T postgres pg_dump -U mohamed_ai -d mohamed_ai -Fc > backup-$(date +%F).dump
+# Copy it off the server (another machine or object storage); a backup on the same disk is not a backup.
+
+# Restore into a running stack
+docker compose exec -T postgres pg_restore -U mohamed_ai -d mohamed_ai --clean --if-exists < backup-YYYY-MM-DD.dump
+```
+Test a restore once after the first deployment. `docker compose down -v` deletes the volume and
+**all data**: never use `-v` in production.
+
+## Security checklist
+- `.env` is `chmod 600`, never committed; secrets are random and unique to this server.
+- Only 80/443 are open (`ufw allow 80,443/tcp` plus SSH). PostgreSQL and Redis have no host ports.
+- Caddy sends HSTS, CSP, `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy and removes
+  the `Server` header. The API adds its own headers and a strict CSP for JSON responses.
+- Admin: HttpOnly + Secure + SameSite=Strict cookie, CSRF token on changes, login rate limit
+  (5 failures, then `429`), sessions revocable with "Sign out everywhere".
+- Keep the server patched (`unattended-upgrades`) and rebuild images monthly for base-image fixes.
 
 ## Admin dashboard
-- Create the first admin on the server (hidden password prompt, never an env variable):
-  `docker compose exec backend python -m app.modules.admin.cli create-admin --email you@example.com`.
-  `set-password` and `list-admins` work the same way. Locally: `cd backend; .venv\Scripts\python -m app.modules.admin.cli …`.
+- Create the first admin as shown above. `set-password` and `list-admins` work the same way. Locally:
+  `cd backend; .venv\Scripts\python -m app.modules.admin.cli …`.
 - Sign in at `/admin`. The cookie is `Secure`, so production must be served over HTTPS (Caddy does this).
   Browsers accept it on `http://localhost`; `ADMIN_COOKIE_SECURE=false` exists only for dev over plain
   HTTP on another hostname and is rejected in production.
@@ -38,8 +120,9 @@ Inside Docker, `localhost` is the container itself. To point a container at the 
 ## Email notifications
 **Gmail (recommended, P004 §1), locally:** `pwsh -File backend/scripts/set-email-credentials.ps1`
 (hidden input for the Gmail App Password; writes the SMTP settings below to `backend/.env`), then
-`cd backend; .venv\Scripts\python -m app.modules.notifications.cli test-email`. The CLI also has
-`status` (notifications by status) and `dispatch` (deliver due notifications once).
+`cd backend; .venv\Scripts\python -m app.modules.notifications.cli test-email --verify`. With
+`--verify` the CLI also checks over IMAP (read-only) that the message arrived in the inbox. The CLI
+also has `status` (notifications by status) and `dispatch` (deliver due notifications once).
 
 Set in the root `.env` (Docker) or `backend/.env` (local):
 - `EMAIL_PROVIDER=smtp` with `SMTP_HOST`, `SMTP_PORT` (587 STARTTLS, or 465 with `SMTP_SSL=true`),
@@ -49,21 +132,29 @@ Set in the root `.env` (Docker) or `backend/.env` (local):
 - `NOTIFY_EMAIL_TO` (default: the owner's public address) and `SITE_URL` (for the dashboard link).
 - The app refuses to start if a provider is selected without its credentials. While
   `EMAIL_PROVIDER=disabled`, notifications queue as `pending` and are sent once a provider is configured.
-- Verify with a real submission: the notification must show `sent` in `/admin`. Until that has been
-  observed, delivery is **not** claimed to work.
+- On the server: `docker compose exec backend python -m app.modules.notifications.cli test-email`.
+- Delivery is **not** claimed to work until a real message has arrived.
 
 ## SEO configuration
-- `SITE_URL` (root `.env`, passed to the frontend build as `VITE_SITE_URL`): the public origin, such as
-  `https://example.com`. When it is set, the build emits `sitemap.xml` (static routes + every project
-  in `content/projects.json`), adds the `Sitemap:` line to `robots.txt`, and injects default Open Graph
-  tags into `index.html` (social scrapers do not run JavaScript).
-- When it is empty (the default until a domain is approved), only `robots.txt` is emitted and
-  canonical/OG URLs use the request origin at runtime.
+- `SITE_URL` (passed to the frontend build as `VITE_SITE_URL`): when set, the build emits `sitemap.xml`
+  (static routes + every project in `content/projects.json`), adds the `Sitemap:` line to `robots.txt`,
+  and injects default Open Graph tags into `index.html` (social scrapers do not run JavaScript).
+- When it is empty, only `robots.txt` is emitted and canonical/OG URLs use the request origin.
+- After the first deploy, submit the sitemap in Google Search Console (free).
 - The OG image `frontend/public/og.jpg` is generated by `npm run og` (sharp, from the approved headshot).
 
-## Hosting options (to evaluate in Phase 8 with the owner)
+## Local development database
+The owner's native PostgreSQL 17 (Windows service `postgresql-x64-17`, binaries in `E:\PostgreSql\bin`)
+is the **local development** database (ADR-014). The Docker stack keeps its own `postgres` container.
+1. `pwsh -File backend/scripts/set-db-password.ps1`: hidden password prompt, which writes the
+   `DATABASE_*` settings to the git-ignored `backend/.env`.
+2. `cd backend; .venv\Scripts\python -m app.db.provision` creates `Portofoilo` if it is missing
+   (`--check` only reports).
+3. `.venv\Scripts\python -m alembic upgrade head`, then start the API.
+
+## Hosting options (owner decision)
 | Option | Fit | Notes |
 |---|---|---|
-| Small VPS (Hetzner / DigitalOcean / Contabo) + Docker Compose | Best fit: full stack incl. Postgres + Redis | ~US$5–10/month. Needs owner approval |
-| Managed containers (Fly.io / Render / Railway) | Good | Verify persistent volumes and pricing for Postgres and Redis before choosing |
-| Static frontend (Netlify / Vercel / Cloudflare Pages) + separate API host | Possible | Splits deploys. CORS required |
+| Small Linux VPS + Docker Compose | Best fit: runs this exact stack, including Postgres and Redis | Lowest monthly cost of the three; compare current prices |
+| Managed containers (Fly.io, Render, Railway) | Good | Check persistent volumes and the price of managed Postgres and Redis |
+| Static frontend host + separate API host | Possible | Splits deploys; needs CORS and two configurations |

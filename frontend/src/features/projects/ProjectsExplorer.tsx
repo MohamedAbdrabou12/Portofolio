@@ -81,7 +81,7 @@ export function ProjectsExplorer() {
 
         <div className="mt-4 grid gap-3">
           <fieldset className="flex flex-wrap items-center gap-2">
-            <legend className="eyebrow me-2 mb-2 w-full sm:mb-0 sm:w-auto">{pt.filterCategory}</legend>
+            <legend className="eyebrow me-2 mb-2 w-full sm:w-auto">{pt.filterCategory}</legend>
             <Chip active={!filters.category} onClick={() => set('category')}>{pt.all}</Chip>
             {CATEGORIES.map((c) => (
               <Chip key={c} active={filters.category === c} onClick={() => set('category', filters.category === c ? undefined : c)}>
@@ -90,7 +90,7 @@ export function ProjectsExplorer() {
             ))}
           </fieldset>
           <fieldset className="flex flex-wrap items-center gap-2">
-            <legend className="eyebrow me-2 mb-2 w-full sm:mb-0 sm:w-auto">{pt.filterDomain}</legend>
+            <legend className="eyebrow me-2 mb-2 w-full sm:w-auto">{pt.filterDomain}</legend>
             <Chip active={!filters.domain} onClick={() => set('domain')}>{pt.all}</Chip>
             {DOMAINS.map((d) => (
               <Chip key={d} active={filters.domain === d} onClick={() => set('domain', filters.domain === d ? undefined : d)}>
@@ -99,7 +99,7 @@ export function ProjectsExplorer() {
             ))}
           </fieldset>
           <fieldset className="flex flex-wrap items-center gap-2">
-            <legend className="eyebrow me-2 mb-2 w-full sm:mb-0 sm:w-auto">{pt.filterTech}</legend>
+            <legend className="eyebrow me-2 mb-2 w-full sm:w-auto">{pt.filterTech}</legend>
             {techs.map((s) => (
               <Chip key={s} active={filters.tech === s} onClick={() => set('tech', filters.tech === s ? undefined : s)}>
                 {s}
