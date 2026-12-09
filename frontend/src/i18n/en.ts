@@ -77,7 +77,7 @@ export const en = {
     proofLabel: 'At a glance',
     proof: {
       client: { label: 'Client platform', value: 'Itkan Academy: RBAC and per-branch data isolation' },
-      projects: { label: '{n} projects', value: '{c} in-depth case studies; {m} with public code', valueAll: '{c} in-depth case studies; all with public code' },
+      projects: { label: '{n} projects', value: '{c} in-depth case studies; {m} with public code', valueAll: 'All with public code; {c} in-depth case studies' },
       it: { label: 'IT support', value: 'Orange International Company, 2023' },
       training: { label: 'ITI Full Stack (Python)', value: 'Intensive training track, 2025' },
     },

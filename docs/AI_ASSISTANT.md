@@ -99,6 +99,14 @@ third person, names its sources and proposes at most three safe actions:
 - **Client:** relevant client work plus an editable inquiry draft built from the visitor's own words
   (nothing is sent until they press Send). Rates, timelines and availability are always refused.
 - **Technology:** the projects that really used it; an unknown technology is named as not shown.
+- **Capability topics** (auth and security, dashboards, booking and e-commerce, data modelling): quotes
+  the matching contribution lines of up to three projects, so a capability is only claimed where a
+  project shows it. For a client, an editable inquiry draft comes first.
+- **Years of experience:** exact dates and month counts per role, plus training, never a rounded or
+  "senior/junior" verdict.
+- **Location and relocation:** from the public profile (based in Dubai, open across the UAE);
+  anything not published is not assumed. Visa and residence questions stay private.
+- **GitHub:** the public profile link and the projects page.
 - **Unknown:** says it does not know, and points to the closest pages or the contact form. The response's `mode` field is `offline`, and the widget labels it.
 
 ## Privacy

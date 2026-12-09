@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -95,7 +96,9 @@ _RECRUITER = re.compile(
     re.I,
 )
 _CLIENT = re.compile(
-    r"\b(i need|we need|build (me|us|a|an)|my (business|company|startup|shop|clinic|school)|"
+    r"\b(i need|we need|need an? (website|site|app|platform|system|dashboard)|i run an?|"
+    r"can (he|you|mohamed) (help|build|make|develop)|"
+    r"build (me|us|a|an)|my (business|company|startup|shop|store|clinic|school|gym|restaurant)|"
     r"our (business|company|startup)|freelance|client|website for|app for|platform for|"
     r"help (me|us) build|work with (him|mohamed|you)|hire (you|mohamed) for|project for)\b|"
     r"(احتاج|نحتاج|ابني لي|موقع ل|تطبيق ل|منصه ل|مشروعي|شركتي|عمل حر)",
@@ -117,8 +120,58 @@ _SKILLS = re.compile(
     re.I,
 )
 _CONTACT = re.compile(
-    r"\b(contact|email|reach|whatsapp|phone|call|linkedin|get in touch)\b|(تواصل|بريد|واتساب|هاتف)",
+    r"\b(contact|email|reach|whatsapp|phone|call|linkedin|github|get in touch)\b|"
+    r"(تواصل|بريد|واتساب|هاتف|جيت هب)",
     re.I,
+)
+# Work location and relocation: answered from the public profile, never as a pricing question.
+_LOCATION = re.compile(
+    r"\b(relocat\w*|move to|willing to move|based in|where is he|where does he live|"
+    r"remote(ly)?|on-?site|hybrid|work from|time ?zone)\b|(ينتقل|الانتقال|عن بعد|اين يقيم|مقيم)",
+    re.I,
+)
+_YEARS = re.compile(
+    r"\b(how many years|years of experience|how long has he|how experienced|seniority|"
+    r"senior|junior|mid[- ]level)\b|(كم سنه|سنوات الخبره|سنوات خبره|كم سنوات)",
+    re.I,
+)
+# Capability topics: (name, question pattern, contribution pattern). Answers quote the projects'
+# own contribution lines, so a topic is only claimed where a project shows it.
+_TOPICS: tuple[tuple[str, re.Pattern[str], re.Pattern[str]], ...] = (
+    (
+        "auth",
+        re.compile(
+            r"\b(auth\w*|security|secure|rbac|jwt|permissions?|login|access control)\b|"
+            r"(مصادقه|الامان|امان|صلاحيات|تسجيل الدخول)",
+            re.I,
+        ),
+        re.compile(r"auth|rbac|jwt|permission|password|login|csrf|session|hmac|isolation", re.I),
+    ),
+    (
+        "dashboard",
+        re.compile(
+            r"\b(dashboards?|admin panel|saas|back[- ]?office|internal tools?)\b|(لوحه تحكم|لوحات)",
+            re.I,
+        ),
+        re.compile(r"dashboard|admin", re.I),
+    ),
+    (
+        "booking",
+        re.compile(
+            r"\b(booking|bookings|book sessions|reservations?|e-?commerce|online store|cart|"
+            r"checkout|payments?)\b|(حجز|حجوزات|متجر|الدفع)",
+            re.I,
+        ),
+        re.compile(r"booking|cart|checkout|purchas|borrow", re.I),
+    ),
+    (
+        "data",
+        re.compile(
+            r"\b(database|data model\w*|sql|migrations?|schema)\b|(قاعده بيانات|قواعد البيانات)",
+            re.I,
+        ),
+        re.compile(r"model|migration|alembic|sql|schema", re.I),
+    ),
 )
 _CV = re.compile(r"\b(cv|resume|résumé)\b|(السيره الذاتيه|سيرته)", re.I)
 _PLATFORM = re.compile(
@@ -231,6 +284,13 @@ _LAYERS_AR = {
 }
 
 
+DRAFT_NOTE = {
+    "en": "I've drafted an inquiry from your message that you can edit; nothing is sent until "
+    "you press Send.",
+    "ar": "أعددت لك مسودة استفسار من رسالتك يمكنك تعديلها؛ لا يُرسل شيء قبل أن تضغط إرسال.",
+}
+
+
 def _aspect(text: str) -> str | None:
     return next((name for name, pattern in _ASPECTS if pattern.search(text)), None)
 
@@ -301,6 +361,8 @@ class Intent:
     aspect: str | None = None
     # True when the question points back at something ("its stack", "similar ones").
     refers_back: bool = False
+    # Capability topic (auth, dashboard, booking, data) when the question asks about one.
+    topic: str | None = None
 
 
 # --- the guide -----------------------------------------------------------------------------------
@@ -374,10 +436,18 @@ class Guide:
 
         if _HELLO.match(text):
             return Intent("hello")
+        # Location before rates: "available to relocate?" is about where he works, not pricing.
+        if _LOCATION.search(text) and not projects:
+            return Intent("location", persona)
         if _RATES.search(text):
             return Intent("rates", persona)
+        if _YEARS.search(text) and not projects:
+            return Intent("years", persona)
         if projects:
             return Intent("project", persona, projects=projects, techs=techs, aspect=aspect)
+        topic = next((name for name, pattern, _ in _TOPICS if pattern.search(text)), None)
+        if topic and not _PLATFORM.search(text):
+            return Intent("topic", persona, topic=topic)
         if missing and not techs:
             return Intent("missing_tech", persona, missing_tech=missing)
         if techs and not _PLATFORM.search(text):
@@ -520,6 +590,34 @@ class Guide:
             "contact": (
                 ["What are Mohamed's main projects?", "Download his CV", "What is his experience?"],
                 ["ما أبرز مشاريع محمد؟", "أين سيرته الذاتية؟", "ما خبراته العملية؟"],
+            ),
+            "years": (
+                [
+                    "What did he build at Itkan Academy?",
+                    "Where did he study?",
+                    "Which projects show his backend skills?",
+                ],
+                [
+                    "ماذا بنى في أكاديمية إتقان؟",
+                    "أين درس؟",
+                    "ما المشاريع التي تُظهر مهاراته في الواجهات الخلفية؟",
+                ],
+            ),
+            "location": (
+                ["What is his work experience?", "How can I contact Mohamed?", "Download his CV"],
+                ["ما خبراته العملية؟", "كيف أتواصل مع محمد؟", "أين سيرته الذاتية؟"],
+            ),
+            "topic": (
+                [
+                    "What was the architecture of Itkan Academy?",
+                    "What client projects has he delivered?",
+                    "How can I contact Mohamed?",
+                ],
+                [
+                    "ما البنية المعمارية لمشروع أكاديمية إتقان؟",
+                    "ما المشاريع التي نفّذها لعملاء؟",
+                    "كيف أتواصل مع محمد؟",
+                ],
             ),
         }
         if intent.name in extra:
@@ -927,7 +1025,7 @@ class Guide:
                     "وقواعد بيانات PostgreSQL، وواجهات React وAngular متجاوبة، مع خلفية في الدعم الفني تساعده في التشغيل.",
                     "أعمال لعملاء:",
                     *work,
-                    "أعددت لك مسودة استفسار من رسالتك يمكنك تعديلها؛ لا يُرسل شيء قبل أن تضغط إرسال.",
+                    DRAFT_NOTE["ar"],
                 ]
             )
         else:
@@ -938,8 +1036,7 @@ class Guide:
                     "support background to keep them running.",
                     "Client work:",
                     *work,
-                    "I've drafted an inquiry from your message that you can edit; nothing is sent "
-                    "until you press Send.",
+                    DRAFT_NOTE["en"],
                 ]
             )
         actions = [
@@ -1006,13 +1103,112 @@ class Guide:
                 f"message him on WhatsApp at {c['phoneDisplay']}, or use LinkedIn. He is based "
                 "in Dubai (GMT+4)."
             )
+        actions = [
+            t.run("prepare_contact", {"kind": "contact", "draft": ""}),
+            t.run("open_profile", {"target": "linkedin"}),
+            t.run("open_profile", {"target": "email"}),
+        ]
+        if "github" in q.lower() or "جيت هب" in q:
+            text = (
+                f"كوده العام على GitHub: {c['github']}. وكل دراسة حالة تربط بمستودعاتها."
+                if locale == "ar"
+                else f"His public code is on GitHub: {c['github']}. Each case study links "
+                "its own repositories."
+            )
+            actions = [
+                t.run("open_profile", {"target": "github"}),
+                t.run("navigate", {"route": "/projects"}),
+            ]
+        return GuideReply(text, actions)
+
+    def _a_location(self, i: Intent, q: str, _h: list[Hit], locale: str, t: Toolbox) -> GuideReply:
+        where = _loc(self.profile["location"], locale)
+        open_to = _loc(self.profile["availability"], locale)
+        if locale == "ar":
+            text = (
+                f"محمد مقيم في {where}، و{open_to}. لم تُنشر تفاصيل عن الانتقال إلى مدينة أخرى "
+                "أو عن العمل عن بُعد، لذا لن أفترضها؛ اسأله مباشرة وسيرد عليك شخصيًا."
+            )
+        else:
+            text = (
+                f"Mohamed is based in {where} and is {open_to[0].lower() + open_to[1:]}. "
+                "Relocation elsewhere and remote arrangements aren't published, so I won't assume "
+                "them; ask him directly and he replies personally."
+            )
         return GuideReply(
             text,
             [
                 t.run("prepare_contact", {"kind": "contact", "draft": ""}),
-                t.run("open_profile", {"target": "linkedin"}),
-                t.run("open_profile", {"target": "email"}),
+                t.run("download_cv", {}),
             ],
+        )
+
+    def _a_years(self, i: Intent, q: str, _h: list[Hit], locale: str, t: Toolbox) -> GuideReply:
+        ar = locale == "ar"
+        today = date.today()
+
+        def months(start: str, end: str | None) -> int:
+            y1, m1 = (int(x) for x in start.split("-"))
+            y2, m2 = (int(x) for x in end.split("-")) if end else (today.year, today.month)
+            return max(1, (y2 - y1) * 12 + (m2 - m1) + 1)
+
+        def length(n: int) -> str:
+            if ar:
+                return f"نحو {n} شهرًا" if n < 24 else f"نحو {n // 12} سنوات"
+            return f"about {n} months" if n < 24 else f"about {n // 12} years"
+
+        lines = [
+            "أفضّل أن أعطيك التواريخ بدل رقم مُقرَّب:"
+            if ar
+            else "I'd rather give you the dates than a rounded number:"
+        ]
+        for e in self.experience:
+            span = _span(e["start"], e.get("end"), locale)
+            role = f"{_loc(e['title'], locale)}{_sep(locale)}{_loc(e['org'], locale)}"
+            lines.append(f"• {role}: {span} ({length(months(e['start'], e.get('end')))})")
+        lines.append("التدريب:" if ar else "Training:")
+        for ed in self.education:
+            if ed["kind"] == "training":
+                lines.append(
+                    f"• {_loc(ed['program'], locale)}{_sep(locale)}{_loc(ed['institution'], locale)}: "
+                    f"{_span(ed['start'], ed.get('end'), locale)}"
+                )
+        return GuideReply(
+            "\n".join(lines),
+            [t.run("navigate", {"route": "/experience"}), t.run("download_cv", {})],
+        )
+
+    def _a_topic(self, i: Intent, q: str, _h: list[Hit], locale: str, t: Toolbox) -> GuideReply:
+        ar = locale == "ar"
+        pattern = next(c for name, _, c in _TOPICS if name == i.topic)
+        found: list[tuple[Project, list[str]]] = []
+        for p in sorted(self.projects, key=lambda x: x.order):
+            lines = [_loc(c, locale) for c in p.contributions if pattern.search(c.en)]
+            if lines:
+                found.append((p, lines[:2]))
+        if not found:
+            return self._a_search(i, q, _h, locale, t)
+        found = found[:3]
+        out = [
+            "هذا ما يُظهره عمله المنشور في هذا المجال:"
+            if ar
+            else "Here is where his published work shows this:"
+        ]
+        for p, lines in found:
+            out.append(f"{_loc(p.title, locale)}:")
+            out += [f"• {line}" for line in lines]
+        actions = [t.run("open_project", {"slug": p.slug}) for p, _ in found]
+        if i.persona == "client":
+            draft = self._draft(q, "collaboration", locale)
+            actions = [
+                t.run("prepare_contact", {"kind": "collaboration", "draft": draft}),
+                *actions,
+            ]
+            out.append(DRAFT_NOTE["ar" if ar else "en"])
+        return GuideReply(
+            "\n".join(out),
+            actions,
+            sources=[(_loc(p.title, locale), f"/projects/{p.slug}") for p, _ in found],
         )
 
     def _a_platform(
