@@ -35,9 +35,9 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 - ✅ Docs: NOVA renamed to **MIRA** (ADR-017). Code rename happens with Phase 5
 
 ## Phase 4: Engineering showcase
-- ⬜ Engineering workflow page
-- ⬜ Architecture explorer (interactive)
-- ⬜ Human-AI workflow + prompt explorer (real prompts)
+- ✅ Engineering page (`/engineering`): quality gates and how work ships
+- ✅ Architecture explorer: 12 components in 5 layers (10 live, 2 marked planned), 3 playable request flows, links to the code
+- ✅ Human-AI workflow (`/ai-workflow`): roles, 10-step loop with artifacts, verbatim prompt explorer (search + outline), course corrections
 - ⬜ AI Lab · Playground (live API) · Insights (blog)
 
 ## Phase 5: MIRA

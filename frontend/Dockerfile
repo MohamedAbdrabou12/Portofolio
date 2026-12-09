@@ -4,6 +4,8 @@ WORKDIR /srv/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY content/ /srv/content/
+# The prompt explorer bundles the verbatim owner prompts (public, reviewed for private data).
+COPY docs/prompts/ /srv/docs/prompts/
 COPY frontend/ ./
 # Public site origin (e.g. https://example.com). Empty: no sitemap; URLs use the request origin.
 ARG VITE_SITE_URL=
