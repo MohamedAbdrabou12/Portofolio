@@ -2,8 +2,8 @@
 
 > Status: the Docker stack is complete and verified in CI on every pull request (build, health checks,
 > TLS proxy, reads, a database write, MIRA, admin auth, migrations at head, data surviving a restart).
-> A **free** deployment (Cloudflare Pages + Render + Neon + Resend, no card) is prepared: see
-> [Free hosting](#free-hosting). It needs the owner's one-time sign-ups. Until then nothing is live.
+> **Live for free** at https://mohamed-ai.pages.dev (Cloudflare Pages + Vercel + Neon + Resend, no card):
+> see [Free hosting](#free-hosting). The Compose stack below remains the self-hosted option.
 
 ## Topology
 ```
@@ -154,89 +154,84 @@ is the **local development** database (ADR-014). The Docker stack keeps its own 
 
 ## Free hosting
 
-The no-cost deployment (P007, ADR-018). Every service below has a free plan that needs **no
-card**: sign in to each with your GitHub account. Secrets go **only** into the dashboards, never into chat,
-Git or this document.
+**Live since 2026-12-09** (P007–P009, ADR-018 and ADR-019). Everything runs on free plans with no card.
+
+| Part | Service | Address / id |
+|---|---|---|
+| Website + `/api` proxy | Cloudflare Pages (classic, Direct Upload) | **https://mohamed-ai.pages.dev** (project `mohamed-ai`) |
+| API | Vercel Hobby, Python Function, region `fra1` | https://mohamed-ai-api-peach.vercel.app (project `mohamed-ai-api`), reachable only through the proxy |
+| Database | Neon Free, AWS Frankfurt, Postgres 17 | project `mohamed-ai` (`damp-star-95324927`), database `mohamed_ai`, direct endpoint |
+| Email | Resend Free, sending-only key | sender `onboarding@resend.dev` → `mohamedabdrabou840@gmail.com` |
+| Keep-alive | GitHub Actions cron (`keep-alive`) | repo variable `SITE_URL` |
 
 ```
-Visitor ──HTTPS──> Cloudflare Pages (static site + _headers)
-                     └─ /api/* Pages Function ──X-Proxy-Secret, X-Client-IP──> Render (FastAPI, Docker)
+Visitor ──HTTPS──> Cloudflare Pages (static site, _headers CSP/HSTS)
+                     └─ /api/* Pages Function ──X-Proxy-Secret, X-Client-IP──> Vercel (FastAPI)
                                                                                ├─ Neon (Postgres)
-                                                                               └─ Resend (email API)
-GitHub Actions keep-alive ──every 10 min──> https://<site>/api/live   (no database query)
+                                                                               └─ Resend (HTTPS API)
+GitHub Actions ──every 10 min──> https://mohamed-ai.pages.dev/api/live   (no database query)
 ```
 
-Pick the Pages project name first (below: `mohamed-ai`). The site will be `https://mohamed-ai.pages.dev`.
-If the name is taken, use your own name in every step.
+**Why Vercel for the API.** Render needs a card to create services (its API returned 402, so it was
+dropped). Hugging Face Spaces blocks outbound port 5432, so it cannot reach Neon. Vercel runs FastAPI
+natively, needs no card on Hobby, and gives HTTPS, environment variables and runtime logs. Its Hobby plan
+is for personal, non-commercial use, which a personal portfolio is. Overages are never billed; the account
+is paused instead.
 
-### 1. Database: Neon
-1. <https://neon.tech> → sign up with GitHub → **New project**: Postgres 17, region **AWS Europe Central 1
-   (Frankfurt)** (same region as the API).
-2. **Connect** → turn **Connection pooling off** (the direct host, without `-pooler`) → copy the connection
-   string. It looks like `postgresql://user:…@ep-….eu-central-1.aws.neon.tech/neondb?sslmode=require`.
-   The backend accepts it unchanged.
+**Serverless adjustments (ADR-019).**
+- `NOTIFICATION_INLINE=true` and `NOTIFICATION_DISPATCHER=false`: a submission delivers due email inside
+  its own request, bounded at 8 s. A failure never fails the visitor's request; it stays pending and is
+  retried on the next submission or the admin's *retry* button.
+- `SEED_ON_STARTUP=false`: migrations and the content sync run from this machine (below), not at cold start.
+- `backend/scripts/build_vercel.py` assembles `backend/.vercel-build/` (API code, MIRA knowledge, `content/`,
+  and a `pyproject.toml` with `tool.vercel.entrypoint = "app.main:app"`, `framework: fastapi`, region `fra1`).
+- Rate limits use the in-memory store per function instance, which is weaker than Redis but needs no extra service.
 
-### 2. Email: Resend
-1. <https://resend.com> → sign up **with mohamedabdrabou840@gmail.com** (without a verified domain,
-   Resend only delivers to the account's own address, which is the notification inbox).
-2. **API Keys** → create a key with *Sending access* → copy it.
+**Production configuration** (values live only in the dashboards, set from files and the Neon CLI
+without being printed).
+- Vercel: `ENVIRONMENT=production`, `DATABASE_URL` (Neon direct URL, normalised to asyncpg),
+  `JWT_SECRET`, `IP_HASH_SALT`, `PROXY_SECRET`, `RESEND_API_KEY` (all *sensitive*), `EMAIL_PROVIDER=resend`,
+  `EMAIL_FROM`, `NOTIFY_EMAIL_TO`, `NOTIFICATION_INLINE=true`, `NOTIFICATION_DISPATCHER=false`,
+  `SEED_ON_STARTUP=false`, `LLM_PROVIDER=offline`, `SITE_URL` and `CORS_ORIGINS` = the Pages URL.
+- Pages (encrypted): `API_ORIGIN` = the Vercel URL, `PROXY_SECRET` (same value as Vercel's).
 
-### 3. API: Render
-1. <https://render.com> → sign up with GitHub → **New → Blueprint** → choose this repository. Render reads
-   `render.yaml` and asks for the values marked `sync: false`:
-   - `DATABASE_URL`: the Neon string from step 1
-   - `SITE_URL` and `CORS_ORIGINS`: `https://mohamed-ai.pages.dev`
-   - `RESEND_API_KEY`: the key from step 2
-2. **Apply.** The first build takes a few minutes. Migrations and the content seed run on start.
-3. Note the service URL (`https://mohamed-ai-api.onrender.com` or similar). In **Environment**, reveal
-   and copy the generated `PROXY_SECRET`.
-4. If Render asks for a card at the Blueprint step, use **New → Web Service** instead: Docker, *Free*
-   instance, Dockerfile path `./backend/Dockerfile`, build context `.`, health check path `/api/live`.
-   Then add the variables from `render.yaml` by hand. For the three `generateValue` keys, use long random
-   strings, e.g. `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
+**Redeploy** (from an up-to-date `main`; the CLIs signed in once with `npx vercel login` / `npx wrangler login`):
+```powershell
+pwsh -File infra/deploy-free.ps1              # API + site, then prints live health
+pwsh -File infra/deploy-free.ps1 -Only site   # frontend only
+```
+Neither service deploys automatically on push: both were created from the CLI, and continuous deploys
+would need long-lived API tokens stored as GitHub secrets. Run the script after merging.
 
-Check it: `https://<render-url>/api/live` returns `{"status":"ok"}`, and `/api/v1/profile` returns **403**.
-The 403 is correct: only the Pages proxy may call it.
+**Database tasks from this machine** (the Neon CLI supplies the URL; nothing is typed or printed):
+```powershell
+pwsh -File backend/scripts/remote-admin.ps1 -Command list-admins -NeonProject damp-star-95324927   # also runs migrations
+pwsh -File backend/scripts/remote-admin.ps1 -Command set-password -Email mohamedabdrabou840@gmail.com -NeonProject damp-star-95324927
+```
+Content edits: `DATABASE_URL="$(neon connection-string main --project-id damp-star-95324927 --database-name mohamed_ai --role-name mohamed_ai_owner)" backend/.venv/Scripts/python -m app.db.seed --sync`.
 
-### 4. Website: Cloudflare Pages
-1. <https://dash.cloudflare.com> → sign up → **Workers & Pages → Create → Pages → Connect to Git** →
-   this repository, production branch `main`.
-2. Build settings: framework preset *None*, root directory **`frontend`**, build command
-   **`npm run build`**, output directory **`dist`**.
-3. Variables (**Settings → Variables and Secrets**, production):
-   - `NODE_VERSION` = `22` and `VITE_SITE_URL` = `https://mohamed-ai.pages.dev` (both used at build time;
-     the second emits `sitemap.xml` and canonical URLs)
-   - `API_ORIGIN` = the Render URL from step 3
-   - `PROXY_SECRET` = the value copied from Render (type **Secret**)
-4. Save and deploy (or **Retry deployment** after adding the variables). Every push to `main` redeploys
-   both the site and, through `autoDeploy`, the API.
+**Verified on 2026-12-09.**
+- `/api/live` and `/api/health` (`database: ok`) answer through the proxy. A direct call to the Vercel API
+  returns 403, and admin routes return 401 without a session, with a forged cookie, a wrong password or an
+  unknown email.
+- MIRA answers in English and Arabic, including page context.
+- The contact form returns 422 on invalid input. A valid message was stored, and its notification was
+  `sent` through Resend inside the request.
+- Visitor audit against production: **0 problems** (13 routes × EN/AR × dark/light × desktop/mobile).
+  Playwright journeys against production: **10 passed**.
+- Security headers, `robots.txt`, `sitemap.xml` (18 URLs) and immutable asset caching are in place.
 
-### 5. Keep-alive and admin
-1. GitHub → repository **Settings → Secrets and variables → Actions → Variables** → new variable
-   `SITE_URL` = `https://mohamed-ai.pages.dev`. The `keep-alive` workflow then pings `/api/live` every
-   10 minutes, so visitors don't wait about a minute for a cold start. Without the variable it does nothing.
-2. Create your admin account from this machine. Both the Neon string and the password are typed with hidden input:
-   `pwsh -File backend/scripts/remote-admin.ps1 -Email mohamedabdrabou840@gmail.com`
-
-### 6. Verify (before calling it deployed)
-- `https://mohamed-ai.pages.dev` loads in EN/AR, dark/light. A deep link like `/projects/itkan-academy`
-  loads directly.
-- `https://mohamed-ai.pages.dev/api/health` → `"database":"ok"`. MIRA answers.
-- Send a contact message → it appears in `/admin` → **the email arrives** in Gmail (only then is
-  email delivery verified).
-- `curl -sI https://mohamed-ai.pages.dev` shows the CSP and HSTS headers from `frontend/public/_headers`.
-
-### Free-plan limits
+**Free-plan limits.**
 | Service | Limit that matters | Effect here |
 |---|---|---|
-| Render | 512 MB RAM, 750 instance-hours/month, sleeps after 15 idle minutes | One service fits; keep-alive avoids cold starts |
-| Neon | 0.5 GB storage, monthly compute hours, scales to zero when idle | `/api/live` never queries it; the retry sweep is hourly |
-| Resend | 100 emails/day, 3,000/month, own address only without a domain | Far above contact-form volume |
+| Vercel Hobby | Personal use; function invocations and duration quotas; paused (never billed) if exceeded | Far above portfolio traffic |
+| Neon Free | 0.5 GB storage, monthly compute hours, scales to zero | `/api/live` never wakes it |
+| Resend Free | 100/day, 3,000/month; only the account's own address without a verified domain | The only recipient is the owner |
 | Cloudflare Pages | 500 builds/month, 100,000 Function requests/day | Far above expected traffic |
-| GitHub Actions | Scheduled workflows pause after 60 days without repository activity | Push anything or re-enable the workflow |
+| GitHub Actions | Cron may run late; pauses after 60 days without repo activity | Push anything or re-enable it |
 
-A custom domain is optional and is the only part that costs money. Pages and Resend both accept one
-later, without code changes.
+A custom domain is optional and the only part that costs money. Pages, Vercel and Resend all accept one
+later without code changes. With a verified domain, Resend can also send from it.
 
 ## Hosting options (paid, owner decision)
 | Option | Fit | Notes |

@@ -51,6 +51,25 @@ From P003 onward, features merge through squash-merged PRs (ADR-013). Merged bra
 deleted from origin after an ancestry check (only `main` remains).
 
 ### Latest verified test results (run locally, 2026-12-09)
+- P008/P009 free deployment, **live** at https://mohamed-ai.pages.dev (ADR-019). Cloudflare Pages
+  (site + `/api` proxy) → Vercel Hobby (FastAPI, `fra1`, https://mohamed-ai-api-peach.vercel.app,
+  403 unless called through the proxy) → Neon Free (Frankfurt; 3 migrations at head, 13 content rows
+  seeded) and Resend (sending-only key). Render was dropped: its API demanded a card (402). Hugging Face
+  Spaces was ruled out because it blocks port 5432. Production checks run against the live site:
+  - `/api/live` and `/api/health` (`database: ok`) pass through the proxy.
+  - MIRA answers in EN and AR, including page context.
+  - The contact form returns 422 on invalid input. A valid submission was stored and its notification
+    was **sent** through Resend inside the request; inbox arrival is not yet confirmed by the owner.
+  - Admin routes return 401 without a session, with a forged cookie, a wrong password or an unknown
+    email. The admin account exists (id 1, active).
+  - Visitor audit: **0 problems** across 13 routes × EN/AR × themes × viewports, after fixing CSP-blocked
+    inlined fonts.
+  - Playwright: **10 passed** against production.
+  - Headers, robots and sitemap (18 URLs) are in place.
+
+  Code: `NOTIFICATION_INLINE`, bundled content dir, `build_vercel.py`, `infra/deploy-free.ps1`, fonts no
+  longer inlined, the proxy test moved out of `functions/`, `render.yaml` removed, keep-alive retargeted
+  (`SITE_URL` repo variable set). Backend `pytest` **135 passed**.
 - feat/p007-free-hosting (P007): free deployment prepared (ADR-018). Backend: `PROXY_SECRET` gate
   (403 without the proxy's header; `/api/live` and `/api/health` open), trusted `X-Client-IP` only behind
   the gate, Neon `postgresql://…?sslmode=require` URLs normalised to asyncpg, a database-free `/api/live`,
@@ -140,17 +159,16 @@ Earlier, on feat/contact:
 - Admin sign-in is not yet verified against PostgreSQL (only SQLite), pending the DB password.
 - ~~Many long content fields are English-only~~ translated in P006. The admin dashboard stays English-only by design (owner-only).
 
-- P007 free hosting (2026-12-09): prepared and tested, **not deployed**. It needs the owner's sign-ups at
-  Neon, Resend, Render and Cloudflare Pages (no card), so nothing is claimed live until the site is checked.
-  In production, email uses Resend (Render's free plan blocks SMTP); delivery is verified only when a real
-  message arrives.
+- Free hosting is **live** (P009, ADR-019). Still to confirm by the owner: (1) the Resend emails arrived
+  in Gmail; (2) one real admin sign-in at https://mohamed-ai.pages.dev/admin (only the owner knows the
+  password). Deploys are manual (`infra/deploy-free.ps1`).
 
 ## Open questions for the owner
 1. ~~C1/C2 education dates~~ **Resolved (P005 §1):** ITI Mar 2025 – Jul 2025 (certificate), Route Oct 2023 – Jan 2024.
 2. ~~C5 Zod in Learning Journey~~ **Resolved (P007):** owner confirmed he used Zod; restored in the stack and the sign-up/login contribution.
 3. Publish the **Route certificate** image on the site? (Assumed yes, by analogy with ITI.)
 4. ~~Feature LUMORA?~~ **Decided (P003 §6):** yes, presented as "In progress".
-5. ~~Hosting~~ **Decided (P007):** free hosting (ADR-018). Waiting on your one-time sign-ups: see `DEPLOYMENT.md#free-hosting`. A custom domain stays optional (the only paid part).
+5. ~~Hosting~~ **Done (P009):** live on free plans (ADR-019). A custom domain stays optional (the only paid part).
 6. Anthropic API key for MIRA's LLM mode (optional; it costs money per use, capped by `MIRA_DAILY_LLM_BUDGET`). Without one, MIRA runs in offline knowledge mode, which is live.
 7. ~~Submission notifications?~~ **Decided (P003 §4):** both email and the admin dashboard. Email
    credentials are still needed (e.g. a Gmail app password for SMTP, or a Resend API key). Until

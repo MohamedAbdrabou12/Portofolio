@@ -23,9 +23,11 @@ IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache", ".mypy_
 
 
 def build() -> Path:
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
+    OUT.mkdir(exist_ok=True)
+    for child in OUT.iterdir():  # keep .vercel/ (the CLI's project link) between builds
+        if child.name == ".vercel":
+            continue
+        shutil.rmtree(child) if child.is_dir() else child.unlink()
     shutil.copytree(BACKEND / "app", OUT / "app", ignore=IGNORE)
     shutil.copytree(BACKEND / "knowledge", OUT / "knowledge", ignore=IGNORE)
     shutil.copytree(REPO / "content", OUT / "content", ignore=IGNORE)
@@ -45,9 +47,9 @@ def build() -> Path:
     (OUT / ".python-version").write_text("3.12\n", encoding="utf-8")
     vercel = {
         "$schema": "https://openapi.vercel.sh/vercel.json",
+        "framework": "fastapi",
         # Same region as the Neon database (AWS eu-central-1, Frankfurt).
         "regions": ["fra1"],
-        "functions": {"app/main.py": {"maxDuration": 30}},
     }
     (OUT / "vercel.json").write_text(json.dumps(vercel, indent=2) + "\n", encoding="utf-8")
     return OUT

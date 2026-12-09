@@ -3,11 +3,11 @@
   Runs the admin CLI against the hosted (Neon) database from this machine.
 
 .DESCRIPTION
-  Render's free plan has no shell, so admin accounts are managed from here. The Neon connection
+  The serverless API has no shell, so admin accounts are managed from here. The Neon connection
   string is read with hidden input and only lives in this process's environment: it is never
   written to disk, to backend/.env, to the terminal history or to Git. The admin password is then
   prompted (hidden) by the CLI itself. Migrations are applied first, so this also works before
-  the first Render deploy has finished.
+  the first API deploy has finished.
 
   Usage (from anywhere):
     pwsh -File backend/scripts/remote-admin.ps1 -Email mohamedabdrabou840@gmail.com

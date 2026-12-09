@@ -140,7 +140,9 @@ See `docs/DESIGN_SYSTEM.md`.
 
 Docker Compose stack: `proxy` (Caddy, automatic HTTPS) → `frontend` (static nginx) and `backend`
 (uvicorn), `postgres`, `redis`. Health checks and persistent volumes are required. No purchases
-(domain or hosting) without Mohamed's approval. Docker is **not installed** on the current dev machine,
+(domain or hosting) without Mohamed's approval. **Live (free, no card):** https://mohamed-ai.pages.dev:
+Cloudflare Pages + `/api` proxy → Vercel (API) → Neon + Resend (ADR-019). Redeploy with
+`pwsh -File infra/deploy-free.ps1` after merging; production secrets live only in the dashboards. Docker is **not installed** on the current dev machine,
 so container builds are verified in CI. See `docs/DEPLOYMENT.md`.
 
 ## 10. Prompt engineering record

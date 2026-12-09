@@ -142,6 +142,9 @@ Assistant**. All capabilities and safety rules from ADR-007/008 carry over uncha
 
 
 ### ADR-018 Free hosting
+> **Partly superseded by ADR-019:** the API runs on Vercel, not Render. The proxy, Neon, Resend and
+> keep-alive parts still apply.
+
 **Context:** P007 asks for a deployment that costs nothing. The Compose stack (ADR-010) needs a VPS,
 which is paid.
 **Decision:** split the stack over free tiers, keeping the Compose stack as the self-hosted option:
@@ -164,3 +167,21 @@ Limits: Neon's 0.5 GB storage and monthly compute hours, Render's 512 MB RAM and
 go to the Resend account's own address (the owner's inbox, which is the only recipient). GitHub pauses
 scheduled workflows after 60 days without repository activity. Admin accounts are created from the
 owner's machine (`backend/scripts/remote-admin.ps1`) because the free plan has no shell.
+
+### ADR-019 API on Vercel instead of Render
+**Context:** P009. Render requires a card to create any service (its API returned 402), and the owner
+will not add one. Hugging Face Spaces blocks outbound port 5432 by default, so it cannot reach Neon.
+**Decision:** run the FastAPI app as one Vercel Python Function (Hobby plan, region `fra1` next to Neon),
+deployed from the CLI out of a generated bundle (`backend/scripts/build_vercel.py`, which adds `content/`
+and `tool.vercel.entrypoint`). Code changes are limited to what serverless needs:
+- `NOTIFICATION_INLINE`: email is delivered inside the submitting request (bounded, never fails it),
+  because a frozen function cannot run the background dispatcher. Retries happen on the next submission
+  or an admin retry.
+- The content directory falls back to a bundled `backend/content`.
+- Migrations and seeding run from the owner's machine through the Neon CLI, not at cold start.
+
+The Cloudflare proxy (`PROXY_SECRET`, `X-Client-IP`), Neon, Resend and the keep-alive are unchanged.
+**Consequences:** no card and no cost. Hobby is for personal, non-commercial use, which this portfolio
+is; overages pause the account instead of billing it. Cold starts take about 6 s (warm about 1 s through
+the proxy), so the keep-alive stays. Deploys are manual (`infra/deploy-free.ps1`) until long-lived
+tokens are added as GitHub secrets. In-memory rate limits are per instance.

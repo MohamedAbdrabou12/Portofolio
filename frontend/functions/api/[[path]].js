@@ -1,6 +1,6 @@
 // Cloudflare Pages Function: same-origin /api proxy to the backend (free hosting, ADR-018).
 // The browser only ever talks to the Pages domain, so the admin cookie stays first-party and
-// the CSP keeps connect-src 'self'. The backend (Render) rejects any request without the shared
+// the CSP keeps connect-src 'self'. The backend (Vercel) rejects any request without the shared
 // X-Proxy-Secret, so its public hostname cannot be used to bypass rate limits or spoof the IP.
 // Settings (Pages > Settings > Variables, encrypted): API_ORIGIN, PROXY_SECRET.
 

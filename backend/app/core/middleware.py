@@ -138,8 +138,8 @@ class BodySizeLimitMiddleware:
 class ProxySecretMiddleware:
     """Free-hosting gate: only the edge proxy (which knows the shared secret) may reach the API.
 
-    The backend's public *.onrender.com hostname would otherwise let anyone bypass the frontend
-    proxy and spoof X-Client-IP. Liveness probes stay open for the host and keep-alive pings.
+    The API host's public hostname (e.g. *.vercel.app) would otherwise let anyone bypass the
+    frontend proxy and spoof X-Client-IP. Liveness probes stay open for keep-alive pings.
     """
 
     OPEN_PATHS = frozenset({"/api/live", "/api/health"})
