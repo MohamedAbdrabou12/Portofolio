@@ -200,7 +200,7 @@ export function PromptExplorer() {
           </a>
           <nav aria-label={w.outline} className="mt-6 hidden lg:block">
             <p className="eyebrow text-[0.7rem]">{w.outline}</p>
-            <ol className="mt-2 grid max-h-72 gap-0.5 overflow-y-auto pe-1 text-xs">
+            <ol lang="en" dir="ltr" className="mt-2 grid max-h-72 gap-0.5 overflow-y-auto pe-1 text-xs">
               {visible
                 .filter((s) => s.title)
                 .map((s) => (

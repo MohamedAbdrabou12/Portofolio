@@ -8,7 +8,8 @@ import { cn } from '@/lib/cn'
  * components are listed beside the stack. Works with keyboard, touch and screen readers.
  */
 export function ArchitectureDiagram({ architecture }: { architecture: NonNullable<Project['architecture']> }) {
-  const { l } = useI18n()
+  const { t, l } = useI18n()
+  const name = (n: string) => t.pages.project.layers[n] ?? n
   const [active, setActive] = useState(0)
   const layers = architecture.layers
   const current = layers[active]
@@ -30,7 +31,7 @@ export function ArchitectureDiagram({ architecture }: { architecture: NonNullabl
                   i === active ? 'border-accent bg-[color-mix(in_oklab,var(--accent)_12%,transparent)]' : 'border-line hover:border-line-strong',
                 )}
               >
-                <span className="font-display font-medium">{layer.name}</span>
+                <span className="font-display font-medium">{name(layer.name)}</span>
                 <span className="font-mono text-xs text-muted">L{i + 1}</span>
               </button>
               {i < layers.length - 1 && (
@@ -41,12 +42,15 @@ export function ArchitectureDiagram({ architecture }: { architecture: NonNullabl
         </ol>
       </div>
       <div className="card bg-sunken p-5" aria-live="polite">
-        <p className="eyebrow">L{active + 1} / {current?.name}</p>
+        <p className="eyebrow">L{active + 1} / {current ? name(current.name) : null}</p>
         <ul className="mt-4 grid gap-2">
           {current?.items.map((item) => (
             <li key={item} className="flex items-center gap-2.5 text-sm">
               <span aria-hidden="true" className="bg-signal size-1.5 rounded-full" />
-              {item}
+              {/* Component names are technical identifiers; keep their punctuation order in RTL. */}
+              <span dir="ltr" lang="en">
+                {item}
+              </span>
             </li>
           ))}
         </ul>

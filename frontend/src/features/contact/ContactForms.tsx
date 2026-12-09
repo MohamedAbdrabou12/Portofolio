@@ -377,7 +377,7 @@ export function ContactForms({ initial = 'contact', draft }: { initial?: Kind; d
             className={cn(
               'min-h-10 rounded-full px-4 text-sm transition-colors',
               active === k
-                ? 'bg-[color-mix(in_oklab,var(--accent)_15%,transparent)] text-accent'
+                ? 'bg-accent font-medium text-accent-fg'
                 : 'text-muted hover:text-fg',
             )}
           >

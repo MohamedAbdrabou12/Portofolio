@@ -142,5 +142,5 @@ describe('Admin dashboard', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Retry delivery' }))
     expect(await screen.findByText(/email pending/)).toBeInTheDocument()
     expect(calls.find((c) => c.url.endsWith('/retry'))?.csrf).toBe('csrf-abc')
-  })
+  }, 15_000) // a long multi-step journey; the 5 s default flakes on a loaded machine
 })

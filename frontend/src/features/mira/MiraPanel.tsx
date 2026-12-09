@@ -2,6 +2,7 @@ import { ArrowUp, Download, ExternalLink, FileText, RotateCcw, Sparkles, X } fro
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Link, useLocation } from 'react-router'
 import { primaryNav, footerNav } from '@/app/nav'
+import { bundled } from '@/features/content/bundled'
 import { useI18n } from '@/app/providers/i18n'
 import { ApiError } from '@/lib/api'
 import { cn } from '@/lib/cn'
@@ -273,6 +274,7 @@ export default function MiraPanel({
 function MessageView({ msg, onNavigate }: { msg: Message; onNavigate: () => void }) {
   const { t } = useI18n()
   const m = t.mira
+  const pageLabel = usePageLabel()
   if (msg.role === 'user') {
     return (
       <div className="ms-8 rounded-2xl rounded-ee-sm bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] px-3 py-2 text-sm">
@@ -314,7 +316,7 @@ function MessageView({ msg, onNavigate }: { msg: Message; onNavigate: () => void
                   className="inline-flex items-center gap-1.5 text-xs text-accent hover:underline"
                 >
                   <FileText className="size-3.5" aria-hidden="true" />
-                  {s.title}
+                  {pageLabel(s.url.split('#')[0] ?? s.url) ?? s.title}
                 </Link>
               </li>
             ))}
@@ -328,13 +330,27 @@ function MessageView({ msg, onNavigate }: { msg: Message; onNavigate: () => void
 const chip =
   'inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line-strong px-3 text-xs font-medium hover:border-accent hover:text-accent'
 
+/** The visitor's-language name of a site page, or null for an unknown path. */
+function usePageLabel() {
+  const { t, l } = useI18n()
+  return (href: string): string | null => {
+    const item = [...primaryNav, ...footerNav].find((n) => n.to === href)
+    if (item) return t.nav[item.key]
+    const slug = href.match(/^\/projects\/([a-z0-9-]+)$/)?.[1]
+    const project = slug ? bundled.projects.find((p) => p.slug === slug) : undefined
+    return project ? l(project.title) : null
+  }
+}
+
+const PROFILE_KEYS = ['github', 'linkedin', 'whatsapp', 'email'] as const
+
 function ActionButton({ action, onNavigate }: { action: Action; onNavigate: () => void }) {
   const { t } = useI18n()
   const m = t.mira
-  const routeLabel = (href: string) => {
-    const item = [...primaryNav, ...footerNav].find((n) => n.to === href)
-    return item ? t.nav[item.key] : null
-  }
+  const routeLabel = usePageLabel()
+  const profile = PROFILE_KEYS.find((k) =>
+    k === 'email' ? action.href.startsWith('mailto:') : action.label.toLowerCase() === k,
+  )
   switch (action.type) {
     case 'navigate':
       if (!isInternal(action.href)) return null
@@ -375,7 +391,7 @@ function ActionButton({ action, onNavigate }: { action: Action; onNavigate: () =
           rel="noopener noreferrer"
           className={chip}
         >
-          {action.label}
+          {profile ? m.profiles[profile] : action.label}
           <ExternalLink className="size-3.5" aria-hidden="true" />
           <span className="sr-only">{t.a11y.opensInNewTab}</span>
         </a>

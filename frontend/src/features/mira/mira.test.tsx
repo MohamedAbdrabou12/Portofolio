@@ -64,10 +64,13 @@ describe('MIRA assistant', () => {
       locale: 'en',
       page: '/',
     })
-    expect(within(dialog).getByRole('link', { name: /Project: LUMORA/ })).toHaveAttribute(
+    // Sources are named in the visitor's language from the site's own titles, not the server label.
+    const sources = within(dialog).getByRole('heading', { name: 'Sources' }).parentElement!
+    expect(within(sources).getByRole('link', { name: /^LUMORA/ })).toHaveAttribute(
       'href',
       '/projects/lumora',
     )
+    expect(within(dialog).queryByText(/Project: LUMORA/)).toBeNull()
     const actions = within(dialog).getByRole('group', { name: 'Suggested actions' })
     const links = within(actions).getAllByRole('link')
     expect(links.map((a) => a.getAttribute('href'))).toEqual([

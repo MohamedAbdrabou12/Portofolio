@@ -220,6 +220,17 @@ _ASPECTS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 
+# Architecture layer names in content are fixed English keys; the site translates them the same way.
+_LAYERS_AR = {
+    "API": "واجهة API",
+    "Async": "المهام غير المتزامنة",
+    "Client": "الواجهة الأمامية",
+    "Data": "البيانات",
+    "Delivery": "التشغيل والنشر",
+    "Domain": "منطق الأعمال",
+}
+
+
 def _aspect(text: str) -> str | None:
     return next((name for name, pattern in _ASPECTS if pattern.search(text)), None)
 
@@ -501,7 +512,7 @@ class Guide:
                     "What client projects has he delivered?",
                 ],
                 [
-                    "حدثني عن إتقان أكاديمي",
+                    "حدثني عن أكاديمية إتقان",
                     "ما المشاريع التي تستخدم FastAPI؟",
                     "ما المشاريع التي نفّذها لعملاء؟",
                 ],
@@ -649,7 +660,9 @@ class Guide:
                 lines.append(f"بنية {name}:" if ar else f"How {name} is put together:")
                 lines.append(_loc(p.architecture.summary, locale))
                 lines += [
-                    f"• {layer.name}: {', '.join(layer.items)}" for layer in p.architecture.layers
+                    f"• {_LAYERS_AR.get(layer.name, layer.name) if ar else layer.name}: "
+                    f"{', '.join(layer.items)}"
+                    for layer in p.architecture.layers
                 ]
         elif aspect == "stack":
             lines.append(f"التقنيات المستخدمة في {name}:" if ar else f"{name} is built with:")

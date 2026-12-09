@@ -17,7 +17,7 @@ describe('theme', () => {
 describe('language', () => {
   it('switches to Arabic with RTL and persists it', async () => {
     renderWithApp(<p>page</p>)
-    await userEvent.click(screen.getByRole('button', { name: 'التبديل إلى العربية' }))
+    await userEvent.click(screen.getByRole('button', { name: /التبديل إلى العربية/ }))
     expect(document.documentElement.lang).toBe('ar')
     expect(document.documentElement.dir).toBe('rtl')
     expect(localStorage.getItem('mai-locale')).toBe('ar')

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useI18n } from '@/app/providers/i18n'
 import { Badge } from '@/components/ui/Badge'
 import { cn } from '@/lib/cn'
-import { useReducedMotion } from 'motion/react'
+import { useReducedMotion } from '@/lib/useReducedMotion'
 import { flows, layers, nodes, repoUrl, type ArchNode } from './architecture'
 
 const STEP_MS = 2600
@@ -15,7 +15,7 @@ const STEP_MS = 2600
 export function ArchitectureExplorer() {
   const { t, l, dir } = useI18n()
   const e = t.pages.engineering.explorer
-  const reduced = useReducedMotion() ?? false
+  const reduced = useReducedMotion()
   const [flowId, setFlowId] = useState<string | null>(null)
   const [step, setStep] = useState(0)
   const [playing, setPlaying] = useState(false)
