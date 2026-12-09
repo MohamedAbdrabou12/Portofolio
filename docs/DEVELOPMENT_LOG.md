@@ -65,3 +65,8 @@ Chronological, factual log. Newest entries at the bottom.
   file. Login and dashboard verified in a browser on PostgreSQL. Email: Gmail SMTP is a one-command setup
   (`set-email-credentials.ps1`) plus a `test-email` CLI. A new test drives the real SMTP client over a
   socket (protocol, Reply-To, header-injection guard). LUMORA reclassified as a client project.
+- **AI-assisted engineering profile (P003 §5).** A section on `/about` maps every topic P003 lists to an
+  evidence tier instead of a skill level. MCP is marked "Learning" (no server built), the OpenAI API
+  "Formal training" only, and RAG, LLM integration and tool calling "Being built here" until MIRA ships.
+  It reuses the 10-step loop and real course corrections from `/ai-workflow`. Tests pin these limits so a
+  later edit cannot quietly inflate a claim. The original CV is untouched; no generated CV was created.

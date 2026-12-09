@@ -29,7 +29,7 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 ## P003 additions (owner directives, 2026-12-09)
 - 🟨 Environment: GitHub automation (PR + squash, ADR-013), local PostgreSQL 17 wiring (ADR-014). DB auth is pending the owner's password
 - ✅ Contact: email notification outbox + providers (ADR-015); admin auth + API + `/admin` dashboard (ADR-016). Real delivery awaits the owner's email credentials
-- ⬜ Profile: "AI-Assisted Software Engineering & Development Workflow" section (truthful levels)
+- ✅ Profile: "AI-Assisted Software Engineering & Development Workflow" section on `/about#ai-engineering`: 12 capabilities, each tagged with its evidence tier (client work, shown here, formal training, being built, learning) and linked evidence; plain statement that there is no AI-specific job
 - ✅ LUMORA case study, shown as **In progress** (repo-verified facts; gaps stated)
 - ✅ Project gallery upgrade: real live-demo screenshots (`npm run shots`) or generated artwork, status badges, GitHub / demo / private indicators
 - ✅ Docs: NOVA renamed to **MIRA** (ADR-017). Code rename happens with Phase 5
