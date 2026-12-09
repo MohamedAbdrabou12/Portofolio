@@ -188,23 +188,31 @@ export const nodes: ArchNode[] = [
     id: 'admin',
     layer: 'api',
     name: 'Admin & notifications',
-    status: 'planned',
+    status: 'live',
     summary: {
-      en: 'Authenticated dashboard API and an email notification outbox for new submissions (ADR-015, ADR-016).',
-      ar: 'واجهة لوحة تحكم محمية وصندوق صادر لإشعارات البريد عند وصول رسائل جديدة.',
+      en: 'A protected /admin dashboard API and a transactional email outbox: every submission is stored first, then a notification is delivered with retries (ADR-015, ADR-016).',
+      ar: 'واجهة لوحة تحكم محمية في /admin وصندوق صادر للبريد: تُحفظ كل رسالة أولًا ثم يُرسل الإشعار مع إعادة المحاولة.',
     },
     responsibilities: [
       {
-        en: 'Argon2 password hashes, httpOnly session cookie, CSRF token',
-        ar: 'تجزئة Argon2 وجلسة بملف تعريف httpOnly ورمز CSRF',
+        en: 'bcrypt password hashes, HttpOnly SameSite=Strict session cookie, CSRF token, login rate limit',
+        ar: 'تجزئة bcrypt وجلسة بملف تعريف HttpOnly وSameSite=Strict ورمز CSRF وحد لمحاولات الدخول',
       },
       {
-        en: 'Retrying delivery with status tracking; the submission is saved even if email fails',
-        ar: 'إعادة محاولة الإرسال مع تتبع الحالة، وحفظ الرسالة حتى لو فشل البريد',
+        en: 'Outbox row written in the same transaction; backoff retries, failure logging, manual retry',
+        ar: 'سجل الإشعار يُكتب في نفس المعاملة؛ إعادة محاولة متدرجة وتسجيل الأخطاء وإعادة يدوية',
+      },
+      {
+        en: 'Search, filter, status, internal notes and archive for every message',
+        ar: 'بحث وتصفية وحالة وملاحظات داخلية وأرشفة لكل رسالة',
       },
     ],
-    tech: ['argon2-cffi', 'SMTP / Resend'],
-    files: ['docs/DECISIONS.md'],
+    tech: ['bcrypt', 'PyJWT', 'SMTP / Resend', 'TanStack Query'],
+    files: [
+      'backend/app/modules/admin/',
+      'backend/app/modules/notifications/service.py',
+      'frontend/src/features/admin/',
+    ],
   },
   {
     id: 'mira',
@@ -411,8 +419,8 @@ export const flows: Flow[] = [
       {
         node: 'admin',
         text: {
-          en: 'Planned: an outbox row triggers an email and shows up in /admin.',
-          ar: 'مخطط: سجل في الصندوق الصادر يرسل بريدًا ويظهر في لوحة التحكم.',
+          en: 'In the same transaction an outbox row is queued; the dispatcher emails the owner, retrying on failure, and the message appears in /admin.',
+          ar: 'في المعاملة نفسها يُضاف سجل إشعار؛ يرسل المُرسِل بريدًا للمالك مع إعادة المحاولة عند الفشل، وتظهر الرسالة في لوحة التحكم.',
         },
       },
     ],

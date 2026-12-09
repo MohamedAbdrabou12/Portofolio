@@ -401,7 +401,7 @@ export const en = {
         },
         {
           title: 'Contact, collaboration and feedback forms',
-          body: 'When you submit a form, the site stores the fields you provide (such as your name, email address and message) so that Mohamed can read and reply to it. Submissions are kept only as long as needed to handle them, and you can ask for deletion at any time.',
+          body: 'When you submit a form, the site stores the fields you provide (such as your name, email address and message) so that Mohamed can read and reply to it. A copy is also sent to his own email inbox as a notification. Submissions are kept only as long as needed to handle them, and you can ask for deletion at any time.',
         },
         {
           title: 'Abuse prevention',

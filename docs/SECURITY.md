@@ -7,7 +7,9 @@
 | LLM budget | Abuse / cost exhaustion | Per-client rate limit, global daily budget, input size cap, history trimming |
 | MIRA | Prompt injection → unwanted actions | Tools only *propose* allowlisted actions. Side effects need a user click. No file, env or shell access |
 | Forms | Spam / flooding | Rate limit, honeypot field, minimum fill time, size limits, Pydantic validation |
-| Admin API | Unauthorized access | JWT (short-lived), bcrypt hashes, admin routes isolated under `/api/v1/admin` |
+| Admin API | Unauthorized access | bcrypt hashes, CLI-only account creation, short-lived signed session in an `HttpOnly; Secure; SameSite=Strict` cookie, CSRF header, login rate limit, uniform login errors, session revocation, `no-store` (ADR-016) |
+| Notification email | Header injection / HTML injection from visitor input | CR/LF stripped from headers, visitor data HTML-escaped, visitor address used only as `Reply-To` |
+| Admin UI | Indexing / leaking private records | `/admin` is `noindex` and disallowed in robots.txt; records are fetched only from the authenticated API, never bundled |
 | API | Injection | SQLAlchemy parameterized queries only. Strict Pydantic schemas (`extra="forbid"`) |
 | Browser | XSS / clickjacking | CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`. React escaping, no `dangerouslySetInnerHTML` on user data |
 
@@ -18,7 +20,7 @@
 - [ ] Rate limiting (Redis; in-memory fallback for single-instance dev)
 - [ ] Structured logs without message bodies, emails or IPs (salted hash only)
 - [ ] Secrets only via env. `.env` is gitignored. `.env.example` is documented
-- [ ] Admin endpoints authenticated, tested for 401/403
+- [x] Admin endpoints authenticated, tested for 401/403 (`tests/test_admin.py`)
 - [ ] Dependency audit (`pip-audit`, `npm audit`) in CI
 
 ## Data collected (also shown on the public privacy page)

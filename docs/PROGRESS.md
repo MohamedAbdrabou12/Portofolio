@@ -38,12 +38,27 @@ final engineering and deployment.
 | SEO: robots/sitemap plugin, OG image, JSON-LD, 404 noindex, image cache fix | feat/seo | f3c39e2 | 8d87646 ✅ | ✅ 48171235587 |
 
 | P003 record, DB wiring, NOVA → MIRA | PR #1 (docs/p003-directives) | squash | 36cfd6e ✅ | ✅ backend, frontend, docker-stack |
-| Phase 4: `/engineering` architecture explorer + `/ai-workflow` prompt explorer | PR (feat/engineering-showcase) | squash | see `git log` | see PR checks |
+| Phase 4: `/engineering` architecture explorer + `/ai-workflow` prompt explorer | PR #2 (feat/engineering-showcase) | squash | e724541 ✅ | ✅ backend, frontend, docker-stack |
+| Contact & administration: notification outbox + protected `/admin` dashboard | PR #3 (feat/admin-notifications) | squash | see `git log` | see PR checks |
 
 From P003 onward, features merge through squash-merged PRs (ADR-013). Merged branches have been
 deleted from origin after an ancestry check (only `main` remains).
 
 ### Latest verified test results (run locally, 2026-12-09)
+- feat/admin-notifications: backend `pytest` **63 passed** (admin auth, CSRF, revocation, inbox
+  workflow, notification delivery/backoff/permanent failure/stuck recovery, template escaping, Resend
+  transport, settings validation, and the admin CLI in a fresh interpreter). `ruff` and `mypy` are clean.
+  Frontend: `eslint`, `tsc` and `vitest` are clean. The migration round-trips and `alembic check` passes (SQLite).
+- Live end-to-end (Playwright against the dev servers, SQLite): public submission `201` → unauthenticated
+  admin API `401` → wrong password shows the generic error → login sets `mai_admin` as
+  `HttpOnly; Secure; SameSite=Strict; Path=/api/v1/admin` → `/admin` is `noindex` → search, detail,
+  internal note, status change and archive all work (archived items leave the default inbox) → 390 px
+  has no horizontal overflow → sign-out revokes the session (`401` afterwards) → no console errors.
+- **Email delivery is not verified.** No provider credentials exist yet, so notifications are queued
+  as `pending` (shown in the dashboard banner). Delivery is covered by tests with fake and mocked
+  providers only.
+
+Earlier:
 - feat/seo: `vitest` **25 passed** (adds SEO tests, including a guard that JSON-LD never contains
   private fields and that `<` is escaped). Lint, typecheck and build are clean. The build was checked
   with and without `VITE_SITE_URL`. A real browser check (Playwright) found one canonical per page,
@@ -63,9 +78,9 @@ Earlier, on feat/contact:
 - CI `docker-stack` can fail intermittently with "address already in use" when the proxy binds its
   ports on the GitHub runner. A re-run passes and the compose file is unchanged. If it recurs, consider
   mapping the proxy to high ports in CI only.
-- Contact submissions are stored in the database, but there is no notification or admin inbox yet.
-  Both are being built now (P003 §4: email notifications **and** the admin dashboard, ADR-015/016).
-  The privacy policy promises only deletion on request.
+- Email notifications are built but **not yet delivering**: the owner must set `EMAIL_PROVIDER` and
+  credentials (see `DEPLOYMENT.md#email-notifications`), then confirm one real delivery in `/admin`.
+- Admin sign-in is not yet verified against PostgreSQL (only SQLite), pending the DB password.
 - Many long content fields are English-only and fall back from Arabic. Full AR translation is pending.
 
 ## Open questions for the owner
@@ -90,7 +105,7 @@ Earlier, on feat/contact:
 - The local PostgreSQL password is required for the real-database verification (owner action above).
 
 ## Next steps
-1. Contact: notification outbox + email providers; admin auth, API and `/admin` dashboard.
+1. Owner: email credentials, then a real delivery test; create the admin with the CLI.
 2. Portfolio: AI-assisted engineering profile section, LUMORA case study, richer project cards.
 3. MIRA (Phase 5), then quality, security and deployment.
 4. Re-add analytics and MIRA sections to the privacy policy when those features ship.

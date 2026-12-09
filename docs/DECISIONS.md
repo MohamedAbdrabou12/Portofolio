@@ -20,7 +20,7 @@ engineering recommendations made by the AI collaborator (P002 §8).
 | ADR-013 | Pull requests with squash merge, merged autonomously once checks pass | Owner (P003 §2) + AI | Accepted (supersedes local `--no-ff` merges) |
 | ADR-014 | Database topology: the owner's native PostgreSQL 17 (`Portofoilo`) for local development; the Compose `postgres` container for production; SQLite for hermetic tests | Owner (P003 §3) + AI | Accepted |
 | ADR-015 | Email notifications through a transactional outbox with a pluggable provider (SMTP / Resend) | Owner (P003 §4) + AI | Accepted |
-| ADR-016 | Admin auth: one database-backed admin, Argon2 hashes, a CLI for provisioning, an httpOnly session cookie and a CSRF token | Owner (P003 §4) + AI (security) | Accepted |
+| ADR-016 | Admin auth: database-backed admins, bcrypt hashes, a CLI for provisioning, an httpOnly session cookie and a CSRF token | Owner (P003 §4) + AI (security) | Accepted |
 | ADR-017 | Assistant renamed from NOVA to **MIRA** (Mohamed's Intelligent Responsive Assistant) | Owner (P003 §7) | Accepted (supersedes the name in ADR-007/008) |
 
 ---
@@ -124,12 +124,17 @@ prevents duplicates. No Celery: the volume is tiny and an in-process worker is e
 **Consequences:** real delivery is claimed only after a verified send. The admin can retry failures.
 
 ### ADR-016 Admin authentication
-**Decision:** `admin_users` table with Argon2id hashes (argon2-cffi). The first admin is created by
-`python -m app.modules.admin.cli create-admin` (interactive, hidden password), so there are no
-hardcoded or default credentials. Login issues a signed, short-lived session token in an
-`HttpOnly; Secure; SameSite=Strict` cookie, plus a CSRF token that mutating requests must echo in
-`X-CSRF-Token`. Login is rate-limited. All `/api/v1/admin/*` routes require the session.
+**Decision:** `admin_users` table with bcrypt hashes (cost 12; passwords of 12 characters to 72 bytes).
+Admins are created on the server with `python -m app.modules.admin.cli create-admin` (interactive,
+hidden password), so there are no hardcoded, default or env-supplied credentials. Login issues a
+signed HS256 session token (PyJWT, 8 h) in an `HttpOnly; Secure; SameSite=Strict` cookie scoped to
+`/api/v1/admin`. Mutating requests must echo a CSRF token (an HMAC of the session id) in
+`X-CSRF-Token`. Login is rate-limited (5 per 15 min per client) and returns the same error for an
+unknown email or a wrong password, with a dummy hash to keep timing uniform. A per-admin
+`token_version` revokes every session on logout or password change. Admin responses are `no-store`.
 **Consequences:** no tokens in localStorage, and admin data never reaches the public bundle.
+bcrypt was chosen over the originally planned Argon2 because it is already a mature, single
+dependency with no native build issues on Windows dev machines; both meet the requirement.
 
 ### ADR-017 MIRA
 **Decision:** the assistant planned as NOVA is now **MIRA: Mohamed's Intelligent Responsive

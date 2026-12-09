@@ -28,7 +28,7 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 
 ## P003 additions (owner directives, 2026-12-09)
 - 🟨 Environment: GitHub automation (PR + squash, ADR-013), local PostgreSQL 17 wiring (ADR-014). DB auth is pending the owner's password
-- ⬜ Contact: email notification outbox + providers (ADR-015); admin auth + API + `/admin` dashboard (ADR-016)
+- ✅ Contact: email notification outbox + providers (ADR-015); admin auth + API + `/admin` dashboard (ADR-016). Real delivery awaits the owner's email credentials
 - ⬜ Profile: "AI-Assisted Software Engineering & Development Workflow" section (truthful levels)
 - ⬜ LUMORA case study, shown as **In progress**
 - ⬜ Project gallery upgrade: covers, status, role, GitHub / demo / private indicators
@@ -48,7 +48,7 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 - ⬜ MCP server (read-only tools/resources) demo
 
 ## Phase 6: Backend advanced
-- ⬜ GitHub sync + cache · analytics · admin auth + API + dashboard (incl. submissions inbox, notifications, retention purge)
+- ⬜ GitHub sync + cache · analytics · retention purge (admin auth, API, dashboard, inbox and notifications are done; see P003 additions)
 
 ## Phase 7: Quality
 - ⬜ Playwright E2E, responsive sweep, a11y, Lighthouse, security review

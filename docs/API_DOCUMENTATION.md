@@ -46,5 +46,30 @@ get the same `201` shape with `id: null` and are **not stored**, so bots get no 
 Limits: 5 submissions per client per hour, 200 per hour globally (`429 rate_limited` +
 `Retry-After`). Clients are keyed by a salted HMAC of the IP; raw IPs are never stored.
 Request bodies over the configured size limit get `413`.
-Stored submissions are only readable via the database for now; the authenticated admin API
-arrives in Phase 6.
+Each stored submission also queues one email notification in the same transaction (ADR-015).
+The receipt never depends on email delivery.
+
+## Admin API (`/api/v1/admin`, ADR-016)
+Every route except `auth/login` requires the `mai_admin` session cookie (`401 unauthorized`
+otherwise). Every non-GET route except login also requires the `X-CSRF-Token` header returned by
+login/session (`403 csrf_failed`). Responses carry `Cache-Control: no-store`.
+
+| Method | Path | Description |
+|---|---|---|
+| POST | `/auth/login` | `{email, password}` → `200 {email, csrf_token, expires_at}` and sets the cookie. `401 invalid_credentials` (same for unknown email and wrong password). Rate-limited: 5 / 15 min per client |
+| GET | `/auth/session` | Current admin + a fresh `csrf_token` |
+| POST | `/auth/logout` | Revokes all sessions of this admin (bumps `token_version`) and clears the cookie. `204` |
+| GET | `/stats` | `{total, unread, by_kind, by_status, notifications: {status: n}, email_provider}` |
+| GET | `/submissions` | Paginated list. Query: `kind`, `status` (`new`\|`in_progress`\|`replied`\|`archived`; without it, archived items are hidden), `unread` (bool), `q` (≤ 100 chars; name, email, subject, message), `page`, `size` (1–100, default 25). Newest first |
+| GET | `/submissions/{id}` | Full submission with `details`, `notes` and `notifications` |
+| PATCH | `/submissions/{id}` | `{status?: new\|in_progress\|replied\|archived, read?: bool}` |
+| POST | `/submissions/{id}/notes` | `{body}` (1–5000) → `201` note with author and time |
+| POST | `/submissions/{id}/notifications/{nid}/retry` | Re-queues a **failed** notification (`409 conflict` for any other status) and wakes the dispatcher |
+
+### Notification lifecycle
+`pending` → `sending` → `sent` (with `sent_at`, provider and message id), or back to `pending` with
+exponential backoff (1, 2, 4 … 60 min) after a retryable error, or `failed` after 6 attempts or on a
+non-retryable error (such as rejected credentials). `last_error` keeps a short, secret-free message.
+Rows stuck in `sending` for 10 minutes (a crash mid-send) are returned to `pending`. A unique
+`(submission_id, channel)` constraint prevents duplicates. With `EMAIL_PROVIDER=disabled` nothing is
+sent and rows stay `pending`, which the dashboard shows as a banner.

@@ -40,3 +40,11 @@ Chronological, factual log. Newest entries at the bottom.
   and a verbatim prompt explorer (bundled via a `@docs` alias with `?raw`, plus a safe mini markdown
   renderer). Nav: Stack moved to the footer to fit Engineering and AI Workflow at 1024 px (verified,
   no overflow in EN/AR). The prompt texts were checked for private data before publishing.
+- **Contact & administration (feat/admin-notifications).** A transactional notification outbox
+  (SMTP / Resend / disabled) with backoff retries, permanent-failure detection and stuck-send
+  recovery, plus a protected `/admin` dashboard (bcrypt, HttpOnly cookie session, CSRF, rate-limited
+  login, revocation). A live Playwright run caught a real bug the unit tests missed: the admin CLI,
+  run on its own, failed because the `Submission` mapper was not registered. It was fixed by importing the
+  model registry, and a subprocess test now guards it. Collaboration subjects are now human-readable
+  ("Project inquiry: Web application") instead of raw keys. Compose passes unset variables as empty
+  strings, so blank email settings now fall back to defaults and a half-configured provider fails at startup.

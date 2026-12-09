@@ -12,7 +12,7 @@
 - Backups: `pg_dump` cron to an off-host location (documented in Phase 8)
 
 ## Local PostgreSQL
-The owner's native PostgreSQL 17 (Windows service `postgresql-x64-17`, binaries in `E:\PostgreSqlin`)
+The owner's native PostgreSQL 17 (Windows service `postgresql-x64-17`, binaries in `E:\PostgreSql\bin`)
 is the **local development** database (ADR-014). The Docker stack keeps its own `postgres` container.
 1. `pwsh -File backend/scripts/set-db-password.ps1`: hidden password prompt, which writes `DATABASE_HOST=localhost`,
    `DATABASE_PORT=5432`, `DATABASE_NAME=Portofoilo`, `DATABASE_USER=postgres` and `DATABASE_PASSWORD`
@@ -24,6 +24,26 @@ is the **local development** database (ADR-014). The Docker stack keeps its own 
 
 Inside Docker, `localhost` is the container itself. To point a container at the host database, use
 `host.docker.internal`. This is not used by default, to avoid two competing production databases.
+
+## Admin dashboard
+- Create the first admin on the server (hidden password prompt, never an env variable):
+  `docker compose exec backend python -m app.modules.admin.cli create-admin --email you@example.com`.
+  `set-password` and `list-admins` work the same way. Locally: `cd backend; .venv\Scripts\python -m app.modules.admin.cli …`.
+- Sign in at `/admin`. The cookie is `Secure`, so production must be served over HTTPS (Caddy does this).
+  Browsers accept it on `http://localhost`; `ADMIN_COOKIE_SECURE=false` exists only for dev over plain
+  HTTP on another hostname and is rejected in production.
+
+## Email notifications
+Set in the root `.env` (Docker) or `backend/.env` (local):
+- `EMAIL_PROVIDER=smtp` with `SMTP_HOST`, `SMTP_PORT` (587 STARTTLS, or 465 with `SMTP_SSL=true`),
+  `SMTP_USERNAME`, `SMTP_PASSWORD` and `EMAIL_FROM`. For Gmail, use an App Password (Google account
+  → Security → 2-Step Verification → App passwords), never the account password.
+- or `EMAIL_PROVIDER=resend` with `RESEND_API_KEY` and an `EMAIL_FROM` on a domain verified in Resend.
+- `NOTIFY_EMAIL_TO` (default: the owner's public address) and `SITE_URL` (for the dashboard link).
+- The app refuses to start if a provider is selected without its credentials. While
+  `EMAIL_PROVIDER=disabled`, notifications queue as `pending` and are sent once a provider is configured.
+- Verify with a real submission: the notification must show `sent` in `/admin`. Until that has been
+  observed, delivery is **not** claimed to work.
 
 ## SEO configuration
 - `SITE_URL` (root `.env`, passed to the frontend build as `VITE_SITE_URL`): the public origin, such as
