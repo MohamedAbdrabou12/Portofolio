@@ -113,6 +113,7 @@ async def test_attribution_rules(client: AsyncClient) -> None:
 async def test_in_progress_project_is_not_presented_as_finished(client: AsyncClient) -> None:
     lumora = (await client.get("/api/v1/projects/lumora")).json()
     assert lumora["status"] == "in_progress"
+    assert lumora["kind"] == "client"  # owner decision, P004 §3
     assert lumora["period"]["end"] is None
     assert lumora["links"].get("live") is None  # not deployed: no demo link
     assert lumora["cover"] is None and lumora["gaps"]  # no screenshots; gaps are stated

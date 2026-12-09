@@ -17,9 +17,11 @@ final engineering and deployment.
 | Chrome / browser MCP | ⬜ not available in this session | no browser MCP server or tool is exposed. Browser verification uses local Playwright Chromium (headless). To let Claude drive your real Chrome, enable the "Claude in Chrome" integration for Claude Code; it needs your approval in Chrome |
 | Other MCP | `claude-artifacts` (publishing pages), VS Code diagnostics | tool list |
 | PostgreSQL 17 | ✅ service `postgresql-x64-17` running (17.4, `E:\PostgreSql`), port 5432 accepting connections | `Get-Service`, `Test-NetConnection`, `psql --version` |
-| DB authentication | ⏸ **needs the owner** | `pg_hba.conf` requires scram-sha-256 and no password is configured on this machine (`password authentication failed`). Run `pwsh -File backend/scripts/set-db-password.ps1` once (hidden input, writes the git-ignored `backend/.env`) |
-| Database `Portofoilo` | ⏸ unverified (blocked by auth) | then run `cd backend; .venv\Scripts\python -m app.db.provision`. It creates the database with the requested UTF8 / en-US / libc settings if missing, reports any locale mismatch, and never drops anything |
-| Backend → PostgreSQL | ⏸ wired, not yet connected | `DATABASE_HOST/PORT/NAME/USER/PASSWORD` settings build an escaped asyncpg URL (tests cover this) |
+| DB authentication | ✅ connected (2026-12-09) | no saved credential existed (no pgpass, no PG env vars, no `backend/.env`; other local projects use their own roles, not borrowed). The owner's temporary local-only password worked and is stored only in the git-ignored `backend/.env`. The PostgreSQL password was **not** changed |
+| Database `Portofoilo` | ✅ verified | already existed and was empty; `provision --check`: owner postgres, UTF8, en-US/en-US, libc, connection limit −1, `pg_default`. Nothing dropped or reset |
+| Backend → PostgreSQL | ✅ migrated and serving | `alembic upgrade head` (3 revisions) and `alembic check` are clean on PG 17; content seeded; the dev API runs on it (`/api/health` database ok) |
+| Admin account | ✅ `mohamedabdrabou840@gmail.com` | created with the CLI; a random password is in `%USERPROFILE%\.mohamed-ai\admin-credentials.txt` (owner-only ACL, outside the repo). Login, inbox, note, status, archive and logout were verified in a browser against PostgreSQL |
+| Email (Gmail SMTP) | ⏸ **needs the owner's Gmail App Password** | everything else is built and tested (queue, retries, dashboard, real-socket SMTP test). Run `pwsh -File backend/scripts/set-email-credentials.ps1`, then `python -m app.modules.notifications.cli test-email`. Delivery is not claimed until that email arrives |
 | Docker | ⬜ not installed | `docker` is not on PATH. Container builds are verified in CI (docker-stack job). Installing Docker Desktop (WSL2) is a system change for the owner to decide |
 
 ## Completed
@@ -94,8 +96,9 @@ Earlier, on feat/contact:
 7. ~~Submission notifications?~~ **Decided (P003 §4):** both email and the admin dashboard. Email
    credentials are still needed (e.g. a Gmail app password for SMTP, or a Resend API key). Until
    then the notification is stored as pending and no delivery is claimed.
-8. LUMORA: is it your own venture or a client's? It is shown as "Personal project" until you confirm. Can screenshots of its local build (without client photos) be published?
-9. PostgreSQL password: run `backend/scripts/set-db-password.ps1` (see the Environment report).
+8. ~~LUMORA classification~~ **Decided (P004 §3):** client project; no local screenshots or client materials.
+9. ~~PostgreSQL password~~ **Done (P004 §4):** connected with the temporary local-only password. Change it later with `backend/scripts/set-db-password.ps1` if you rotate it.
+10. Gmail App Password for notifications (see the Environment report).
 
 ## Environment notes
 - On this Windows machine, run Vitest from a shell whose cwd uses the canonical drive-letter case
@@ -104,10 +107,9 @@ Earlier, on feat/contact:
 
 ## Blockers
 - Docker is not installed locally, so container builds are verified in GitHub Actions CI instead.
-- The local PostgreSQL password is required for the real-database verification (owner action above).
 
 ## Next steps
-1. Owner: email credentials, then a real delivery test; create the admin with the CLI.
+1. Owner: Gmail App Password → `set-email-credentials.ps1` → `cli test-email` (the admin account exists).
 2. Portfolio: AI-assisted engineering profile section (LUMORA and the project gallery are done).
 3. MIRA (Phase 5), then quality, security and deployment.
 4. Re-add analytics and MIRA sections to the privacy policy when those features ship.

@@ -127,8 +127,8 @@ See `docs/DESIGN_SYSTEM.md`.
 
 - Backend: `cd backend && .venv/Scripts/python -m pytest` (hermetic SQLite; never reads `backend/.env`).
 - Local database: the owner's PostgreSQL 17 (`E:\PostgreSql`, service `postgresql-x64-17`, database
-  `Portofoilo`) via `DATABASE_*` in the git-ignored `backend/.env`. The password is set only by the owner
-  with `backend/scripts/set-db-password.ps1`. Never print, log or commit it. Never drop or reset
+  `Portofoilo`) via `DATABASE_*` in the git-ignored `backend/.env` (connected and migrated 2026-12-09).
+  To rotate the password use `backend/scripts/set-db-password.ps1`. Never print, log or commit it. Never drop or reset
   that database. See ADR-014.
 - Frontend: `cd frontend && npm run lint && npm run typecheck && npm test && npm run build`.
 - E2E: Playwright (`frontend/e2e`), run against a local build.

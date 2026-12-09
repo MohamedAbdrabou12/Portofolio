@@ -34,6 +34,11 @@ Inside Docker, `localhost` is the container itself. To point a container at the 
   HTTP on another hostname and is rejected in production.
 
 ## Email notifications
+**Gmail (recommended, P004 §1), locally:** `pwsh -File backend/scripts/set-email-credentials.ps1`
+(hidden input for the Gmail App Password; writes the SMTP settings below to `backend/.env`), then
+`cd backend; .venv\Scripts\python -m app.modules.notifications.cli test-email`. The CLI also has
+`status` (notifications by status) and `dispatch` (deliver due notifications once).
+
 Set in the root `.env` (Docker) or `backend/.env` (local):
 - `EMAIL_PROVIDER=smtp` with `SMTP_HOST`, `SMTP_PORT` (587 STARTTLS, or 465 with `SMTP_SSL=true`),
   `SMTP_USERNAME`, `SMTP_PASSWORD` and `EMAIL_FROM`. For Gmail, use an App Password (Google account
