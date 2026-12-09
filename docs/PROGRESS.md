@@ -84,6 +84,15 @@ deleted from origin after an ancestry check (only `main` remains).
     - lint, typecheck and build are clean.
     - Backend `pytest`: **135 passed**; ruff and mypy are clean.
   - **Bundle** (gzip, measured against live): entry JS 135.2 → 138.4 KB, CSS 10.8 → 13.9 KB.
+  - **Deployed** (PR #15 → `51fd993`, `infra/deploy-free.ps1`: site and API). Verified against
+    https://mohamed-ai.pages.dev:
+    - The live HTML serves the new bundle, `<title>`, `og:site_name`, theme colors, favicon and OG image.
+    - `/api/health` reports database ok.
+    - MIRA names the platform "Mohamed Abdrabou.ai (formerly branded MOHAMED.AI)" with the updated
+      source.
+    - `npm run audit`: **0 problems**.
+    - Playwright: **29 passed**, after re-pointing one journey test at the renamed launcher.
+    - Admin endpoints return 401 without a session and with a forged cookie; the direct API returns 403.
 - P008/P009 free deployment, **live** at https://mohamed-ai.pages.dev (ADR-019). Cloudflare Pages
   (site + `/api` proxy) → Vercel Hobby (FastAPI, `fra1`, https://mohamed-ai-api-peach.vercel.app,
   403 unless called through the proxy) → Neon Free (Frankfurt; 3 migrations at head, 13 content rows

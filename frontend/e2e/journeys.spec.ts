@@ -17,7 +17,7 @@ test('recruiter: home → case study → MIRA explains his role', async ({ page 
 
 test('client: MIRA prepares an editable inquiry, nothing is sent', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Ask MIRA' }).last().click()
+  await page.getByRole('button', { name: 'Open MIRA, the site assistant' }).last().click()
   const mira = page.getByRole('dialog', { name: 'MIRA' })
   await mira.getByRole('textbox').fill('I need a booking platform for my clinic')
   await mira.getByRole('textbox').press('Enter')
