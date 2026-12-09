@@ -44,26 +44,29 @@ async def test_experience_education_skills(client: AsyncClient) -> None:
 async def test_projects_list_ordered_and_paginated(client: AsyncClient) -> None:
     r = await client.get("/api/v1/projects")
     body = r.json()
-    assert body["total"] == 8
+    assert body["total"] == 9
     assert body["items"][0]["slug"] == "itkan-academy"
     page2 = (await client.get("/api/v1/projects", params={"size": 3, "page": 2})).json()
     assert page2["page"] == 2 and len(page2["items"]) == 3
     assert page2["items"][0]["slug"] == body["items"][3]["slug"]
 
 
+MAIN = {"itkan-academy", "lumora", "dar-el-rahman", "book-nook", "learning-journey"}
+
+
 @pytest.mark.parametrize(
     ("params", "expected"),
     [
-        ({"category": "main"}, {"itkan-academy", "dar-el-rahman", "book-nook", "learning-journey"}),
-        ({"tech": "FastAPI"}, {"itkan-academy", "book-nook"}),
+        ({"category": "main"}, MAIN),
+        ({"tech": "FastAPI"}, {"itkan-academy", "lumora", "book-nook"}),
         (
             {"domain": "auth", "category": "main"},
-            {"itkan-academy", "dar-el-rahman", "book-nook", "learning-journey"},
+            MAIN,
         ),
         ({"q": "quran"}, {"itkan-academy", "dar-el-rahman"}),
         ({"q": "القرآن"}, {"itkan-academy", "dar-el-rahman"}),
         ({"q": "quran celery"}, {"itkan-academy"}),
-        ({"featured": "true"}, {"itkan-academy", "dar-el-rahman", "book-nook", "learning-journey"}),
+        ({"featured": "true"}, MAIN),
         ({"q": "100%"}, set()),
         ({"q": "_"}, set()),
     ],
@@ -107,12 +110,28 @@ async def test_attribution_rules(client: AsyncClient) -> None:
     assert "E-library" not in (await client.get("/api/v1/projects")).text
 
 
+async def test_in_progress_project_is_not_presented_as_finished(client: AsyncClient) -> None:
+    lumora = (await client.get("/api/v1/projects/lumora")).json()
+    assert lumora["status"] == "in_progress"
+    assert lumora["period"]["end"] is None
+    assert lumora["links"].get("live") is None  # not deployed: no demo link
+    assert lumora["cover"] is None and lumora["gaps"]  # no screenshots; gaps are stated
+    assert "Claude Code" in lumora["stack"]
+
+
+async def test_covers_are_real_screenshots_of_live_demos(client: AsyncClient) -> None:
+    items = (await client.get("/api/v1/projects", params={"size": 50})).json()["items"]
+    for p in items:
+        if p["cover"]:
+            assert p["cover"]["source"] == "live_demo" and p["links"]["live"], p["slug"]
+
+
 async def test_facets(client: AsyncClient) -> None:
     f = (await client.get("/api/v1/projects/facets")).json()
     cats = {c["value"]: c["count"] for c in f["categories"]}
-    assert cats == {"main": 4, "supporting": 2, "training": 2}
+    assert cats == {"main": 5, "supporting": 2, "training": 2}
     techs = {t["value"]: t["count"] for t in f["technologies"]}
-    assert techs["FastAPI"] == 2
+    assert techs["FastAPI"] == 3
 
 
 async def test_seed_is_idempotent_and_sync_overwrites(
@@ -124,4 +143,4 @@ async def test_seed_is_idempotent_and_sync_overwrites(
     assert stats["inserted"] == 0 and stats["updated"] == 0
     async with db.sessionmaker() as session:
         stats = await seed(session, settings.content_dir, sync=True)
-    assert stats["updated"] == 8
+    assert stats["updated"] == 9

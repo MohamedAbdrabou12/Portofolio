@@ -39,7 +39,8 @@ final engineering and deployment.
 
 | P003 record, DB wiring, NOVA → MIRA | PR #1 (docs/p003-directives) | squash | 36cfd6e ✅ | ✅ backend, frontend, docker-stack |
 | Phase 4: `/engineering` architecture explorer + `/ai-workflow` prompt explorer | PR #2 (feat/engineering-showcase) | squash | e724541 ✅ | ✅ backend, frontend, docker-stack |
-| Contact & administration: notification outbox + protected `/admin` dashboard | PR #3 (feat/admin-notifications) | squash | see `git log` | see PR checks |
+| Contact & administration: notification outbox + protected `/admin` dashboard | PR #3 (feat/admin-notifications) | squash | ddd0e04 ✅ | ✅ backend, frontend, docker-stack (incl. PostgreSQL container) |
+| LUMORA case study + project gallery (covers, status, link icons) | PR #4 (feat/portfolio-expansion) | squash | see `git log` | see PR checks |
 
 From P003 onward, features merge through squash-merged PRs (ADR-013). Merged branches have been
 deleted from origin after an ancestry check (only `main` remains).
@@ -93,7 +94,8 @@ Earlier, on feat/contact:
 7. ~~Submission notifications?~~ **Decided (P003 §4):** both email and the admin dashboard. Email
    credentials are still needed (e.g. a Gmail app password for SMTP, or a Resend API key). Until
    then the notification is stored as pending and no delivery is claimed.
-8. PostgreSQL password: run `backend/scripts/set-db-password.ps1` (see the Environment report).
+8. LUMORA: is it your own venture or a client's? It is shown as "Personal project" until you confirm. Can screenshots of its local build (without client photos) be published?
+9. PostgreSQL password: run `backend/scripts/set-db-password.ps1` (see the Environment report).
 
 ## Environment notes
 - On this Windows machine, run Vitest from a shell whose cwd uses the canonical drive-letter case
@@ -106,6 +108,6 @@ Earlier, on feat/contact:
 
 ## Next steps
 1. Owner: email credentials, then a real delivery test; create the admin with the CLI.
-2. Portfolio: AI-assisted engineering profile section, LUMORA case study, richer project cards.
+2. Portfolio: AI-assisted engineering profile section (LUMORA and the project gallery are done).
 3. MIRA (Phase 5), then quality, security and deployment.
 4. Re-add analytics and MIRA sections to the privacy policy when those features ship.

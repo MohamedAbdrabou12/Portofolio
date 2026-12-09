@@ -10,6 +10,7 @@ import { SourceNotice } from '@/components/ui/SourceNotice'
 import { formatRange } from '@/features/content/format'
 import { useProject } from '@/features/content/hooks'
 import { ArchitectureDiagram } from '@/features/projects/ArchitectureDiagram'
+import { ProjectCover, StatusBadge } from '@/features/projects/ProjectVisual'
 import { ApiError } from '@/lib/api'
 import { fmt } from '@/lib/format'
 import NotFoundPage from './NotFoundPage'
@@ -57,10 +58,25 @@ export default function ProjectDetailPage() {
           <span className="text-accent">{t.pages.projects.kinds[p.kind]}</span>
           {p.caseStudy && <> · {t.pages.projects.caseStudy}</>}
         </p>
+        {p.status && <StatusBadge status={p.status} className="mb-4" />}
         <h1 className="text-[clamp(2.25rem,6vw,4rem)] leading-[1.05] font-semibold">{l(p.title)}</h1>
         <p className="mt-3 text-lg text-muted md:text-xl">{l(p.tagline)}</p>
         <SourceNotice source={data?.source} settled={isFetched} />
       </header>
+
+      {p.cover && (
+        <figure className="mt-10">
+          <ProjectCover
+            project={p}
+            sizes="(min-width: 1200px) 1136px, 100vw"
+            priority
+            className="rounded-2xl border border-line"
+          />
+          <figcaption className="mt-2 text-xs text-muted">
+            {t.pages.projects.coverScreenshot}
+          </figcaption>
+        </figure>
+      )}
 
       <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
         {meta.map(([k, v]) => (
@@ -142,6 +158,22 @@ export default function ProjectDetailPage() {
         {p.evidence && (
           <Block title={pt.evidence} id="evidence">
             <p className="leading-relaxed text-muted">{l(p.evidence)}</p>
+          </Block>
+        )}
+
+        {p.gaps && p.gaps.length > 0 && (
+          <Block title={pt.gaps} id="gaps">
+            <ul className="grid gap-2 text-muted">
+              {p.gaps.map((g) => (
+                <li key={g.en} className="flex gap-2 leading-relaxed">
+                  <span aria-hidden="true" className="text-warn">
+                    —
+                  </span>
+                  {l(g)}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-muted">{pt.gapsNote}</p>
           </Block>
         )}
 

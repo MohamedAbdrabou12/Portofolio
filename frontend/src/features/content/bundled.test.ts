@@ -9,7 +9,7 @@ describe('filterProjects (mirrors backend semantics)', () => {
     expect(slugs({})).toHaveLength(bundled.projects.length)
   })
   it('matches technology exactly and case-insensitively', () => {
-    expect(slugs({ tech: 'fastapi' })).toEqual(['itkan-academy', 'book-nook'])
+    expect(slugs({ tech: 'fastapi' })).toEqual(['itkan-academy', 'lumora', 'book-nook'])
   })
   it('ANDs free-text terms across EN and AR fields', () => {
     expect(slugs({ q: 'quran' })).toEqual(['itkan-academy', 'dar-el-rahman'])

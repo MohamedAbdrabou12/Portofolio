@@ -39,7 +39,7 @@ Original reference materials supplied by Mohamed. They are **project inputs**, n
 | CinemaHub | public | Supporting | Live on Netlify |
 | Examination_System | public | Supporting | Live on Netlify, co-developed |
 | E-library | public | **Excluded** | Single-commit mirror of Book Nook. Describes an AI recommendation feature that is *not* Mohamed's work |
-| LUMORA-ELITE-FITNESS | public | **Pending owner decision** | In-progress platform, not in CV. Not featured until confirmed |
+| LUMORA-ELITE-FITNESS | public | **Featured, In progress** (P003 §6) | Not in CV. Facts taken only from the repo (README, PROJECT_MASTER.md verified 2026-12-02, PR history: commits co-authored with Claude). No screenshots exist (client media is kept out of Git by policy) and it is not deployed, so there is no cover image or demo link. Open: whether it is Mohamed's own venture or a client's; shown as "Personal project" until confirmed |
 | Portofolio | public | This project | — |
 | Job_Tracker_UAE, wedding, NourPortfolio, Nourhan.B.D, Examination_System_Project, Login_Rejestration_form, My_Portfolio | **private** | Not published | Private repos are never referenced publicly without permission |
 

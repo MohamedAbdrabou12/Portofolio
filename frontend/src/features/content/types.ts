@@ -4,6 +4,7 @@ import type { Localized } from '@/app/providers/i18n'
 export type Category = 'main' | 'supporting' | 'training'
 export type Kind = 'client' | 'team' | 'personal' | 'training'
 export type Domain = 'backend' | 'frontend' | 'auth' | 'database' | 'devops' | 'ai'
+export type ProjectStatus = 'in_progress' | 'completed'
 
 export interface Project {
   slug: string
@@ -11,6 +12,7 @@ export interface Project {
   featured: boolean
   category: Category
   kind: Kind
+  status?: ProjectStatus | null
   title: Localized
   tagline: Localized
   period: { start: string; end: string | null } | null
@@ -32,6 +34,16 @@ export interface Project {
   }
   evidence: Localized | null
   caseStudy: boolean
+  /** A real screenshot (only for verified live demos). */
+  cover?: {
+    base: string
+    widths: number[]
+    width: number
+    height: number
+    alt: Localized
+    source: 'live_demo'
+  } | null
+  gaps?: Localized[]
 }
 
 export interface Page<T> {

@@ -48,3 +48,13 @@ Chronological, factual log. Newest entries at the bottom.
   model registry, and a subprocess test now guards it. Collaboration subjects are now human-readable
   ("Project inquiry: Web application") instead of raw keys. Compose passes unset variables as empty
   strings, so blank email settings now fall back to defaults and a half-configured provider fails at startup.
+- **Portfolio expansion (feat/portfolio-expansion).** LUMORA added as a featured case study, built
+  only from its repository (README, PROJECT_MASTER.md, PR history). It is marked **In progress**, has no
+  demo link (not deployed) and no screenshot (client media is kept out of its Git by policy), and both
+  gaps are shown on the page. Project cards now have covers: real screenshots captured from the two
+  verified live demos (`frontend/scripts/project-screenshots.mjs`), otherwise generated artwork that is
+  decorative and never presented as a screenshot. Status badges appear only where the status is known.
+  Icon links: GitHub (BE/FE tags when there are two repos), live demo, or a lock when no public code exists.
+  Tests guard that covers come from linked demos (files must exist) and that in-progress projects have
+  no end date or demo link. "What I built" became "My contributions", because AI-assisted projects list
+  directed work too.
