@@ -41,3 +41,10 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 *.log
+
+# Claude Code personal settings (never commit)
+.claude/settings.local.json
+
+# Generated Vercel bundle (backend/scripts/build_vercel.py) and CLI link state
+backend/.vercel-build/
+.vercel/

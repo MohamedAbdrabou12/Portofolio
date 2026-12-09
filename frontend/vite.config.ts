@@ -86,12 +86,14 @@ export default defineConfig(({ mode }) => ({
   build: {
     target: 'es2022',
     sourcemap: false,
+    // Never inline fonts as data: URIs: the production CSP allows font-src 'self' only.
+    assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
   },
   test: {
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     css: false,
-    include: ['src/**/*.test.{ts,tsx}', 'functions/**/*.test.js'],
+    include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.js'],
   },
 }))

@@ -165,6 +165,25 @@ class Dispatcher:
         """Ask for an immediate pass (called after a new submission)."""
         self._wake.set()
 
+    async def notify(self) -> None:
+        """Deliver what is due now: inline on serverless hosts, else wake the background loop.
+
+        Inline delivery is bounded by ``notification_inline_timeout`` and never fails the request:
+        anything not sent stays pending and is retried on the next submission or admin retry.
+        """
+        if not self._settings.notification_inline:
+            self.kick()
+            return
+        if self.provider is None:
+            return
+        try:
+            await asyncio.wait_for(
+                dispatch_due(self._sessionmaker, self.provider, self._settings),
+                self._settings.notification_inline_timeout,
+            )
+        except Exception:
+            logger.exception("notification_inline_error")
+
     async def stop(self) -> None:
         if self._task:
             self._task.cancel()

@@ -1,8 +1,8 @@
-# Free hosting (ADR-018): Render's free web service sleeps after 15 minutes without traffic and
-# then needs about a minute to wake. This pings the database-free /api/live endpoint through the
-# public site so the backend stays warm while the Neon database can still scale to zero.
-# Enable it by setting the repository variable SITE_URL (Settings > Secrets and variables >
-# Actions > Variables), e.g. https://mohamed-ai.pages.dev. Without it the job does nothing.
+# Free hosting (ADR-019): the API is a Vercel Function, which goes cold after some idle minutes
+# and then takes ~6 s on the next request (warm: ~1 s). This pings the database-free /api/live
+# endpoint through the public site so visitors rarely meet a cold start; Neon can still scale to
+# zero because /api/live never queries it. Uses the repository variable SITE_URL
+# (Settings > Secrets and variables > Actions > Variables); without it the job does nothing.
 name: keep-alive
 
 on:
