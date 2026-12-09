@@ -1,5 +1,5 @@
 import { ArrowRight, Download, Sparkles } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { CTA_ROUTE } from '@/app/nav'
 import { useI18n } from '@/app/providers/i18n'
@@ -21,12 +21,8 @@ const caseStudies = bundled.projects.filter((p) => p.caseStudy).length
 export function Hero() {
   const { t } = useI18n()
   const h = t.home
-  const reduce = useReducedMotion()
-  const rise = (delay: number) => ({
-    initial: { opacity: 0, y: reduce ? 0 : 14 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.5, delay, ease: [0.2, 0.8, 0.2, 1] as const },
-  })
+  // CSS entrance (see .rise in index.css): staggered by a per-element delay, off under reduced motion.
+  const rise = (delay: number) => ({ '--rise-delay': `${delay}s` }) as CSSProperties
 
   const proof = [
     { to: '/projects/itkan-academy', ...h.proof.client },
@@ -54,16 +50,16 @@ export function Hero() {
 
       <div className="container-page grid items-center gap-12 pt-10 md:pt-16 lg:grid-cols-[1.45fr_1fr] lg:gap-16">
         <div>
-          <motion.p {...rise(0)} className="eyebrow mb-6 flex items-center gap-2">
+          <p style={rise(0)} className="rise eyebrow mb-6 flex items-center gap-2">
             <span className="relative flex size-2 shrink-0" aria-hidden="true">
               <span className="bg-signal absolute inline-flex size-full rounded-full opacity-60 motion-safe:animate-ping" />
               <span className="bg-signal relative inline-flex size-2 rounded-full" />
             </span>
             {h.heroEyebrow}
-          </motion.p>
+          </p>
 
           {/* Who: name and role first, so the first glance answers "who is this?" */}
-          <motion.div {...rise(0.03)} className="mb-5 flex items-center gap-4">
+          <div style={rise(0.03)} className="rise mb-5 flex items-center gap-4">
             <Picture
               base={site.photo}
               widths={[320]}
@@ -80,24 +76,23 @@ export function Hero() {
                 {h.heroRole}
               </span>
             </p>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            {...rise(0.06)}
+          <h1
+            style={rise(0.06)}
             id="hero-title"
-            className="text-[clamp(2.05rem,5.2vw,3.55rem)] leading-[1.06] font-semibold tracking-tight text-balance"
+            className="lift text-[clamp(2.05rem,5.2vw,3.55rem)] leading-[1.06] font-semibold tracking-tight text-balance"
           >
             {h.heroTitle} <span className="text-signal-gradient">{h.heroTitleAccent}</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            {...rise(0.12)}
-            className="prose-signal mt-6 max-w-xl text-base text-pretty md:text-lg"
+          <p style={rise(0.12)}
+            className="rise prose-signal mt-6 max-w-xl text-base text-pretty md:text-lg"
           >
             {h.heroIntro}
-          </motion.p>
+          </p>
 
-          <motion.div {...rise(0.18)} className="mt-8 flex flex-wrap items-center gap-3">
+          <div style={rise(0.18)} className="rise mt-8 flex flex-wrap items-center gap-3">
             <ButtonLink to={CTA_ROUTE} size="lg">
               {t.actions.startProject}
               <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
@@ -114,10 +109,10 @@ export function Hero() {
               <Sparkles className="size-4" aria-hidden="true" />
               {h.askMira}
             </button>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div {...rise(0.15)} className="relative hidden w-full lg:block">
+        <div style={rise(0.15)} className="rise relative hidden w-full lg:block">
           <div className="card relative overflow-hidden p-2">
             <Picture
               base={site.photo}
@@ -161,14 +156,13 @@ export function Hero() {
             </p>
             <p>{'}'}</p>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Proof: four verifiable facts, each linking to its evidence. */}
-      <motion.nav
-        {...rise(0.24)}
+      <nav style={rise(0.24)}
         aria-label={h.proofLabel}
-        className="container-page mt-12 pb-16 lg:mt-20 lg:pb-20"
+        className="rise container-page mt-12 pb-16 lg:mt-20 lg:pb-20"
       >
         <ul className="grid overflow-hidden rounded-[var(--radius-card)] border border-line sm:grid-cols-2 lg:grid-cols-4">
           {proof.map((p, i) => (
@@ -198,7 +192,7 @@ export function Hero() {
             </li>
           ))}
         </ul>
-      </motion.nav>
+      </nav>
     </section>
   )
 }

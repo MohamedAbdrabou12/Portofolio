@@ -8,7 +8,7 @@
       "kind": "client",
       "title": {
         "en": "Itkan Academy",
-        "ar": "إتقان أكاديمي"
+        "ar": "أكاديمية إتقان"
       },
       "tagline": {
         "en": "Multi-branch Quran school management platform",
@@ -33,19 +33,24 @@
       },
       "objectives": [
         {
-          "en": "Modular backend that a five-person team can extend in parallel"
+          "en": "Modular backend that a five-person team can extend in parallel",
+          "ar": "واجهة خلفية معيارية يستطيع فريق من خمسة مطورين توسيعها بالتوازي"
         },
         {
-          "en": "Role- and permission-based access control"
+          "en": "Role- and permission-based access control",
+          "ar": "تحكم في الوصول قائم على الأدوار والصلاحيات"
         },
         {
-          "en": "Strict per-branch data isolation enforced on every request"
+          "en": "Strict per-branch data isolation enforced on every request",
+          "ar": "عزل صارم لبيانات كل فرع يُطبَّق على كل طلب"
         },
         {
-          "en": "Asynchronous email notifications"
+          "en": "Asynchronous email notifications",
+          "ar": "إشعارات بريد إلكتروني غير متزامنة"
         },
         {
-          "en": "Admin dashboards for student and parent management"
+          "en": "Admin dashboards for student and parent management",
+          "ar": "لوحات إدارة لشؤون الطلاب وأولياء الأمور"
         }
       ],
       "stack": [
@@ -123,28 +128,36 @@
       },
       "contributions": [
         {
-          "en": "Set up the modular FastAPI project structure and migrated it to async SQLAlchemy (asyncpg) on PostgreSQL."
+          "en": "Set up the modular FastAPI project structure and migrated it to async SQLAlchemy (asyncpg) on PostgreSQL.",
+          "ar": "أسستُ الهيكل المعياري لمشروع FastAPI ونقلته إلى SQLAlchemy غير المتزامن (asyncpg) مع PostgreSQL."
         },
         {
-          "en": "Designed data models and Alembic migrations, including async migration support, for users, branches, students, parents, teachers and classes, with many-to-many user–branch and student–class relationships."
+          "en": "Designed data models and Alembic migrations, including async migration support, for users, branches, students, parents, teachers and classes, with many-to-many user–branch and student–class relationships.",
+          "ar": "صممتُ نماذج البيانات وترحيلات Alembic، بما فيها دعم الترحيلات غير المتزامنة، للمستخدمين والفروع والطلاب وأولياء الأمور والمعلمين والحلقات، مع علاقات متعدد-إلى-متعدد بين المستخدمين والفروع وبين الطلاب والحلقات."
         },
         {
-          "en": "Built the RBAC system (roles, permissions, role-permission mapping) with JWT authentication, login by email or national ID, and token-based forgot/reset-password workflows."
+          "en": "Built the RBAC system (roles, permissions, role-permission mapping) with JWT authentication, login by email or national ID, and token-based forgot/reset-password workflows.",
+          "ar": "بنيتُ نظام RBAC (الأدوار والصلاحيات وربط الأدوار بالصلاحيات) مع مصادقة JWT، وتسجيل الدخول بالبريد الإلكتروني أو الرقم القومي، وإجراءات نسيان كلمة المرور وإعادة تعيينها عبر الرموز."
         },
         {
-          "en": "Implemented multi-branch data isolation through custom request middleware that reads the user and branch from the JWT, so each user can access only the data of their assigned branches."
+          "en": "Implemented multi-branch data isolation through custom request middleware that reads the user and branch from the JWT, so each user can access only the data of their assigned branches.",
+          "ar": "نفّذتُ عزل البيانات بين الفروع عبر طبقة وسيطة مخصصة تقرأ المستخدم وفرعه من رمز JWT، فلا يصل كل مستخدم إلا إلى بيانات الفروع المسندة إليه."
         },
         {
-          "en": "Developed the student, teacher and parent modules (repository, service and API layers) with approval workflows, soft delete, parent–child linking rules and pagination; contributed to the financial module."
+          "en": "Developed the student, teacher and parent modules (repository, service and API layers) with approval workflows, soft delete, parent–child linking rules and pagination; contributed to the financial module.",
+          "ar": "طوّرتُ وحدات الطلاب والمعلمين وأولياء الأمور (طبقات المستودع والخدمة والواجهة البرمجية) مع إجراءات الموافقة والحذف المنطقي وقواعد ربط ولي الأمر بالأبناء وتقسيم النتائج إلى صفحات، وساهمتُ في الوحدة المالية."
         },
         {
-          "en": "Built asynchronous email notifications (account activation, password reset) using Celery with Redis as the message broker and HTML templates."
+          "en": "Built asynchronous email notifications (account activation, password reset) using Celery with Redis as the message broker and HTML templates.",
+          "ar": "بنيتُ إشعارات البريد الإلكتروني غير المتزامنة (تفعيل الحساب واستعادة كلمة المرور) باستخدام Celery مع Redis كوسيط رسائل وقوالب HTML."
         },
         {
-          "en": "Wrote the setup documentation and a cross-platform run script covering PostgreSQL, Redis and the Celery worker; worked with Docker Compose in development."
+          "en": "Wrote the setup documentation and a cross-platform run script covering PostgreSQL, Redis and the Celery worker; worked with Docker Compose in development.",
+          "ar": "كتبتُ توثيق الإعداد وسكربت تشغيل متعدد المنصات يغطي PostgreSQL وRedis وعامل Celery، وعملتُ بـ Docker Compose في بيئة التطوير."
         },
         {
-          "en": "Built React 19 + TypeScript dashboards for student and parent management (full CRUD) and the authentication pages using TanStack Query, React Hook Form, Zod and Tailwind CSS."
+          "en": "Built React 19 + TypeScript dashboards for student and parent management (full CRUD) and the authentication pages using TanStack Query, React Hook Form, Zod and Tailwind CSS.",
+          "ar": "بنيتُ لوحات إدارة الطلاب وأولياء الأمور (عمليات CRUD كاملة) وصفحات المصادقة بـ React 19 وTypeScript باستخدام TanStack Query وReact Hook Form وZod وTailwind CSS."
         }
       ],
       "teamContext": {
@@ -154,34 +167,42 @@
       "engineering": [
         {
           "title": {
-            "en": "Branch isolation as middleware, not per-query discipline"
+            "en": "Branch isolation as middleware, not per-query discipline",
+            "ar": "عزل الفروع في طبقة وسيطة لا بالانضباط في كل استعلام"
           },
           "body": {
-            "en": "Relying on every developer to remember a branch filter in every query does not scale across a team. Resolving the user's branch scope once per request, from the JWT, gives every module the same guarantee."
+            "en": "Relying on every developer to remember a branch filter in every query does not scale across a team. Resolving the user's branch scope once per request, from the JWT, gives every module the same guarantee.",
+            "ar": "الاعتماد على تذكّر كل مطور لإضافة مرشح الفرع في كل استعلام لا يصمد مع نمو الفريق. أما تحديد نطاق فروع المستخدم مرة واحدة لكل طلب من رمز JWT فيمنح كل الوحدات الضمانة نفسها."
           }
         },
         {
           "title": {
-            "en": "Async end to end"
+            "en": "Async end to end",
+            "ar": "غير متزامن من البداية إلى النهاية"
           },
           "body": {
-            "en": "Moving the data layer to async SQLAlchemy with asyncpg keeps FastAPI's event loop free. It also meant migrations needed async support in Alembic, which was added to the project setup."
+            "en": "Moving the data layer to async SQLAlchemy with asyncpg keeps FastAPI's event loop free. It also meant migrations needed async support in Alembic, which was added to the project setup.",
+            "ar": "نقلُ طبقة البيانات إلى SQLAlchemy غير المتزامن مع asyncpg يُبقي حلقة أحداث FastAPI غير معطّلة، وهذا تطلّب دعم الترحيلات غير المتزامنة في Alembic، فأُضيف إلى إعداد المشروع."
           }
         },
         {
           "title": {
-            "en": "Email off the request path"
+            "en": "Email off the request path",
+            "ar": "البريد خارج مسار الطلب"
           },
           "body": {
-            "en": "Activation and reset emails are queued to Celery workers through Redis, so a slow mail provider never slows down a login or registration request."
+            "en": "Activation and reset emails are queued to Celery workers through Redis, so a slow mail provider never slows down a login or registration request.",
+            "ar": "تُوضع رسائل التفعيل واستعادة كلمة المرور في طابور عمّال Celery عبر Redis، فلا يُبطئ مزوّد بريد بطيء أي طلب تسجيل دخول أو تسجيل حساب."
           }
         },
         {
           "title": {
-            "en": "Soft delete and approval workflows"
+            "en": "Soft delete and approval workflows",
+            "ar": "الحذف المنطقي وإجراءات الموافقة"
           },
           "body": {
-            "en": "School records are referenced by other records and need an audit trail, so deletions are soft and sensitive changes go through approval states instead of being applied directly."
+            "en": "School records are referenced by other records and need an audit trail, so deletions are soft and sensitive changes go through approval states instead of being applied directly.",
+            "ar": "سجلات المدرسة مرتبطة بسجلات أخرى وتحتاج إلى أثر تدقيق، لذا يكون الحذف منطقيًا وتمر التغييرات الحساسة بمراحل موافقة بدل تطبيقها مباشرة."
           }
         }
       ],
@@ -189,18 +210,21 @@
         "repo": {
           "url": "https://github.com/MohamedAbdrabou12/Itkan-Academy",
           "label": {
-            "en": "Backend repository (public snapshot)"
+            "en": "Backend repository (public snapshot)",
+            "ar": "مستودع الواجهة الخلفية (نسخة عامة)"
           }
         },
         "frontendRepo": {
           "url": "https://github.com/MohamedAbdrabou12/Itkan-Academy-FE",
           "label": {
-            "en": "Frontend repository"
+            "en": "Frontend repository",
+            "ar": "مستودع الواجهة الأمامية"
           }
         }
       },
       "evidence": {
-        "en": "The public backend repository history shows my commits for the multi-module FastAPI structure, the async refactor, the async Alembic helper, the model setup, the roles-and-permissions system and the cross-platform run script."
+        "en": "The public backend repository history shows my commits for the multi-module FastAPI structure, the async refactor, the async Alembic helper, the model setup, the roles-and-permissions system and the cross-platform run script.",
+        "ar": "يُظهر سجل مستودع الواجهة الخلفية العام إيداعاتي لهيكل FastAPI متعدد الوحدات، وإعادة الهيكلة إلى النمط غير المتزامن، وأداة Alembic غير المتزامنة المساعدة، وإعداد النماذج، ونظام الأدوار والصلاحيات، وسكربت التشغيل متعدد المنصات."
       },
       "caseStudy": true
     },
@@ -238,19 +262,24 @@
       },
       "objectives": [
         {
-          "en": "Multi-step booking request without an account, with UTM/source tracking and consent capture"
+          "en": "Multi-step booking request without an account, with UTM/source tracking and consent capture",
+          "ar": "طلب حجز متعدد الخطوات دون حساب، مع تتبع UTM ومصدر الزيارة وتسجيل الموافقة"
         },
         {
-          "en": "Lead pipeline for staff: NEW → CONTACTED → INTERESTED → BOOKING_REQUESTED → CONVERTED / LOST"
+          "en": "Lead pipeline for staff: NEW → CONTACTED → INTERESTED → BOOKING_REQUESTED → CONVERTED / LOST",
+          "ar": "مسار العملاء المحتملين للفريق: NEW → CONTACTED → INTERESTED → BOOKING_REQUESTED → CONVERTED / LOST"
         },
         {
-          "en": "Passwordless customer accounts (email OTP) to follow their own requests"
+          "en": "Passwordless customer accounts (email OTP) to follow their own requests",
+          "ar": "حسابات عملاء بلا كلمة مرور (رمز OTP عبر البريد) لمتابعة طلباتهم"
         },
         {
-          "en": "Premium bilingual (EN/AR, RTL) public website with dark and light themes"
+          "en": "Premium bilingual (EN/AR, RTL) public website with dark and light themes",
+          "ar": "موقع عام راقٍ ثنائي اللغة (الإنجليزية والعربية مع دعم RTL) بوضعين داكن وفاتح"
         },
         {
-          "en": "Planned: a bilingual assistant grounded in a verified knowledge base (not started)"
+          "en": "Planned: a bilingual assistant grounded in a verified knowledge base (not started)",
+          "ar": "مخطط له: مساعد ثنائي اللغة يستند إلى قاعدة معرفة موثّقة (لم يبدأ بعد)"
         }
       ],
       "stack": [
@@ -333,25 +362,32 @@
       },
       "contributions": [
         {
-          "en": "Defined the product, requirements and architecture decisions (17 ADRs) and kept a single verified source of truth for scope and status (PROJECT_MASTER.md)."
+          "en": "Defined the product, requirements and architecture decisions (17 ADRs) and kept a single verified source of truth for scope and status (PROJECT_MASTER.md).",
+          "ar": "حددتُ المنتج والمتطلبات وقرارات المعمارية (17 سجل ADR)، وحافظتُ على مصدر حقيقة واحد موثّق للنطاق والحالة (PROJECT_MASTER.md)."
         },
         {
-          "en": "Directed the implementation with Claude Code issue by issue, through pull requests linked to GitHub issues, and reviewed the results against acceptance criteria."
+          "en": "Directed the implementation with Claude Code issue by issue, through pull requests linked to GitHub issues, and reviewed the results against acceptance criteria.",
+          "ar": "وجّهتُ التنفيذ مع Claude Code مهمةً تلو الأخرى، عبر طلبات دمج مرتبطة بمهام GitHub، وراجعتُ النتائج وفق معايير القبول."
         },
         {
-          "en": "Booking-request API: validation, duplicate detection, consent ledger, UTM tracking, rate limits, anti-spam, audit entries and a receipt email."
+          "en": "Booking-request API: validation, duplicate detection, consent ledger, UTM tracking, rate limits, anti-spam, audit entries and a receipt email.",
+          "ar": "واجهة برمجية لطلبات الحجز: التحقق من المدخلات، وكشف التكرار، وسجل الموافقات، وتتبع UTM، وحدود المعدّل، ومكافحة الرسائل المزعجة، وقيود التدقيق، وبريد تأكيد الاستلام."
         },
         {
-          "en": "Passwordless authentication API: hashed one-time codes, server-side sessions, CSRF protection, origin checks and role-based access control."
+          "en": "Passwordless authentication API: hashed one-time codes, server-side sessions, CSRF protection, origin checks and role-based access control.",
+          "ar": "واجهة برمجية للمصادقة بلا كلمة مرور: رموز لمرة واحدة مُجزّأة، وجلسات على الخادم، وحماية من CSRF، والتحقق من المصدر، والتحكم في الوصول حسب الدور."
         },
         {
-          "en": "Admin API for the lead pipeline: list, detail, status, notes, assignment, analytics and a CSV export protected against formula injection."
+          "en": "Admin API for the lead pipeline: list, detail, status, notes, assignment, analytics and a CSV export protected against formula injection.",
+          "ar": "واجهة برمجية إدارية لمسار العملاء المحتملين: القائمة والتفاصيل والحالة والملاحظات والإسناد والتحليلات، وتصدير CSV محمي من حقن الصيغ."
         },
         {
-          "en": "Bilingual public website (Home, About, Programs, Transformations, Contact) with dark and light themes, plus the multi-step booking form and the contact form."
+          "en": "Bilingual public website (Home, About, Programs, Transformations, Contact) with dark and light themes, plus the multi-step booking form and the contact form.",
+          "ar": "موقع عام ثنائي اللغة (الرئيسية، من نحن، البرامج، التحولات، التواصل) بوضعين داكن وفاتح، إضافة إلى نموذج الحجز متعدد الخطوات ونموذج التواصل."
         },
         {
-          "en": "Privacy by design: IP addresses stored only as HMACs, logs that redact emails and phone numbers, and client photos kept out of Git (enforced in CI)."
+          "en": "Privacy by design: IP addresses stored only as HMACs, logs that redact emails and phone numbers, and client photos kept out of Git (enforced in CI).",
+          "ar": "الخصوصية في صلب التصميم: تُخزَّن عناوين IP بصيغة HMAC فقط، وتُحجب عناوين البريد وأرقام الهواتف في السجلات، وتبقى صور العملاء خارج Git (بفرض من CI)."
         }
       ],
       "teamContext": {
@@ -361,34 +397,42 @@
       "engineering": [
         {
           "title": {
-            "en": "Access scope enforced in SQL"
+            "en": "Access scope enforced in SQL",
+            "ar": "نطاق الوصول مفروض في SQL"
           },
           "body": {
-            "en": "A trainer's view is limited inside the query itself, and anything outside the scope returns 404, so a missed check in one handler cannot leak another trainer's leads."
+            "en": "A trainer's view is limited inside the query itself, and anything outside the scope returns 404, so a missed check in one handler cannot leak another trainer's leads.",
+            "ar": "يُقيَّد ما يراه المدرب داخل الاستعلام نفسه، وكل ما يقع خارج نطاقه يُرجع 404، فلا يؤدي إغفال تحقق في أحد المعالجات إلى تسريب عملاء مدرب آخر."
           }
         },
         {
           "title": {
-            "en": "Consent as an append-only ledger"
+            "en": "Consent as an append-only ledger",
+            "ar": "الموافقة كسجل لا يقبل إلا الإضافة"
           },
           "body": {
-            "en": "Marketing opt-ins are per channel, off by default, and recorded with the wording version shown, so the business can always prove what a person agreed to."
+            "en": "Marketing opt-ins are per channel, off by default, and recorded with the wording version shown, so the business can always prove what a person agreed to.",
+            "ar": "الموافقات التسويقية منفصلة لكل قناة، ومعطّلة افتراضيًا، وتُسجَّل مع إصدار الصياغة المعروضة، فيستطيع النشاط دائمًا إثبات ما وافق عليه كل شخص."
           }
         },
         {
           "title": {
-            "en": "One-time codes without account enumeration"
+            "en": "One-time codes without account enumeration",
+            "ar": "رموز لمرة واحدة دون كشف الحسابات"
           },
           "body": {
-            "en": "Codes are stored as HMACs, expire after 10 minutes, are single-use and allow 5 attempts, and responses do not reveal whether an email is registered."
+            "en": "Codes are stored as HMACs, expire after 10 minutes, are single-use and allow 5 attempts, and responses do not reveal whether an email is registered.",
+            "ar": "تُخزَّن الرموز بصيغة HMAC، وتنتهي صلاحيتها بعد 10 دقائق، وتُستخدم مرة واحدة وتسمح بـ 5 محاولات، ولا تكشف الاستجابات ما إذا كان البريد مسجلًا."
           }
         },
         {
           "title": {
-            "en": "Client media never enters Git"
+            "en": "Client media never enters Git",
+            "ar": "وسائط العملاء لا تدخل Git أبدًا"
           },
           "body": {
-            "en": "The repository is public, so client photos stay out of it by policy and a CI check enforces this. Approved photos go through a reproducible processing pipeline instead."
+            "en": "The repository is public, so client photos stay out of it by policy and a CI check enforces this. Approved photos go through a reproducible processing pipeline instead.",
+            "ar": "المستودع عام، لذا تبقى صور العملاء خارجه بموجب سياسة يفرضها فحص في CI، وتمر الصور المعتمدة بدلًا من ذلك عبر مسار معالجة قابل لإعادة الإنتاج."
           }
         }
       ],
@@ -447,16 +491,20 @@
       },
       "objectives": [
         {
-          "en": "Solid initial architecture and data model"
+          "en": "Solid initial architecture and data model",
+          "ar": "معمارية أولية ونموذج بيانات متينان"
         },
         {
-          "en": "Branch management with authentication and authorization"
+          "en": "Branch management with authentication and authorization",
+          "ar": "إدارة الفروع مع المصادقة والصلاحيات"
         },
         {
-          "en": "Containerized environment and notification support"
+          "en": "Containerized environment and notification support",
+          "ar": "بيئة في حاويات ودعم للإشعارات"
         },
         {
-          "en": "Modern, consistent auth UI"
+          "en": "Modern, consistent auth UI",
+          "ar": "واجهة مصادقة حديثة ومتسقة"
         }
       ],
       "stack": [
@@ -505,19 +553,24 @@
       },
       "contributions": [
         {
-          "en": "Worked on the platform from its initial architecture: project structure, data models, database design, schemas and migrations."
+          "en": "Worked on the platform from its initial architecture: project structure, data models, database design, schemas and migrations.",
+          "ar": "عملتُ على المنصة منذ معماريتها الأولى: هيكل المشروع ونماذج البيانات وتصميم قاعدة البيانات والمخططات والترحيلات."
         },
         {
-          "en": "Implemented middleware, branch management, and authentication and authorization."
+          "en": "Implemented middleware, branch management, and authentication and authorization.",
+          "ar": "نفّذتُ الطبقات الوسيطة وإدارة الفروع والمصادقة والصلاحيات."
         },
         {
-          "en": "Configured Docker and integrated Redis to support push notifications."
+          "en": "Configured Docker and integrated Redis to support push notifications.",
+          "ar": "أعددتُ Docker ودمجتُ Redis لدعم الإشعارات الفورية."
         },
         {
-          "en": "Implemented password-reset emails."
+          "en": "Implemented password-reset emails.",
+          "ar": "نفّذتُ رسائل البريد الخاصة باستعادة كلمة المرور."
         },
         {
-          "en": "Built Angular front-end features, including the landing page and redesigned registration and login flows with Tailwind CSS and shared toast notifications."
+          "en": "Built Angular front-end features, including the landing page and redesigned registration and login flows with Tailwind CSS and shared toast notifications.",
+          "ar": "بنيتُ ميزات في واجهة Angular الأمامية، منها الصفحة الرئيسية وإعادة تصميم شاشات التسجيل وتسجيل الدخول بـ Tailwind CSS والتنبيهات المشتركة."
         }
       ],
       "teamContext": {
@@ -529,7 +582,8 @@
         "repo": {
           "url": "https://github.com/MohamedAbdrabou12/Dar-ElRahman-FE",
           "label": {
-            "en": "Frontend repository"
+            "en": "Frontend repository",
+            "ar": "مستودع الواجهة الأمامية"
           }
         }
       },
@@ -719,7 +773,8 @@
         "repo": {
           "url": "https://github.com/Naira98/Book-Nook",
           "label": {
-            "en": "Team repository (Naira98)"
+            "en": "Team repository (Naira98)",
+            "ar": "مستودع الفريق (Naira98)"
           }
         }
       },
@@ -859,7 +914,8 @@
         "repo": {
           "url": "https://github.com/AbdalhameedAhmed/learning-journey",
           "label": {
-            "en": "Team repository (AbdalhameedAhmed)"
+            "en": "Team repository (AbdalhameedAhmed)",
+            "ar": "مستودع الفريق (AbdalhameedAhmed)"
           }
         }
       },
@@ -907,13 +963,16 @@
       "architecture": null,
       "contributions": [
         {
-          "en": "Movie discovery with categories and pagination."
+          "en": "Movie discovery with categories and pagination.",
+          "ar": "اكتشاف الأفلام مع التصنيفات والتنقل بين الصفحات."
         },
         {
-          "en": "Watchlists."
+          "en": "Watchlists.",
+          "ar": "قوائم المشاهدة."
         },
         {
-          "en": "Dark and light themes."
+          "en": "Dark and light themes.",
+          "ar": "الوضعان الداكن والفاتح."
         }
       ],
       "teamContext": null,
@@ -922,7 +981,8 @@
         "repo": {
           "url": "https://github.com/MohamedAbdrabou12/CinemaHub",
           "label": {
-            "en": "Repository"
+            "en": "Repository",
+            "ar": "المستودع"
           }
         },
         "live": "https://mohamed-cinemahub.netlify.app"
@@ -982,13 +1042,16 @@
       "architecture": null,
       "contributions": [
         {
-          "en": "Timed examinations."
+          "en": "Timed examinations.",
+          "ar": "اختبارات موقوتة."
         },
         {
-          "en": "Marking questions for later review."
+          "en": "Marking questions for later review.",
+          "ar": "تمييز الأسئلة لمراجعتها لاحقًا."
         },
         {
-          "en": "Instant results on submission."
+          "en": "Instant results on submission.",
+          "ar": "نتائج فورية عند التسليم."
         }
       ],
       "teamContext": {
@@ -1000,7 +1063,8 @@
         "repo": {
           "url": "https://github.com/MohamedAbdrabou12/Examination_System",
           "label": {
-            "en": "Repository"
+            "en": "Repository",
+            "ar": "المستودع"
           }
         },
         "live": "https://examysystem.netlify.app"
@@ -1061,10 +1125,12 @@
       "architecture": null,
       "contributions": [
         {
-          "en": "Built the products module (full CRUD) with a Tailwind CSS UI."
+          "en": "Built the products module (full CRUD) with a Tailwind CSS UI.",
+          "ar": "بنيتُ وحدة المنتجات (عمليات CRUD كاملة) بواجهة Tailwind CSS."
         },
         {
-          "en": "Deployed the application to PythonAnywhere."
+          "en": "Deployed the application to PythonAnywhere.",
+          "ar": "نشرتُ التطبيق على PythonAnywhere."
         }
       ],
       "teamContext": {
@@ -1076,7 +1142,8 @@
         "repo": {
           "url": "https://github.com/MohamedAbdrabou12/inventory-management-system",
           "label": {
-            "en": "Repository"
+            "en": "Repository",
+            "ar": "المستودع"
           }
         }
       },
@@ -1120,7 +1187,8 @@
       "architecture": null,
       "contributions": [
         {
-          "en": "Co-built database, table and query operations in Bash."
+          "en": "Co-built database, table and query operations in Bash.",
+          "ar": "شاركتُ في بناء عمليات قواعد البيانات والجداول والاستعلامات بلغة Bash."
         }
       ],
       "teamContext": {
@@ -1132,7 +1200,8 @@
         "repo": {
           "url": "https://github.com/MohamedAbdrabou12/DBMS-Bash",
           "label": {
-            "en": "Repository"
+            "en": "Repository",
+            "ar": "المستودع"
           }
         }
       },

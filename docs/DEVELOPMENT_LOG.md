@@ -93,3 +93,12 @@ Chronological, factual log. Newest entries at the bottom.
   team, similar) and suggestions skip the aspect just answered. A research pass against GitHub corrected
   two overstated claims: Zod is not used in Learning Journey, and Book Nook's cart and checkout pages were
   created by teammates (Mohamed refactored their UI).
+- **P006: Arabic complete, audit tooling, faster first paint.** 127 English-only content strings were
+  translated (two agents in parallel, each told to add only `ar` values and validate the JSON; the
+  diffs were checked to change nothing else). Itkan's Arabic name was used in two word orders; it is
+  now "أكاديمية إتقان" everywhere. MIRA's chips showed the server's English labels in Arabic; the panel
+  now names pages and projects from the site's own localized titles. A new audit script found what
+  screenshots would not: the language toggle's accessible name did not contain its visible "AR"/"EN"
+  (WCAG 2.5.3), and the light theme's success green was 3.8:1 on white. The `e2e` npm script pointed
+  at a suite that did not exist; it is real now. Measuring load on a throttled phone showed the hero
+  headline waited for a fade; headlines now only lift, and the animation library was replaced by CSS.

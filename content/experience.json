@@ -7,7 +7,7 @@
       "org": { "en": "Freelance", "ar": "عمل حر" },
       "context": {
         "en": "Client project: Itkan Academy, a multi-branch Quran school management platform",
-        "ar": "مشروع عميل: إتقان أكاديمي، منصة لإدارة مدارس تحفيظ القرآن متعددة الفروع"
+        "ar": "مشروع عميل: أكاديمية إتقان، منصة لإدارة مدارس تحفيظ القرآن متعددة الفروع"
       },
       "location": { "en": "Remote", "ar": "عن بُعد" },
       "employment": { "en": "Freelance", "ar": "عمل حر" },
@@ -15,13 +15,13 @@
       "end": null,
       "projectSlug": "itkan-academy",
       "highlights": [
-        { "en": "Set up the modular FastAPI backend and migrated it to async SQLAlchemy (asyncpg) on PostgreSQL in a five-developer Agile team." },
-        { "en": "Built RBAC with JWT authentication, login by email or national ID, and token-based password reset." },
-        { "en": "Implemented multi-branch data isolation through custom request middleware driven by JWT claims." },
-        { "en": "Developed the student, teacher and parent modules with approval workflows, soft delete and pagination; contributed to the financial module." },
-        { "en": "Built async email notifications with Celery and Redis." },
-        { "en": "Built React 19 + TypeScript dashboards with TanStack Query, React Hook Form, Zod and Tailwind CSS." },
-        { "en": "Delivered through Jira tickets, Git feature branches and GitHub pull-request reviews." }
+        { "en": "Set up the modular FastAPI backend and migrated it to async SQLAlchemy (asyncpg) on PostgreSQL in a five-developer Agile team.", "ar": "أنشأت الواجهة الخلفية المعيارية بـ FastAPI ونقلتها إلى SQLAlchemy غير المتزامن (asyncpg) على PostgreSQL ضمن فريق Agile من خمسة مطورين." },
+        { "en": "Built RBAC with JWT authentication, login by email or national ID, and token-based password reset.", "ar": "بنيت نظام RBAC مع مصادقة JWT، وتسجيل الدخول بالبريد الإلكتروني أو الرقم القومي، وإعادة تعيين كلمة المرور عبر رمز مميز." },
+        { "en": "Implemented multi-branch data isolation through custom request middleware driven by JWT claims.", "ar": "نفّذت عزل البيانات بين الفروع المتعددة عبر Middleware مخصص للطلبات يعتمد على مطالبات JWT." },
+        { "en": "Developed the student, teacher and parent modules with approval workflows, soft delete and pagination; contributed to the financial module.", "ar": "طوّرت وحدات الطلاب والمعلمين وأولياء الأمور مع مسارات الموافقة والحذف المنطقي والترقيم؛ وشاركت في تطوير الوحدة المالية." },
+        { "en": "Built async email notifications with Celery and Redis.", "ar": "بنيت إشعارات بريد إلكتروني غير متزامنة باستخدام Celery وRedis." },
+        { "en": "Built React 19 + TypeScript dashboards with TanStack Query, React Hook Form, Zod and Tailwind CSS.", "ar": "بنيت لوحات تحكم بـ React 19 وTypeScript باستخدام TanStack Query وReact Hook Form وZod وTailwind CSS." },
+        { "en": "Delivered through Jira tickets, Git feature branches and GitHub pull-request reviews.", "ar": "سلّمت العمل عبر تذاكر Jira وفروع الميزات في Git ومراجعات طلبات السحب على GitHub." }
       ],
       "stack": ["FastAPI", "SQLAlchemy (async)", "PostgreSQL", "Alembic", "Celery", "Redis", "React 19", "TypeScript"]
     },
@@ -37,11 +37,11 @@
       "end": "2023-11",
       "projectSlug": null,
       "highlights": [
-        { "en": "Diagnosed and resolved hardware, software and connectivity issues for clients." },
-        { "en": "Configured and managed IP addresses and network settings for computers and devices." },
-        { "en": "Installed, configured and maintained operating systems and software applications." },
-        { "en": "Monitored computer systems and network operations to catch issues early." },
-        { "en": "Worked with the IT team to resolve problems promptly with a customer-focused approach." }
+        { "en": "Diagnosed and resolved hardware, software and connectivity issues for clients.", "ar": "شخّصت مشكلات العتاد والبرمجيات والاتصال لدى العملاء وحللتها." },
+        { "en": "Configured and managed IP addresses and network settings for computers and devices.", "ar": "ضبطت عناوين IP وإعدادات الشبكة وأدرتها لأجهزة الحاسوب والأجهزة الأخرى." },
+        { "en": "Installed, configured and maintained operating systems and software applications.", "ar": "ثبّت أنظمة التشغيل والتطبيقات البرمجية وأعددتها وصنتها." },
+        { "en": "Monitored computer systems and network operations to catch issues early.", "ar": "راقبت أنظمة الحاسوب وعمليات الشبكة لاكتشاف المشكلات مبكرًا." },
+        { "en": "Worked with the IT team to resolve problems promptly with a customer-focused approach.", "ar": "عملت مع فريق تقنية المعلومات على حل المشكلات بسرعة وفق نهج يركّز على العميل." }
       ],
       "stack": ["Windows", "Linux", "Networking", "Troubleshooting"]
     }

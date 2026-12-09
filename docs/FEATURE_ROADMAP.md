@@ -52,7 +52,7 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 - ⬜ GitHub sync + cache · analytics · retention purge (admin auth, API, dashboard, inbox and notifications are done; see P003 additions)
 
 ## Phase 7: Quality
-- ⬜ Playwright E2E, responsive sweep, a11y, Lighthouse, security review
+- ✅ Playwright E2E journeys, responsive + a11y audit (`npm run audit`), security probe, performance pass (P006)
 
 ## Phase 8: Deployment
 - ⏸ Hosting choice + domain: **needs owner approval (cost)**

@@ -95,7 +95,7 @@ export function AiProfileSection() {
               )}
             >
               {value ? a.tiers[value] : a.all}
-              <span className="ms-1.5 font-mono text-xs opacity-70">{n}</span>
+              <span className="ms-1.5 font-mono text-xs">{n}</span>
             </button>
           )
         })}

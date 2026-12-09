@@ -24,8 +24,8 @@ export function SectionHeader({
   as: H = 'h2',
   id,
 }: SectionHeaderProps) {
-  return (
-    <Reveal className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center')}>
+  const content = (
+    <>
       <p className="eyebrow mb-4">
         {index && <span className="text-accent">{index} / </span>}
         {eyebrow}
@@ -48,8 +48,12 @@ export function SectionHeader({
         )}
       </H>
       {lede && <div className="prose-signal mt-5 text-base md:text-lg">{lede}</div>}
-    </Reveal>
+    </>
   )
+  const box = cn('max-w-3xl', align === 'center' && 'mx-auto text-center')
+  // A page title is the largest paint: it only lifts on load, it is never hidden waiting to scroll in.
+  if (H === 'h1') return <div className={cn('lift', box)}>{content}</div>
+  return <Reveal className={box}>{content}</Reveal>
 }
 
 export function Section({

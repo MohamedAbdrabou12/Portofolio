@@ -38,7 +38,7 @@ export function Footer() {
     { href: c.github, label: 'GitHub', icon: Github, ext: true },
   ]
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line pb-20 sm:pb-0">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link to="/" className="inline-flex items-center gap-2.5" aria-label={t.a11y.home}>

@@ -131,7 +131,9 @@ See `docs/DESIGN_SYSTEM.md`.
   To rotate the password use `backend/scripts/set-db-password.ps1`. Never print, log or commit it. Never drop or reset
   that database. See ADR-014.
 - Frontend: `cd frontend && npm run lint && npm run typecheck && npm test && npm run build`.
-- E2E: Playwright (`frontend/e2e`), run against a local build.
+- E2E: Playwright (`frontend/e2e`, `npm run e2e`) against running dev servers or `E2E_BASE_URL`.
+- Visitor audit: `npm run audit` (axe, overflow, console errors, untranslated Arabic) across every public
+  route, both locales, both themes, desktop and mobile. Expect `0 problem(s) found`.
 - Report only results that were actually executed. Record them in `docs/PROGRESS.md`.
 
 ## 9. Deployment requirements

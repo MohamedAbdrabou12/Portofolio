@@ -25,12 +25,13 @@ export function LocaleToggle() {
       type="button"
       onClick={() => setLocale(next)}
       className={iconBtn + ' w-auto gap-1 px-2.5 font-mono text-xs'}
-      aria-label={t.a11y.switchLanguage}
       title={t.a11y.switchLanguage}
       lang={next}
     >
       <Languages className="size-4" aria-hidden="true" />
-      <span aria-hidden="true">{t.common.languageShort}</span>
+      {/* The accessible name starts with the visible label (WCAG 2.5.3 label in name). */}
+      <span>{t.common.languageShort}</span>
+      <span className="sr-only">: {t.a11y.switchLanguage}</span>
     </button>
   )
 }

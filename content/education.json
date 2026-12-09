@@ -10,9 +10,9 @@
       "start": "2025-03",
       "end": "2025-07",
       "highlights": [
-        { "en": "Intensive full stack training: Python, Django, REST APIs, React, PostgreSQL, Linux and Bash, Git and Docker." },
-        { "en": "Agile teamwork with sprint planning, feature branches, pull requests and code reviews." },
-        { "en": "Generative AI module: AI code assistants, the OpenAI API for chat and image generation in Python, and a retrieval-augmented generation (RAG) application with Django." }
+        { "en": "Intensive full stack training: Python, Django, REST APIs, React, PostgreSQL, Linux and Bash, Git and Docker.", "ar": "تدريب مكثف في التطوير المتكامل (Full Stack): Python وDjango وREST APIs وReact وPostgreSQL وLinux وBash وGit وDocker." },
+        { "en": "Agile teamwork with sprint planning, feature branches, pull requests and code reviews.", "ar": "عمل جماعي بمنهجية Agile يشمل تخطيط السبرنتات وفروع الميزات وطلبات السحب ومراجعات الشيفرة." },
+        { "en": "Generative AI module: AI code assistants, the OpenAI API for chat and image generation in Python, and a retrieval-augmented generation (RAG) application with Django.", "ar": "وحدة الذكاء الاصطناعي التوليدي: مساعدات البرمجة بالذكاء الاصطناعي، وOpenAI API لتوليد المحادثات والصور بلغة Python، وتطبيق توليد معزَّز بالاسترجاع (RAG) باستخدام Django." }
       ],
       "certificate": { "image": "/assets/img/cert-iti", "widths": [640, 1280], "width": 1448, "height": 1086 }
     },
@@ -26,8 +26,8 @@
       "start": "2023-10",
       "end": "2024-01",
       "highlights": [
-        { "en": "HTML5, CSS3, JavaScript and responsive web design." },
-        { "en": "Certificate of Achievement for outstanding performance in the diploma." }
+        { "en": "HTML5, CSS3, JavaScript and responsive web design.", "ar": "HTML5 وCSS3 وJavaScript وتصميم الويب المتجاوب." },
+        { "en": "Certificate of Achievement for outstanding performance in the diploma.", "ar": "شهادة إنجاز للأداء المتميز في الدبلومة." }
       ],
       "certificate": { "image": "/assets/img/cert-route", "widths": [640, 1220], "width": 1221, "height": 864 }
     },
@@ -41,9 +41,9 @@
       "start": "2019",
       "end": "2023",
       "highlights": [
-        { "en": "Grade: B+." },
-        { "en": "Technical studies (MIS and IT): programming fundamentals (Python, C++), web development, databases and SQL (Microsoft SQL Server), operating systems and networking." },
-        { "en": "Business studies: management, management accounting, business development and sales, and data analysis with Excel and Power BI." }
+        { "en": "Grade: B+.", "ar": "التقدير: B+." },
+        { "en": "Technical studies (MIS and IT): programming fundamentals (Python, C++), web development, databases and SQL (Microsoft SQL Server), operating systems and networking.", "ar": "دراسات تقنية (نظم المعلومات الإدارية MIS وتقنية المعلومات): أساسيات البرمجة (Python وC++)، وتطوير الويب، وقواعد البيانات وSQL (Microsoft SQL Server)، وأنظمة التشغيل والشبكات." },
+        { "en": "Business studies: management, management accounting, business development and sales, and data analysis with Excel and Power BI.", "ar": "دراسات إدارية: الإدارة، والمحاسبة الإدارية، وتطوير الأعمال والمبيعات، وتحليل البيانات باستخدام Excel وPower BI." }
       ],
       "certificate": null
     }

@@ -51,6 +51,19 @@ From P003 onward, features merge through squash-merged PRs (ADR-013). Merged bra
 deleted from origin after an ancestry check (only `main` remains).
 
 ### Latest verified test results (run locally, 2026-12-09)
+- feat/p006-arabic-complete (P006 priorities 1 and 3): every bilingual content field now has Arabic
+  (127 strings across projects, skills, experience and education). MIRA action chips, sources and
+  architecture layer names follow the visitor's language. `npm run audit` (axe WCAG 2.2 AA, horizontal
+  overflow, console errors, untranslated prose in Arabic) over 13 routes × EN/AR × dark/light ×
+  desktop/mobile (104 combinations): **0 problems** after fixes (label-in-name on the language toggle,
+  four contrast failures, the light theme's success color). `npm run e2e` (Playwright, desktop + mobile):
+  **10 passed** (recruiter journey with MIRA, client inquiry draft, contact validation, Arabic RTL, 404
+  noindex). Keyboard: skip link focuses `main`, focus is always visible, MIRA traps focus and returns it
+  on Escape, the mobile menu closes on Escape. Security probe: admin endpoints `401` without a session,
+  login `429` after 5 failures, foreign origins get no CORS grant, strict headers on every API response.
+  Performance: `motion` removed (CSS + IntersectionObserver instead, −35 KB gzip on first load); page
+  titles no longer wait for a scroll reveal, so the home H1 shows ~0.6 s sooner on a slow-3G, 4× CPU
+  profile. Backend `pytest` **119 passed**, frontend `vitest` **43 passed**, lint, types and build clean.
 - feat/mira: backend `pytest` **102 passed** (knowledge contains no private data, EN/AR retrieval,
   private-question refusal before any model call, injection detection, tool allowlists, offline answers,
   rates never quoted, daily budget → offline, provider failure → offline, the Anthropic tool loop and
@@ -96,7 +109,7 @@ Earlier, on feat/contact:
 - Email notifications are built but **not yet delivering**: the owner must set `EMAIL_PROVIDER` and
   credentials (see `DEPLOYMENT.md#email-notifications`), then confirm one real delivery in `/admin`.
 - Admin sign-in is not yet verified against PostgreSQL (only SQLite), pending the DB password.
-- Many long content fields are English-only and fall back from Arabic. Full AR translation is pending.
+- ~~Many long content fields are English-only~~ translated in P006. The admin dashboard stays English-only by design (owner-only).
 
 ## Open questions for the owner
 1. ~~C1/C2 education dates~~ **Resolved (P005 §1):** ITI Mar 2025 – Jul 2025 (certificate), Route Oct 2023 – Jan 2024.
