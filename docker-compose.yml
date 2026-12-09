@@ -39,7 +39,7 @@ services:
       LLM_PROVIDER: ${LLM_PROVIDER:-offline}
       LLM_MODEL: ${LLM_MODEL:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      MIRA_DAILY_LLM_BUDGET: ${MIRA_DAILY_LLM_BUDGET:-500}
       SITE_URL: ${SITE_URL:-}
       EMAIL_PROVIDER: ${EMAIL_PROVIDER:-disabled}
       NOTIFY_EMAIL_TO: ${NOTIFY_EMAIL_TO:-mohamedabdrabou840@gmail.com}

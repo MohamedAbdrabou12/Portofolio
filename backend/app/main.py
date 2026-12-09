@@ -18,6 +18,7 @@ from app.core.ratelimit import build_store
 from app.db.seed import seed
 from app.db.session import Database
 from app.modules.admin.router import router as admin_router
+from app.modules.ai_assistant.router import router as assistant_router
 from app.modules.contact.router import router as contact_router
 from app.modules.health.router import router as health_router
 from app.modules.notifications.service import Dispatcher
@@ -95,6 +96,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     v1.include_router(projects_router)
     v1.include_router(contact_router)
     v1.include_router(admin_router)
+    v1.include_router(assistant_router)
     api.include_router(v1)
     app.include_router(api)
     return app

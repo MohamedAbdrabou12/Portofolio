@@ -98,10 +98,12 @@ Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 See [`docs/TECH_STACK.md`](docs/TECH_STACK.md). Every choice is listed with its reason and the
 alternatives considered.
 
-## 10. MIRA AI assistant ⬜
-A floating, animated assistant that answers from a curated public knowledge base (BM25 retrieval,
-cited sources). It runs through a provider abstraction (Anthropic / OpenAI / offline) and proposes
-allowlisted actions the visitor confirms. See [`docs/AI_ASSISTANT.md`](docs/AI_ASSISTANT.md).
+## 10. MIRA AI assistant ✅ (offline mode live; LLM mode needs an API key)
+A floating assistant that answers from a curated public knowledge base (BM25 retrieval over the
+site's own content, English and Arabic, cited sources). It refuses private questions before any
+model call, stores no conversations, and proposes allowlisted actions the visitor confirms, such as
+opening a contact form with an editable draft. It runs in offline knowledge mode by default; Claude
+(via the official Anthropic SDK) is optional and has not yet been verified live. See [`docs/AI_ASSISTANT.md`](docs/AI_ASSISTANT.md).
 
 ## 11. Core features
 | Feature | Status |

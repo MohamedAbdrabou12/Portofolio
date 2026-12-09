@@ -154,13 +154,13 @@ function FormShell<T extends FieldValues>({
   )
 }
 
-function ContactForm() {
+function ContactForm({ draft = '' }: { draft?: string }) {
   const { t } = useI18n()
   const c = t.pages.contact
   const schema = useMemo(() => buildSchemas(c.errors).contact, [c.errors])
   const form = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { name: '', email: '', subject: '', message: '' },
+    defaultValues: { name: '', email: '', subject: '', message: draft },
   })
   const e = form.formState.errors
   return (
@@ -194,7 +194,7 @@ function ContactForm() {
   )
 }
 
-function CollaborationForm() {
+function CollaborationForm({ draft = '' }: { draft?: string }) {
   const { t } = useI18n()
   const c = t.pages.contact
   const schema = useMemo(() => buildSchemas(c.errors).collaboration, [c.errors])
@@ -207,7 +207,7 @@ function CollaborationForm() {
       project_type: 'web_app',
       budget: 'undisclosed',
       timeline: 'flexible',
-      message: '',
+      message: draft,
     },
   })
   const e = form.formState.errors
@@ -271,13 +271,13 @@ function CollaborationForm() {
   )
 }
 
-function FeedbackForm() {
+function FeedbackForm({ draft = '' }: { draft?: string }) {
   const { t } = useI18n()
   const c = t.pages.contact
   const schema = useMemo(() => buildSchemas(c.errors).feedback, [c.errors])
   const form = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { message: '', email: '', rating: undefined },
+    defaultValues: { message: draft, email: '', rating: undefined },
   })
   const e = form.formState.errors
   const rating = useWatch({ control: form.control, name: 'rating' })
@@ -324,7 +324,11 @@ function FeedbackForm() {
 }
 
 /** WAI-ARIA tabs (arrow keys, Home/End) switching between the three forms. */
-export function ContactForms({ initial = 'contact' }: { initial?: Kind }) {
+/**
+ * `draft` pre-fills the message of the initially selected form (MIRA's prepare_contact action).
+ * The visitor reviews and sends it themselves; nothing is submitted automatically.
+ */
+export function ContactForms({ initial = 'contact', draft }: { initial?: Kind; draft?: string }) {
   const { t, dir } = useI18n()
   const c = t.pages.contact
   const [active, setActive] = useState<Kind>(initial)
@@ -382,9 +386,11 @@ export function ContactForms({ initial = 'contact' }: { initial?: Kind }) {
         ))}
       </div>
       <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`}>
-        {active === 'contact' && <ContactForm />}
-        {active === 'collaboration' && <CollaborationForm />}
-        {active === 'feedback' && <FeedbackForm />}
+        {active === 'contact' && <ContactForm draft={active === initial ? draft : undefined} />}
+        {active === 'collaboration' && (
+          <CollaborationForm draft={active === initial ? draft : undefined} />
+        )}
+        {active === 'feedback' && <FeedbackForm draft={active === initial ? draft : undefined} />}
       </div>
     </div>
   )

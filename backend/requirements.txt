@@ -11,3 +11,4 @@ httpx>=0.29
 redis>=8.2
 pyjwt>=2.15
 bcrypt>=5.1
+anthropic>=2.18,<3

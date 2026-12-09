@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import { Outlet, ScrollRestoration } from 'react-router'
 import { useI18n } from '@/app/providers/i18n'
+import { MiraLauncher } from '@/features/mira/MiraLauncher'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
@@ -21,6 +22,7 @@ export function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <MiraLauncher />
       <ScrollRestoration />
     </>
   )

@@ -18,7 +18,7 @@ Versions are pinned in `frontend/package.json` and `backend/pyproject.toml`. Thi
 | ORM / migrations | SQLAlchemy 2.x async + Alembic | Owner experience. Typed | — |
 | DB | PostgreSQL 16 (prod), SQLite (tests) | See ADR-005 | — |
 | Cache / limits | Redis 7 | Rate limits and GitHub cache across workers | In-memory only |
-| LLM | Provider abstraction: Anthropic / OpenAI / offline | No lock-in. Works without keys | — |
+| LLM | Provider protocol: offline (default) / Anthropic Claude via the official `anthropic` SDK | No lock-in. Works without keys | — |
 | Retrieval | BM25 (pure Python) | See ADR-007 | pgvector |
 | Backend quality | pytest, httpx, ruff, mypy | — | — |
 | Proxy | Caddy 2 | Automatic HTTPS | nginx + certbot |

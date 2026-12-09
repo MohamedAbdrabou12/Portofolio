@@ -45,8 +45,9 @@ describe('EngineeringPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Next step' }))
     expect(screen.getByText('Step 2/7')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 3, name: 'Caddy' })).toBeInTheDocument()
-    // Planned parts are labelled honestly.
-    expect(screen.getByRole('button', { name: /MIRA assistant.*Planned/ })).toBeInTheDocument()
+    // Status labels are honest: MIRA is live now that it ships.
+    const mira = screen.getByRole('button', { name: /MIRA assistant/ })
+    expect(mira).not.toHaveAccessibleName(/Planned/)
   })
 })
 

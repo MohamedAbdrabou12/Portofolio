@@ -218,7 +218,7 @@ export const nodes: ArchNode[] = [
     id: 'mira',
     layer: 'api',
     name: 'MIRA assistant',
-    status: 'planned',
+    status: 'live',
     summary: {
       en: 'Retrieval-grounded assistant over verified public knowledge, with a provider abstraction and tools that only propose actions.',
       ar: 'مساعد يستند إلى معرفة عامة موثّقة، مع طبقة تجريد لمزوّدي النماذج وأدوات تقترح الإجراءات فقط.',
@@ -229,12 +229,16 @@ export const nodes: ArchNode[] = [
         ar: 'مدخلات الزوار غير موثوقة، ولا وصول للملفات أو البيئة أو الطرفية',
       },
       {
-        en: 'Offline grounded mode when no LLM key is configured',
-        ar: 'وضع غير متصل يعتمد على المعرفة عند غياب مفتاح النموذج',
+        en: 'Answers in offline knowledge mode (no model call) unless an Anthropic key is configured',
+        ar: 'يجيب بوضع المعرفة دون اتصال (دون استدعاء نموذج) ما لم يُضبط مفتاح Anthropic',
+      },
+      {
+        en: 'Refuses private questions before any model call; never stores conversations',
+        ar: 'يرفض الأسئلة الخاصة قبل أي استدعاء للنموذج، ولا يحفظ المحادثات',
       },
     ],
-    tech: ['BM25 retrieval', 'Anthropic / OpenAI (pluggable)'],
-    files: ['docs/AI_ASSISTANT.md'],
+    tech: ['BM25 retrieval (EN/AR)', 'Anthropic SDK (optional)', 'Strict tool schemas'],
+    files: ['backend/app/modules/ai_assistant/', 'backend/knowledge/', 'frontend/src/features/mira/'],
   },
   {
     id: 'postgres',

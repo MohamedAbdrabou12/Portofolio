@@ -1,5 +1,5 @@
 import { Download, Mail, MessageCircle } from 'lucide-react'
-import { useSearchParams } from 'react-router'
+import { useLocation, useSearchParams } from 'react-router'
 import { useI18n } from '@/app/providers/i18n'
 import { Seo } from '@/components/Seo'
 import { GithubIcon, LinkedinIcon } from '@/components/ui/BrandIcons'
@@ -12,6 +12,11 @@ export default function ContactPage() {
   const { t, l } = useI18n()
   const c = t.pages.contact
   const [params] = useSearchParams()
+  // A draft proposed by MIRA arrives in router state (never in the URL); it is only a suggestion.
+  const state: unknown = useLocation().state
+  const rawDraft =
+    state && typeof state === 'object' && 'draft' in state ? (state as { draft: unknown }).draft : null
+  const draft = typeof rawDraft === 'string' ? rawDraft.slice(0, 1000) : undefined
   const requested = params.get('type')
   const initial: Kind =
     requested === 'collaboration' || requested === 'feedback' ? requested : 'contact'
@@ -58,7 +63,7 @@ export default function ContactPage() {
           lede={<p>{c.lede}</p>}
         />
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_20rem]">
-          <ContactForms key={initial} initial={initial} />
+          <ContactForms key={`${initial}:${draft ?? ''}`} initial={initial} draft={draft} />
           <aside aria-labelledby="direct-title" className="grid content-start gap-3">
             <h2 id="direct-title" className="eyebrow mb-1">
               {c.direct}
