@@ -22,6 +22,24 @@ export const routes = [
       { path: '*', lazy: page(() => import('@/pages/NotFoundPage')) },
     ],
   },
+  {
+    // Private dashboard: its own shell, no public header/footer, never indexed.
+    path: 'admin',
+    errorElement: <RouteError />,
+    lazy: async () => ({ Component: (await import('@/features/admin/AdminApp')).AdminApp }),
+    children: [
+      {
+        index: true,
+        lazy: async () => ({ Component: (await import('@/features/admin/Inbox')).Inbox }),
+      },
+      {
+        path: 'submissions/:id',
+        lazy: async () => ({
+          Component: (await import('@/features/admin/SubmissionView')).SubmissionView,
+        }),
+      },
+    ],
+  },
 ]
 
 export const router = createBrowserRouter(routes)

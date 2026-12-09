@@ -39,8 +39,15 @@ services:
       LLM_MODEL: ${LLM_MODEL:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
-      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      SITE_URL: ${SITE_URL:-}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-disabled}
+      NOTIFY_EMAIL_TO: ${NOTIFY_EMAIL_TO:-mohamedabdrabou840@gmail.com}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
     depends_on:
       postgres: { condition: service_healthy }

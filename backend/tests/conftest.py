@@ -4,7 +4,7 @@ from collections.abc import AsyncIterator
 
 import pytest
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy.ext.asyncio import create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.core.config import Settings
 from app.db import models  # noqa: F401  (register all tables)
@@ -23,6 +23,8 @@ def settings(tmp_path_factory: pytest.TempPathFactory) -> Settings:
         database_url=f"sqlite+aiosqlite:///{db_file.as_posix()}",
         max_body_bytes=2048,
         log_level="WARNING",
+        # The test client speaks plain HTTP, which never carries Secure cookies.
+        admin_cookie_secure=False,
     )
 
 
@@ -38,3 +40,13 @@ async def client(settings: Settings) -> AsyncIterator[AsyncClient]:
         transport = ASGITransport(app=app)
         async with AsyncClient(transport=transport, base_url="http://test") as c:
             yield c
+
+
+@pytest.fixture(scope="session")
+async def sessionmaker(
+    settings: Settings, client: AsyncClient
+) -> AsyncIterator[async_sessionmaker[AsyncSession]]:
+    """Direct DB access to the same database the app uses (tables exist once `client` ran)."""
+    engine = create_async_engine(settings.database_url)
+    yield async_sessionmaker(engine, expire_on_commit=False)
+    await engine.dispose()

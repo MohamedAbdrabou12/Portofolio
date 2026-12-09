@@ -17,8 +17,10 @@ from app.core.middleware import BodySizeLimitMiddleware, RequestContextMiddlewar
 from app.core.ratelimit import build_store
 from app.db.seed import seed
 from app.db.session import Database
+from app.modules.admin.router import router as admin_router
 from app.modules.contact.router import router as contact_router
 from app.modules.health.router import router as health_router
+from app.modules.notifications.service import Dispatcher
 from app.modules.portfolio.router import router as portfolio_router
 from app.modules.projects.router import router as projects_router
 
@@ -40,9 +42,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             except (OperationalError, ProgrammingError):
                 # Tables missing: migrations have not been applied yet.
                 logger.warning("seed_skipped_run_migrations")
+        dispatcher = Dispatcher(db.sessionmaker, settings)
+        app.state.dispatcher = dispatcher
+        if settings.notification_dispatcher and settings.environment != "test":
+            dispatcher.start()
+        logger.info(
+            "email_notifications",
+            extra={"provider": settings.email_provider, "enabled": dispatcher.enabled},
+        )
         try:
             yield
         finally:
+            await dispatcher.stop()
             await db.dispose()
 
     app = FastAPI(
@@ -63,7 +74,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_methods=["GET", "POST", "PATCH", "DELETE"],
-        allow_headers=["Content-Type", "Authorization", "X-Request-ID"],
+        allow_headers=["Content-Type", "Authorization", "X-Request-ID", "X-CSRF-Token"],
         expose_headers=["X-Request-ID", "Retry-After"],
         max_age=600,
     )
@@ -80,6 +91,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     v1.include_router(portfolio_router)
     v1.include_router(projects_router)
     v1.include_router(contact_router)
+    v1.include_router(admin_router)
     api.include_router(v1)
     app.include_router(api)
     return app

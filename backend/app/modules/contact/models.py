@@ -1,11 +1,19 @@
 from __future__ import annotations
 
-from typing import Any
+from datetime import datetime
+from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import Integer, String, Text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import DateTime, Integer, String, Text
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin
+
+if TYPE_CHECKING:
+    from app.modules.admin.models import AdminNote
+    from app.modules.notifications.models import Notification
+
+# Workflow states managed in the admin dashboard; "read" is tracked separately (read_at).
+SUBMISSION_STATUSES = ("new", "in_progress", "replied", "archived")
 
 
 class Submission(Base, TimestampMixin):
@@ -24,3 +32,11 @@ class Submission(Base, TimestampMixin):
     details: Mapped[dict[str, Any]] = mapped_column(default=dict)
     # Salted HMAC of the client IP for abuse handling only; never the raw IP.
     client_hash: Mapped[str] = mapped_column(String(64), index=True)
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    notes: Mapped[list[AdminNote]] = relationship(
+        back_populates="submission", cascade="all, delete-orphan", order_by="AdminNote.id"
+    )
+    notifications: Mapped[list[Notification]] = relationship(
+        cascade="all, delete-orphan", order_by="Notification.id"
+    )

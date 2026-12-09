@@ -36,7 +36,7 @@ function seoFiles(siteUrl: string | undefined): Plugin {
     },
     generateBundle() {
       const origin = siteUrl?.replace(/\/+$/, '')
-      const robots = ['User-agent: *', 'Allow: /', 'Disallow: /api/']
+      const robots = ['User-agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /admin']
       if (origin) robots.push('', `Sitemap: ${origin}/sitemap.xml`)
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots.join('\n') + '\n' })
       if (!origin) return

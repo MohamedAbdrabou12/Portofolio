@@ -1,0 +1,185 @@
+from __future__ import annotations
+
+import json
+from datetime import UTC, datetime, timedelta
+
+import httpx
+import pytest
+from pydantic import ValidationError
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+from app.core.config import Settings
+from app.modules.contact.models import Submission
+from app.modules.notifications.models import Notification
+from app.modules.notifications.providers import (
+    EmailError,
+    EmailMessage,
+    ResendProvider,
+    _clean_header,
+    build_provider,
+)
+from app.modules.notifications.service import MAX_ATTEMPTS, deliver, dispatch_due, enqueue
+from app.modules.notifications.templates import render
+
+
+class FakeProvider:
+    name = "fake"
+
+    def __init__(self, fail: EmailError | None = None) -> None:
+        self.fail = fail
+        self.sent: list[EmailMessage] = []
+
+    async def send(self, message: EmailMessage) -> str:
+        if self.fail:
+            raise self.fail
+        self.sent.append(message)
+        return f"msg-{len(self.sent)}"
+
+
+async def _new_notification(
+    sm: async_sessionmaker[AsyncSession], settings: Settings, subject: str = "Hello"
+) -> int:
+    async with sm() as session:
+        s = Submission(
+            kind="contact",
+            name="Grace",
+            email="grace@example.com",
+            subject=subject,
+            message="A message long enough.",
+            client_hash="x",
+            details={"locale": "en"},
+        )
+        session.add(s)
+        await session.flush()
+        n = enqueue(session, s, settings)
+        await session.commit()
+        return n.id
+
+
+async def _get(sm: async_sessionmaker[AsyncSession], nid: int) -> Notification:
+    async with sm() as session:
+        n = await session.get(Notification, nid)
+        assert n is not None
+        return n
+
+
+async def test_successful_delivery_is_recorded(
+    sessionmaker: async_sessionmaker[AsyncSession], settings: Settings
+) -> None:
+    nid = await _new_notification(sessionmaker, settings)
+    provider = FakeProvider()
+    assert await deliver(sessionmaker, provider, settings, nid) == "sent"
+    n = await _get(sessionmaker, nid)
+    assert (n.status, n.attempts, n.provider_message_id) == ("sent", 1, "msg-1")
+    assert provider.sent[0].to == settings.notify_email_to
+    assert provider.sent[0].reply_to == "grace@example.com"
+    # Duplicate protection: a sent notification is never claimed again.
+    assert await deliver(sessionmaker, provider, settings, nid) == "skipped"
+    assert len(provider.sent) == 1
+
+
+async def test_retryable_failure_backs_off_then_gives_up(
+    sessionmaker: async_sessionmaker[AsyncSession], settings: Settings
+) -> None:
+    nid = await _new_notification(sessionmaker, settings)
+    provider = FakeProvider(EmailError("SMTP timeout"))
+    now = datetime.now(UTC)
+    assert await deliver(sessionmaker, provider, settings, nid, now=now) == "pending"
+    n = await _get(sessionmaker, nid)
+    assert n.attempts == 1 and n.last_error == "SMTP timeout" and n.next_attempt_at is not None
+    # Not due yet: the backoff is respected.
+    assert await deliver(sessionmaker, provider, settings, nid, now=now) == "skipped"
+    for i in range(2, MAX_ATTEMPTS + 1):
+        later = now + timedelta(hours=i)
+        await deliver(sessionmaker, provider, settings, nid, now=later)
+    n = await _get(sessionmaker, nid)
+    assert n.status == "failed" and n.attempts == MAX_ATTEMPTS
+
+
+async def test_permanent_failure_fails_immediately(
+    sessionmaker: async_sessionmaker[AsyncSession], settings: Settings
+) -> None:
+    nid = await _new_notification(sessionmaker, settings)
+    provider = FakeProvider(EmailError("bad credentials", retryable=False))
+    assert await deliver(sessionmaker, provider, settings, nid) == "failed"
+
+
+async def test_dispatch_recovers_stuck_sending(
+    sessionmaker: async_sessionmaker[AsyncSession], settings: Settings
+) -> None:
+    nid = await _new_notification(sessionmaker, settings)
+    async with sessionmaker() as session:
+        n = await session.get(Notification, nid)
+        assert n is not None
+        n.status = "sending"
+        await session.commit()
+    provider = FakeProvider()
+    later = datetime.now(UTC) + timedelta(minutes=30)
+    counts = await dispatch_due(sessionmaker, provider, settings, now=later, limit=100)
+    assert counts.get("sent", 0) >= 1
+    assert (await _get(sessionmaker, nid)).status == "sent"
+
+
+def test_template_escapes_visitor_input_and_headers() -> None:
+    s = Submission(
+        id=7,
+        kind="contact",
+        name="<script>alert(1)</script>",
+        email="x@example.com",
+        subject="Hi\r\nBcc: victim@example.com",
+        message="<b>bold</b>",
+        client_hash="x",
+        details={},
+    )
+    s.created_at = datetime(2026, 12, 9, tzinfo=UTC)
+    msg = render(s, "owner@example.com", "https://example.com")
+    assert "<script>" not in msg.html and "&lt;script&gt;" in msg.html
+    assert "&lt;b&gt;bold&lt;/b&gt;" in msg.html
+    assert "/admin/submissions/7" in msg.text
+    assert "\n" not in _clean_header(msg.subject) and "\r" not in _clean_header(msg.subject)
+
+
+async def test_resend_provider_payload_and_errors() -> None:
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        if json.loads(request.content)["subject"] == "reject":
+            return httpx.Response(401, json={"message": "invalid key"})
+        return httpx.Response(200, json={"id": "re_123"})
+
+    settings = Settings(email_provider="resend", resend_api_key="re_test_key")  # type: ignore[arg-type]
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+        provider = ResendProvider(settings, client=http)
+        msg = EmailMessage(
+            to="owner@example.com", subject="New", text="t", html="<p>t</p>", reply_to="v@x.io"
+        )
+        assert await provider.send(msg) == "re_123"
+        body = json.loads(seen[0].content)
+        assert seen[0].headers["authorization"] == "Bearer re_test_key"
+        assert body["to"] == ["owner@example.com"] and body["reply_to"] == "v@x.io"
+        with pytest.raises(EmailError) as err:
+            await provider.send(EmailMessage(to="o@x.io", subject="reject", text="t", html="t"))
+        assert err.value.retryable is False
+
+
+def test_provider_selection() -> None:
+    assert build_provider(Settings(email_provider="disabled")) is None
+    with pytest.raises(ValueError, match="SMTP_HOST"):
+        build_provider(Settings(email_provider="smtp"))
+
+
+def test_blank_env_values_fall_back_to_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("EMAIL_FROM", "SMTP_HOST", "SMTP_PORT", "SITE_URL", "RESEND_API_KEY"):
+        monkeypatch.setenv(name, "")
+    s = Settings()
+    assert s.email_from == "MOHAMED.AI <no-reply@localhost>"
+    assert s.smtp_port == 587
+    assert s.smtp_host is None and s.site_url is None and s.resend_api_key is None
+
+
+def test_enabled_provider_without_credentials_is_rejected() -> None:
+    with pytest.raises(ValidationError, match="SMTP_HOST"):
+        Settings(email_provider="smtp")
+    with pytest.raises(ValidationError, match="RESEND_API_KEY"):
+        Settings(email_provider="resend")
