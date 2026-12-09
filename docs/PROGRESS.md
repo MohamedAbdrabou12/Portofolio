@@ -122,6 +122,11 @@ Earlier, on feat/contact:
 
 ## Known issues
 - ~~CI `docker-stack` "address already in use" on ports 80/443~~ fixed in PR #6: the proxy's host ports are now `HTTP_PORT`/`HTTPS_PORT` (default 80/443), and CI uses 8080/8443.
+- Email (checked 2026-12-09): Gmail SMTP settings are now in the local `backend/.env`, and the server
+  is reachable (greeting, STARTTLS and AUTH offered), but login is dropped by Gmail. The saved password
+  does not have the App Password shape (16 letters), so it is most likely the account password. The
+  owner needs to create an App Password and re-run `set-email-credentials.ps1`, then
+  `cli test-email --verify`. Delivery is **not verified**.
 - Email notifications are built but **not yet delivering**: the owner must set `EMAIL_PROVIDER` and
   credentials (see `DEPLOYMENT.md#email-notifications`), then confirm one real delivery in `/admin`.
 - Admin sign-in is not yet verified against PostgreSQL (only SQLite), pending the DB password.
