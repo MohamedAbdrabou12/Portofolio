@@ -145,3 +145,21 @@ async def test_seed_is_idempotent_and_sync_overwrites(
     async with db.sessionmaker() as session:
         stats = await seed(session, settings.content_dir, sync=True)
     assert stats["updated"] == 9
+
+
+def test_confirmed_dates_and_verified_claims(settings: Settings) -> None:
+    """Owner-confirmed dates (P005 §1) and repository-verified claims must not regress."""
+    education = json.loads((settings.content_dir / "education.json").read_text(encoding="utf-8"))
+    dates = {e["id"]: (e["start"], e["end"]) for e in education["education"]}
+    assert dates["iti"] == ("2025-03", "2025-07")  # certificate: Mar 2 - Jul 25, 2025
+    assert dates["route"] == ("2023-10", "2024-01")
+
+    raw = json.loads((settings.content_dir / "projects.json").read_text(encoding="utf-8"))
+    projects = {p["slug"]: p for p in raw["projects"]}
+    lj = json.dumps(projects["learning-journey"], ensure_ascii=False)
+    assert "Zod" not in lj  # not in the public repository (REFERENCE_INVENTORY C5)
+    book = projects["book-nook"]
+    assert "refactored the cart and checkout UI" in book["summary"]["en"]  # C6
+    assert not any("recommend" in c["en"].lower() for c in book["contributions"])
+    dar = projects["dar-el-rahman"]
+    assert dar["gaps"], "CV-only backend claims must stay labelled as not publicly verifiable"

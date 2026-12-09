@@ -71,7 +71,7 @@ Client project: **Itkan Academy**, a multi-branch Quran school management platfo
 | Itkan Academy | Oct 2025 – | 5 devs | Freelance Full Stack (backend architecture lead) | FastAPI, async SQLAlchemy, asyncpg, PostgreSQL, Alembic, Pydantic, Celery, Redis, Docker, React 19, TS, TanStack Query, RHF, Zod, Tailwind | github.com/MohamedAbdrabou12/Itkan-Academy, …/Itkan-Academy-FE [GH] |
 | Dar El-Rahman | — (undated in CV) | 3 | Full Stack | Angular 19, TS, Tailwind, Docker, Redis | github.com/MohamedAbdrabou12/Dar-ElRahman-FE |
 | Book Nook | Jul – Aug 2025 | 6 | Full Stack | FastAPI, React, TS, PostgreSQL, Tailwind | github.com/Naira98/Book-Nook (**not** his account) |
-| Learning Journey | Sep – Oct 2025 | 6 | Front-End | React 19, TS, Vite, Tailwind, Zod | github.com/AbdalhameedAhmed/learning-journey |
+| Learning Journey | Sep – Oct 2025 | 6 | Front-End | React 19, TS, Vite, Tailwind (CV also lists Zod; not found in the public repo, see C5) | github.com/AbdalhameedAhmed/learning-journey |
 | CinemaHub | — | solo [GH: sole contributor] | — | React, Vite, Tailwind | mohamed-cinemahub.netlify.app |
 | Online Examination System | — | co-developed [CV] | — | HTML5, CSS3, JS | examysystem.netlify.app |
 | Inventory Management System (ITI) | 2025 | 3 | Built the products module (CRUD, Tailwind UI), deployed to PythonAnywhere | Django, PostgreSQL | github.com/MohamedAbdrabou12/inventory-management-system |
@@ -86,7 +86,7 @@ Nook, so do not feature it.
 | Program | Institution | Dates | Notes | Source |
 |---|---|---|---|---|
 | Bachelor of Business Administration | Helwan University | 2019 – 2023 | Grade B+. MIS/IT coursework: Python, C++, HTML/CSS/JS, SQL Server, OS, networking. Business: management, management accounting, sales, Excel and Power BI analysis | CV |
-| Full Stack Web Development Using Python (Track) | Information Technology Institute (ITI), El Faiyum, hybrid | Mar 2, 2025 – Jul 25, 2025 (certificate); CV says Mar – Sep 2025 | Python, Django, REST, React, PostgreSQL, Linux/Bash, Git, Docker, Agile. **Generative AI module:** AI code assistants, OpenAI API for chat and image generation, a RAG app with Django | CV, ITI |
+| Full Stack Web Development Using Python (Track) | Information Technology Institute (ITI), El Faiyum, hybrid | Mar 2, 2025 – Jul 25, 2025 (certificate; training began March 2025, certificate received Aug/Sep 2025 per owner, P005) | Python, Django, REST, React, PostgreSQL, Linux/Bash, Git, Docker, Agile. **Generative AI module:** AI code assistants, OpenAI API for chat and image generation, a RAG app with Django | CV, ITI |
 | Front-End Development Diploma | Route Academy | 10/2023 – 01/2024 (certificate); CV says 2023 | HTML5, CSS3, JS, responsive design. Certificate of Achievement "for Outstanding Performance" | CV, ROUTE |
 
 ## Skills (from CV, no proficiency percentages)

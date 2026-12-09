@@ -442,8 +442,8 @@
         "ar": "منصة تفاعلية لإدارة مدارس تحفيظ القرآن بناها فريق من ثلاثة مطورين. عملتُ عليها منذ المعمارية الأولى: هيكل المشروع ونماذج البيانات وتصميم قاعدة البيانات والترحيلات والطبقات الوسيطة وإدارة الفروع والمصادقة والصلاحيات، إضافة إلى Docker وإشعارات Redis وشاشات الدخول والتسجيل في Angular."
       },
       "problem": {
-        "en": "Quran schools need a central place to manage branches and users with proper access control, and a clear, modern sign-up and login experience for their community.",
-        "ar": "تحتاج مدارس التحفيظ إلى مكان مركزي لإدارة الفروع والمستخدمين بصلاحيات واضحة، وتجربة تسجيل ودخول حديثة وسهلة."
+        "en": "Quran schools manage students, teachers, study circles, attendance, exams and tuition, and each role (admin, supervisor, teacher, guardian) needs its own view and permissions.",
+        "ar": "تدير مدارس تحفيظ القرآن الطلاب والمعلمين والحلقات والحضور والاختبارات والرسوم، ويحتاج كل دور (مدير ومشرف ومعلم وولي أمر) إلى واجهته وصلاحياته."
       },
       "objectives": [
         {
@@ -473,7 +473,36 @@
         "database",
         "devops"
       ],
-      "architecture": null,
+      "architecture": {
+        "summary": {
+          "en": "The public repository is the Angular 19 front end (Angular Material and Tailwind CSS), which calls a versioned REST API and is shipped as a multi-stage Docker image served by NGINX, with a PWA manifest. The backend repository is not public.",
+          "ar": "المستودع العام هو الواجهة الأمامية بـ Angular 19 (Angular Material وTailwind CSS)، تستدعي واجهة REST مُرقّمة الإصدار وتُشحن كصورة Docker متعددة المراحل يقدّمها NGINX، مع ملف PWA. مستودع الواجهة الخلفية غير عام."
+        },
+        "layers": [
+          {
+            "name": "Client",
+            "items": [
+              "Angular 19 standalone components",
+              "Angular Material + Tailwind CSS",
+              "PWA manifest + service worker"
+            ]
+          },
+          {
+            "name": "API",
+            "items": [
+              "Versioned REST API (/api/v1)",
+              "Auth and error HTTP interceptors"
+            ]
+          },
+          {
+            "name": "Delivery",
+            "items": [
+              "Multi-stage Docker build",
+              "NGINX"
+            ]
+          }
+        ]
+      },
       "contributions": [
         {
           "en": "Worked on the platform from its initial architecture: project structure, data models, database design, schemas and migrations."
@@ -504,8 +533,17 @@
           }
         }
       },
-      "evidence": null,
-      "caseStudy": false
+      "evidence": {
+        "en": "The frontend repository is on my GitHub account; my commits there are the initial import (which introduced the Tailwind configuration and shared toasts) and the registration redesign. The team lead (NklTsl) wrote most of the current front end. The backend work listed above is from my CV; that repository is not public.",
+        "ar": "مستودع الواجهة الأمامية على حسابي في GitHub، وإيداعاتي فيه هي الاستيراد الأولي (الذي أضاف إعداد Tailwind والتنبيهات المشتركة) وإعادة تصميم التسجيل. كتب قائد الفريق (NklTsl) معظم الواجهة الحالية. أعمال الواجهة الخلفية المذكورة أعلاه من سيرتي الذاتية، ومستودعها غير عام."
+      },
+      "caseStudy": false,
+      "gaps": [
+        {
+          "en": "The backend repository is private, so the backend contributions cannot be checked publicly.",
+          "ar": "مستودع الواجهة الخلفية خاص، فلا يمكن التحقق علنًا من مساهمات الواجهة الخلفية."
+        }
+      ]
     },
     {
       "slug": "book-nook",
@@ -531,56 +569,152 @@
         "ar": "مطوّر Full Stack: صفحات React الموجّهة للمستخدم وواجهات FastAPI للبحث والتصفية والتفضيلات"
       },
       "summary": {
-        "en": "A platform where users borrow and buy books, built by a team of six. I built most of the user-facing React and TypeScript journey, from landing and registration to cart and checkout, and FastAPI endpoints for book search, filtering, logout and user-interest preferences.",
-        "ar": "منصة لاستعارة الكتب وشرائها بناها فريق من ستة مطورين. بنيتُ معظم رحلة المستخدم في React وTypeScript، من الصفحة الرئيسية والتسجيل حتى السلة وإتمام الطلب، إضافة إلى واجهات FastAPI للبحث في الكتب وتصفيتها وتسجيل الخروج وتفضيلات اهتمامات المستخدم."
+        "en": "A platform where users borrow and buy books, built by a team of six. I built most of the reader-facing React and TypeScript pages, from the landing page and sign-up to book details, borrowing and purchasing, refactored the cart and checkout UI, and wrote FastAPI endpoints for book search and filtering, logout and user-interest preferences.",
+        "ar": "منصة لاستعارة الكتب وشرائها بناها فريق من ستة مطورين. بنيت معظم صفحات القارئ بـ React وTypeScript، من الصفحة الرئيسية والتسجيل إلى تفاصيل الكتاب والاستعارة والشراء، وأعدت تصميم واجهة السلة والدفع، وكتبت نقاط FastAPI للبحث عن الكتب وتصفيتها وتسجيل الخروج وتفضيلات اهتمامات المستخدم."
       },
       "problem": {
-        "en": "Readers need one place to discover books and then either borrow or purchase them, with a smooth account and checkout flow.",
-        "ar": "يحتاج القرّاء إلى مكان واحد لاكتشاف الكتب ثم استعارتها أو شرائها، بتجربة حساب ودفع سلسة."
+        "en": "Readers need one place to discover, borrow and buy books, while staff, managers and couriers run orders, returns and deliveries behind it, each with their own permissions.",
+        "ar": "يحتاج القرّاء إلى مكان واحد لاكتشاف الكتب واستعارتها وشرائها، بينما يدير الموظفون والمديرون ومندوبو التوصيل الطلبات والإرجاع والتوصيل خلفه، ولكلٍّ صلاحياته."
       },
       "objectives": [
         {
-          "en": "Complete user journey from sign-up to checkout"
+          "en": "A complete reader journey from sign-up to borrowing and purchase",
+          "ar": "رحلة قارئ كاملة من التسجيل إلى الاستعارة والشراء"
         },
         {
-          "en": "Fast search and filtering"
+          "en": "Fast book search and filtering",
+          "ar": "بحث وتصفية سريعان للكتب"
         },
         {
-          "en": "Personalization through user interests"
+          "en": "Personalization through user interests",
+          "ar": "تخصيص التجربة عبر اهتمامات المستخدم"
         }
       ],
       "stack": [
         "FastAPI",
-        "React",
-        "TypeScript",
+        "SQLAlchemy (async)",
+        "Alembic",
         "PostgreSQL",
-        "Tailwind CSS"
+        "React 19",
+        "TypeScript",
+        "TanStack Query",
+        "Tailwind CSS",
+        "Docker Compose"
       ],
       "domains": [
         "frontend",
         "backend",
         "auth"
       ],
-      "architecture": null,
+      "architecture": {
+        "summary": {
+          "en": "A React 19 single-page app (Vite, TanStack Query, React Router) talks to a FastAPI backend with async SQLAlchemy and Alembic on PostgreSQL. Docker Compose runs the database, the API, a scheduler container for return reminders, the front end and an NGINX reverse proxy. Payments, media storage, email and an AI recommendation module were built by teammates.",
+          "ar": "تطبيق React 19 أحادي الصفحة (Vite وTanStack Query وReact Router) يتواصل مع واجهة FastAPI خلفية تستخدم SQLAlchemy غير المتزامن وAlembic مع PostgreSQL. يشغّل Docker Compose قاعدة البيانات والواجهة البرمجية وحاوية جدولة لتذكيرات الإرجاع والواجهة الأمامية ووكيل NGINX. بنى زملاء الفريق المدفوعات وتخزين الوسائط والبريد ووحدة التوصيات بالذكاء الاصطناعي."
+        },
+        "layers": [
+          {
+            "name": "Client",
+            "items": [
+              "React 19 + TypeScript (Vite)",
+              "TanStack Query",
+              "React Router 7",
+              "Tailwind CSS 4, theme context"
+            ]
+          },
+          {
+            "name": "API",
+            "items": [
+              "FastAPI routers: auth, books, cart, orders, wallet, notifications",
+              "Pydantic schemas"
+            ]
+          },
+          {
+            "name": "Data",
+            "items": [
+              "PostgreSQL",
+              "Async SQLAlchemy + Alembic"
+            ]
+          },
+          {
+            "name": "Async",
+            "items": [
+              "Scheduler container for return reminders and late alerts",
+              "WebSocket notifications"
+            ]
+          },
+          {
+            "name": "Delivery",
+            "items": [
+              "Docker Compose",
+              "NGINX reverse proxy"
+            ]
+          }
+        ]
+      },
       "contributions": [
         {
-          "en": "Built the user-facing React + TypeScript pages: landing, registration, login, email verification, book details, borrowing, purchasing, cart and checkout."
+          "en": "Built the reader-facing React + TypeScript pages: landing, registration, login, email verification, book details, borrowing and purchasing.",
+          "ar": "بنيت صفحات القارئ بـ React وTypeScript: الصفحة الرئيسية والتسجيل وتسجيل الدخول وتأكيد البريد وتفاصيل الكتاب والاستعارة والشراء."
         },
         {
-          "en": "Built reusable navbar, footer and theme-toggle components."
+          "en": "Refactored the cart and checkout UI (the pages were created by teammates).",
+          "ar": "أعدت تصميم واجهة السلة والدفع (أنشأ زملاء الفريق هاتين الصفحتين)."
         },
         {
-          "en": "Developed FastAPI endpoints for book search and filtering, user logout and user-interest preferences."
+          "en": "Built the navbar, footer and theme toggle, and moved registration and login onto shared AuthLayout and AuthInputField components.",
+          "ar": "بنيت شريط التنقل والتذييل ومبدّل المظهر، ونقلت التسجيل وتسجيل الدخول إلى مكوّنَي AuthLayout وAuthInputField المشتركين."
         },
         {
-          "en": "Built the interest-selection page."
+          "en": "Wrote FastAPI endpoints for book search and status filtering, server-side session logout and user-interest preferences, plus the interest-selection page.",
+          "ar": "كتبت نقاط FastAPI للبحث عن الكتب وتصفيتها حسب الحالة، وتسجيل الخروج من جهة الخادم، وتفضيلات الاهتمامات، إضافة إلى صفحة اختيار الاهتمامات."
         }
       ],
       "teamContext": {
         "en": "Team of six. The repository belongs to a teammate (github.com/Naira98). Features outside the list above, including the AI-based book recommendations, were built by other team members.",
         "ar": "فريق من ستة مطورين. المستودع مملوك لزميلة في الفريق (github.com/Naira98). الميزات غير المذكورة أعلاه، ومنها توصيات الكتب بالذكاء الاصطناعي، نفّذها أعضاء آخرون في الفريق."
       },
-      "engineering": [],
+      "engineering": [
+        {
+          "title": {
+            "en": "Eager-loaded book queries",
+            "ar": "تحميل مسبق لاستعلامات الكتب"
+          },
+          "body": {
+            "en": "Book listing, title search and status filtering load author, category and details in the same query (selectinload) instead of one query per book, then attach a derived availability status.",
+            "ar": "يحمّل عرض الكتب والبحث بالعنوان والتصفية حسب الحالة المؤلف والتصنيف والتفاصيل في الاستعلام نفسه (selectinload) بدل استعلام لكل كتاب، ثم تُضاف حالة التوفر المشتقة."
+          }
+        },
+        {
+          "title": {
+            "en": "Logout that ends the session on the server",
+            "ar": "تسجيل خروج يُنهي الجلسة على الخادم"
+          },
+          "body": {
+            "en": "Logout deletes the stored session for the session cookie and clears the cookie, so a copied cookie stops working, rather than only forgetting a token in the browser.",
+            "ar": "يحذف تسجيل الخروج الجلسة المخزّنة المرتبطة بملف تعريف الارتباط ويمسحه، فلا يعمل ملف منسوخ بعدها، بدل الاكتفاء بنسيان الرمز في المتصفح."
+          }
+        },
+        {
+          "title": {
+            "en": "Shared auth UI building blocks",
+            "ar": "مكوّنات مشتركة لواجهات المصادقة"
+          },
+          "body": {
+            "en": "Registration and login were rebuilt on reusable layout and input components, so both forms share validation display, spacing and theming.",
+            "ar": "أُعيد بناء التسجيل وتسجيل الدخول على مكوّنات تخطيط وحقول قابلة لإعادة الاستخدام، فيشترك النموذجان في عرض أخطاء التحقق والمسافات والمظهر."
+          }
+        },
+        {
+          "title": {
+            "en": "Schema reuse through inheritance",
+            "ar": "إعادة استخدام المخططات بالوراثة"
+          },
+          "body": {
+            "en": "When status filtering was added, the book response schema was simplified with Pydantic inheritance instead of duplicating fields.",
+            "ar": "عند إضافة التصفية حسب الحالة، بُسّط مخطط استجابة الكتاب بوراثة Pydantic بدل تكرار الحقول."
+          }
+        }
+      ],
       "links": {
         "repo": {
           "url": "https://github.com/Naira98/Book-Nook",
@@ -589,8 +723,11 @@
           }
         }
       },
-      "evidence": null,
-      "caseStudy": false,
+      "evidence": {
+        "en": "22 commits by me in the team repository (July–August 2025), on branches such as feature-frontend/mohamed-register and feature-backend/mohamed-books-endpoints-search-select. Teammates later extended several of these pages.",
+        "ar": "22 إيداعًا باسمي في مستودع الفريق (يوليو–أغسطس 2025)، على فروع مثل feature-frontend/mohamed-register وfeature-backend/mohamed-books-endpoints-search-select. وسّع زملاء الفريق عددًا من هذه الصفحات لاحقًا."
+      },
+      "caseStudy": true,
       "status": "completed"
     },
     {
@@ -613,26 +750,29 @@
       },
       "teamSize": 6,
       "role": {
-        "en": "Front-End Developer: authentication flows",
-        "ar": "مطوّر واجهات أمامية: مسارات المصادقة"
+        "en": "Front-End Developer: authentication pages, dark mode and Arabic labels",
+        "ar": "مطوّر واجهات أمامية: صفحات المصادقة والوضع الداكن والتسميات العربية"
       },
       "summary": {
-        "en": "An Arabic-first e-learning platform with two front ends, built by a team of six. I built the registration and login flows for both front ends, with form validation, an authentication service layer, shared Zod schemas, dark mode and Arabic labels.",
-        "ar": "منصة تعليم إلكتروني عربية بواجهتين أماميتين بناها فريق من ستة مطورين. بنيتُ مسارات التسجيل وتسجيل الدخول للواجهتين، مع التحقق من النماذج وطبقة خدمات المصادقة ومخططات Zod مشتركة والوضع الداكن والتسميات العربية."
+        "en": "An Arabic-first e-learning platform with two front ends (regular and pro), built by a team of six. I built the pro app's registration and login pages with form validation, defined the shared TypeScript auth contracts used by both apps, added dark mode, and localized labels in both front ends.",
+        "ar": "منصة تعليم إلكتروني عربية أولًا بواجهتين (عادية واحترافية) بناها فريق من ستة مطورين. بنيت صفحتي التسجيل وتسجيل الدخول في التطبيق الاحترافي مع التحقق من النماذج، وعرّفت عقود المصادقة المشتركة بلغة TypeScript التي يستخدمها التطبيقان، وأضفت الوضع الداكن، وعرّبت التسميات في الواجهتين."
       },
       "problem": {
-        "en": "Two separate front ends had to share identical, reliable validation and authentication behaviour in an Arabic (RTL) interface.",
-        "ar": "كان على واجهتين منفصلتين مشاركة سلوك موحّد وموثوق في التحقق والمصادقة ضمن واجهة عربية من اليمين إلى اليسار."
+        "en": "Arabic-speaking learners need a right-to-left course platform with exams, progress tracking, favorites and notes, with separate experiences for regular and pro users.",
+        "ar": "يحتاج المتعلمون الناطقون بالعربية إلى منصة دورات من اليمين إلى اليسار فيها اختبارات وتتبع للتقدم ومفضلات وملاحظات، مع تجربة منفصلة للمستخدم العادي والاحترافي."
       },
       "objectives": [
         {
-          "en": "One validation source shared by both front ends"
+          "en": "One API contract shared by both front ends",
+          "ar": "عقد واجهة برمجية واحد تشترك فيه الواجهتان"
         },
         {
-          "en": "Clean separation between UI and auth API calls"
+          "en": "Clear, validated sign-up and login",
+          "ar": "تسجيل وتسجيل دخول واضحان مع التحقق"
         },
         {
-          "en": "Arabic labels and dark mode"
+          "en": "Arabic labels and dark mode",
+          "ar": "تسميات عربية ووضع داكن"
         }
       ],
       "stack": [
@@ -640,32 +780,81 @@
         "TypeScript",
         "Vite",
         "Tailwind CSS",
-        "Zod"
+        "TanStack Query"
       ],
       "domains": [
         "frontend",
         "auth"
       ],
-      "architecture": null,
+      "architecture": {
+        "summary": {
+          "en": "A monorepo with two React 19 + Vite front ends and a FastAPI backend organized as routers, controllers and services over Supabase. A root /schemas folder of TypeScript types is shared by both front ends through a path alias, so they agree on the API contract.",
+          "ar": "مستودع واحد يضم واجهتين أماميتين بـ React 19 وVite وواجهة FastAPI خلفية مقسّمة إلى موجّهات ووحدات تحكم وخدمات فوق Supabase. ويشترك التطبيقان في مجلد ‎/schemas لأنواع TypeScript عبر اسم مستعار للمسار، فيتفقان على عقد الواجهة البرمجية."
+        },
+        "layers": [
+          {
+            "name": "Client",
+            "items": [
+              "Two React 19 + Vite apps (regular, pro)",
+              "TanStack Query hooks per feature",
+              "Tailwind CSS, dark mode"
+            ]
+          },
+          {
+            "name": "Domain",
+            "items": [
+              "Shared TypeScript contracts in /schemas"
+            ]
+          },
+          {
+            "name": "API",
+            "items": [
+              "FastAPI routers, controllers and services",
+              "Access and refresh tokens"
+            ]
+          },
+          {
+            "name": "Data",
+            "items": [
+              "Supabase"
+            ]
+          }
+        ]
+      },
       "contributions": [
         {
-          "en": "Built the registration and login flows for both of the platform's front ends."
+          "en": "Built the registration and login pages of the pro front end, with client-side form validation.",
+          "ar": "بنيت صفحتي التسجيل وتسجيل الدخول في الواجهة الاحترافية مع التحقق من النماذج في المتصفح."
         },
         {
-          "en": "Implemented form validation with shared Zod schemas."
+          "en": "Defined the shared TypeScript auth contracts in the common /schemas folder that both front ends import.",
+          "ar": "عرّفت عقود المصادقة المشتركة بلغة TypeScript في مجلد ‎/schemas المشترك الذي تستورده الواجهتان."
         },
         {
-          "en": "Built an authentication service layer separating API calls from UI components."
+          "en": "Wrote the first auth service module; the team later replaced it with TanStack Query hooks.",
+          "ar": "كتبت أول وحدة خدمة للمصادقة، واستبدلها الفريق لاحقًا بخطافات TanStack Query."
         },
         {
-          "en": "Added dark mode and Arabic labels."
+          "en": "Added dark mode and translated labels to Arabic in both front ends.",
+          "ar": "أضفت الوضع الداكن وترجمت التسميات إلى العربية في الواجهتين."
         }
       ],
       "teamContext": {
         "en": "Team of six; repository owned by a teammate (github.com/AbdalhameedAhmed).",
         "ar": "فريق من ستة مطورين، والمستودع مملوك لزميل في الفريق (github.com/AbdalhameedAhmed)."
       },
-      "engineering": [],
+      "engineering": [
+        {
+          "title": {
+            "en": "One contract folder for two front ends",
+            "ar": "مجلد عقود واحد لواجهتين"
+          },
+          "body": {
+            "en": "Request and response types live in one /schemas folder imported by both apps, so a change to the auth API is a type error in both front ends instead of a runtime surprise in one.",
+            "ar": "تقع أنواع الطلبات والاستجابات في مجلد ‎/schemas واحد يستورده التطبيقان، فيظهر أي تغيير في واجهة المصادقة كخطأ أنواع في الواجهتين بدل مفاجأة وقت التشغيل في إحداهما."
+          }
+        }
+      ],
       "links": {
         "repo": {
           "url": "https://github.com/AbdalhameedAhmed/learning-journey",
@@ -674,7 +863,10 @@
           }
         }
       },
-      "evidence": null,
+      "evidence": {
+        "en": "21 commits by me in the team repository (September–October 2025), mostly under frontend-pro/src/pages/auth, plus the shared schemas/auth.ts and the Arabic label changes in both apps.",
+        "ar": "21 إيداعًا باسمي في مستودع الفريق (سبتمبر–أكتوبر 2025)، معظمها في frontend-pro/src/pages/auth، إضافة إلى ملف schemas/auth.ts المشترك وتعريب التسميات في التطبيقين."
+      },
       "caseStudy": false,
       "status": "completed"
     },

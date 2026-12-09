@@ -17,6 +17,8 @@ class ChatTurn(StrictModel):
 class ChatIn(StrictModel):
     messages: list[ChatTurn] = Field(min_length=1, max_length=20)
     locale: Literal["en", "ar"] = "en"
+    # The page the visitor is on, so "this project" can be resolved. Site paths only.
+    page: Annotated[str, StringConstraints(pattern=r"^/[a-z0-9/#-]{0,80}$")] | None = None
 
 
 class Source(BaseModel):
@@ -39,3 +41,5 @@ class ChatOut(BaseModel):
     sources: list[Source]
     actions: list[Action]
     mode: Literal["llm", "offline"]
+    # Follow-up questions the widget offers as one-click chips.
+    suggestions: list[str] = []

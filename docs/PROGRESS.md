@@ -99,8 +99,8 @@ Earlier, on feat/contact:
 - Many long content fields are English-only and fall back from Arabic. Full AR translation is pending.
 
 ## Open questions for the owner
-1. **C1:** ITI dates. CV says Mar–Sep 2025, the certificate says Mar 2 – Jul 25, 2025. The site currently uses the certificate dates.
-2. **C2:** Route Academy. CV says 2023, the certificate says Oct 2023 – Jan 2024. The site currently uses the certificate dates.
+1. ~~C1/C2 education dates~~ **Resolved (P005 §1):** ITI Mar 2025 – Jul 2025 (certificate), Route Oct 2023 – Jan 2024.
+2. **C5 (optional):** Learning Journey: your CV lists Zod, but the public repository has none. The site now follows the repo. Tell me if Zod was used somewhere public.
 3. Publish the **Route certificate** image on the site? (Assumed yes, by analogy with ITI.)
 4. ~~Feature LUMORA?~~ **Decided (P003 §6):** yes, presented as "In progress".
 5. Hosting and domain (Phase 8) need your approval for any cost.
@@ -125,3 +125,4 @@ Earlier, on feat/contact:
 2. Optional, owner: Anthropic API key → `LLM_PROVIDER=anthropic` in `backend/.env` → verify MIRA LLM mode live, then move "LLM integration" and "Tool calling" to "Shown on this site".
 3. Quality, accessibility, performance and security pass; Docker and deployment preparation.
 4. Add an analytics section to the privacy policy if analytics ships (the MIRA section exists).
+5. Arabic for English-only case study fields (contributions, engineering notes on some projects) and MIRA action labels.

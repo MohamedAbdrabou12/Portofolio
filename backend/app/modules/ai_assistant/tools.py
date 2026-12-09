@@ -34,6 +34,7 @@ class Toolbox:
             "whatsapp": c["whatsapp"],
         }
         self.cv = profile["cv"]
+        self.routes = ROUTES
         self.projects = project_titles
 
     def definitions(self) -> list[dict[str, Any]]:

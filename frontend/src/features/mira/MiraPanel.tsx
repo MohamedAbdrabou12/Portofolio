@@ -1,6 +1,6 @@
 import { ArrowUp, Download, ExternalLink, FileText, RotateCcw, Sparkles, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { primaryNav, footerNav } from '@/app/nav'
 import { useI18n } from '@/app/providers/i18n'
 import { ApiError } from '@/lib/api'
@@ -25,7 +25,16 @@ const FOCUSABLE =
 
 let nextId = 1
 
-export default function MiraPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function MiraPanel({
+  open,
+  ask,
+  onClose,
+}: {
+  open: boolean
+  /** A question handed over by another part of the site (see bus.ts); sent once per id. */
+  ask?: { id: number; text: string } | null
+  onClose: () => void
+}) {
   const { t, locale } = useI18n()
   const m = t.mira
   const titleId = useId()
@@ -35,6 +44,9 @@ export default function MiraPanel({ open, onClose }: { open: boolean; onClose: (
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [pending, setPending] = useState(false)
+  const { pathname } = useLocation()
+  const onProject = pathname.startsWith('/projects/')
+  const starters = onProject ? [m.thisProject, ...m.suggestions.slice(0, 3)] : m.suggestions
 
   useEffect(() => {
     if (open) inputRef.current?.focus()
@@ -43,6 +55,16 @@ export default function MiraPanel({ open, onClose }: { open: boolean; onClose: (
   useEffect(() => {
     endRef.current?.scrollIntoView?.({ block: 'end' })
   }, [messages, pending])
+
+  const handled = useRef<number | null>(null)
+  useEffect(() => {
+    if (open && ask && handled.current !== ask.id && !pending) {
+      handled.current = ask.id
+      void send(ask.text)
+    }
+    // send is stable enough for this hand-off; re-running on its identity would resend.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, ask, pending])
 
   async function send(text: string) {
     const question = text.trim().slice(0, MAX_INPUT)
@@ -61,7 +83,7 @@ export default function MiraPanel({ open, onClose }: { open: boolean; onClose: (
     setInput('')
     setPending(true)
     try {
-      const reply = await askMira(history, locale)
+      const reply = await askMira(history, locale, pathname)
       setMessages((prev) => [...prev, { id: nextId++, role: 'assistant', ...reply }])
     } catch (e) {
       const content = e instanceof ApiError && e.status === 429 ? m.errorRate : m.errorNetwork
@@ -71,6 +93,8 @@ export default function MiraPanel({ open, onClose }: { open: boolean; onClose: (
       inputRef.current?.focus()
     }
   }
+
+  const last = messages.at(-1)
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -155,7 +179,7 @@ export default function MiraPanel({ open, onClose }: { open: boolean; onClose: (
             <div className="mt-4">
               <h3 className="eyebrow mb-2">{m.suggestionsLabel}</h3>
               <ul className="grid gap-2">
-                {m.suggestions.map((q) => (
+                {starters.map((q) => (
                   <li key={q}>
                     <button
                       type="button"
@@ -176,6 +200,24 @@ export default function MiraPanel({ open, onClose }: { open: boolean; onClose: (
               </li>
             ))}
           </ol>
+          {!pending && last?.role === 'assistant' && last.suggestions && last.suggestions.length > 0 && (
+            <div className="mt-4">
+              <h3 className="sr-only">{m.followUps}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {last.suggestions.slice(0, 3).map((q) => (
+                  <li key={q}>
+                    <button
+                      type="button"
+                      onClick={() => void send(q)}
+                      className="rounded-full border border-line px-3 py-1.5 text-start text-xs hover:border-accent hover:text-accent"
+                    >
+                      {q}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {pending && (
             <p role="status" className="mt-4 text-sm text-muted motion-safe:animate-pulse">
               {m.thinking}
