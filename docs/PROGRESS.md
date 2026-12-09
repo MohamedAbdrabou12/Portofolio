@@ -80,9 +80,7 @@ Earlier, on feat/contact:
   `/contact?type=collaboration` and `/privacy`: no horizontal overflow and no console errors.
 
 ## Known issues
-- CI `docker-stack` can fail intermittently with "address already in use" when the proxy binds its
-  ports on the GitHub runner. A re-run passes and the compose file is unchanged. If it recurs, consider
-  mapping the proxy to high ports in CI only.
+- ~~CI `docker-stack` "address already in use" on ports 80/443~~ fixed in PR #6: the proxy's host ports are now `HTTP_PORT`/`HTTPS_PORT` (default 80/443), and CI uses 8080/8443.
 - Email notifications are built but **not yet delivering**: the owner must set `EMAIL_PROVIDER` and
   credentials (see `DEPLOYMENT.md#email-notifications`), then confirm one real delivery in `/admin`.
 - Admin sign-in is not yet verified against PostgreSQL (only SQLite), pending the DB password.
