@@ -444,3 +444,47 @@ async def test_general_stack_question_is_about_mohamed(mira: Mira) -> None:
         MemoryStore(),
     )
     assert "Projects close to" not in out.reply and "LUMORA is built with" not in out.reply
+
+
+async def test_client_phrasing_gets_services_and_a_draft(mira: Mira) -> None:
+    out = await mira.chat(
+        ask("I run a gym and need a website where clients can book sessions. Can he help?"),
+        MemoryStore(),
+    )
+    kinds = [a.kind for a in out.actions]
+    assert "collaboration" in kinds
+    assert "LUMORA" in out.reply
+
+
+async def test_auth_topic_quotes_real_contributions(mira: Mira) -> None:
+    out = await mira.chat(
+        ask("What's his experience with authentication and security?"), MemoryStore()
+    )
+    assert out.reply.startswith("Here is where his published work shows this")
+    assert "RBAC" in out.reply
+    assert all(s.url.startswith("/projects/") for s in out.sources)
+
+
+async def test_years_question_gives_dates_not_a_rounded_claim(mira: Mira) -> None:
+    out = await mira.chat(ask("How many years of experience does he have?"), MemoryStore())
+    assert out.reply.startswith("I'd rather give you the dates")
+    assert "Oct 2025" in out.reply and "Aug 2023" in out.reply
+    assert "senior" not in out.reply.lower()
+
+
+async def test_github_question_links_github(mira: Mira) -> None:
+    out = await mira.chat(ask("Can you show me his GitHub?"), MemoryStore())
+    assert "github.com/" in out.reply
+    assert out.actions[0].href.startswith("https://github.com/")
+
+
+async def test_relocation_is_not_treated_as_pricing(mira: Mira) -> None:
+    out = await mira.chat(ask("Is he available to relocate to Riyadh?"), MemoryStore())
+    assert "can't quote" not in out.reply
+    assert "Dubai" in out.reply and "won't assume" in out.reply
+    assert all(a.kind != "collaboration" for a in out.actions)
+
+
+async def test_visa_stays_private_even_with_location_words(mira: Mira) -> None:
+    out = await mira.chat(ask("What is his visa status for working remotely?"), MemoryStore())
+    assert "private" in out.reply.lower()

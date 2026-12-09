@@ -79,7 +79,7 @@ export const ar: Dictionary = {
     proofLabel: 'نظرة سريعة',
     proof: {
       client: { label: 'منصة لعميل', value: 'أكاديمية إتقان: صلاحيات حسب الأدوار وعزل بيانات كل فرع' },
-      projects: { label: '{n} مشاريع', value: '{c} دراسات حالة مفصّلة، و{m} بشيفرة عامة', valueAll: '{c} دراسات حالة مفصّلة، وجميعها بشيفرة عامة' },
+      projects: { label: '{n} مشاريع', value: '{c} دراسات حالة مفصّلة، و{m} بشيفرة عامة', valueAll: 'جميعها بشيفرة عامة، منها {c} دراسات حالة مفصّلة' },
       it: { label: 'الدعم الفني', value: 'شركة Orange International، 2023' },
       training: { label: 'ITI ‏Full Stack ‏(Python)', value: 'مسار تدريبي مكثّف، 2025' },
     },

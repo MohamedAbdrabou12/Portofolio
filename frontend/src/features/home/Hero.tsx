@@ -59,7 +59,7 @@ export function Hero() {
           </p>
 
           {/* Who: name and role first, so the first glance answers "who is this?" */}
-          <div style={rise(0.03)} className="rise mb-5 flex items-center gap-4">
+          <div style={rise(0.03)} className="rise mb-5 flex items-center gap-4 lg:gap-0">
             <Picture
               base={site.photo}
               widths={[320]}

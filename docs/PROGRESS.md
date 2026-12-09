@@ -51,6 +51,14 @@ From P003 onward, features merge through squash-merged PRs (ADR-013). Merged bra
 deleted from origin after an ancestry check (only `main` remains).
 
 ### Latest verified test results (run locally, 2026-12-09)
+- feat/p006-reviews (P006 priority 5): recruiter and client reviews. MIRA was probed with 12 realistic
+  EN/AR visitor questions; six answers were honest but not useful and are fixed (client phrasing →
+  services and an editable draft; auth/security, dashboard, booking and data questions → the real
+  contribution lines per project; years of experience → dates and month counts; GitHub → the profile;
+  relocation → the public location, no longer treated as pricing). Itkan Academy shows "in progress",
+  consistent with its open-ended period and the experience entry. Home proof copy clarified ("All with
+  public code; 3 in-depth case studies"). Backend `pytest` **125 passed**; frontend `vitest` 43,
+  `npm run e2e` 10 passed, `npm run audit` 0 problems.
 - feat/p006-design-polish (P006 priorities 2 and 4): page-by-page review in light and dark, EN and AR,
   desktop and mobile. Experience now shows education and training beside the timeline with the CV and
   case studies one click away; the Engineering explorer no longer stretches into an empty band; the

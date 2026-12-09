@@ -102,3 +102,9 @@ Chronological, factual log. Newest entries at the bottom.
   (WCAG 2.5.3), and the light theme's success green was 3.8:1 on white. The `e2e` npm script pointed
   at a suite that did not exist; it is real now. Measuring load on a throttled phone showed the hero
   headline waited for a fade; headlines now only lift, and the animation library was replaced by CSS.
+- **P006: reviewing as a recruiter and as a client.** A probe of twelve real visitor questions showed
+  MIRA being honest but unhelpful: "available to relocate?" matched the pricing intent through the word
+  "available" and offered a project draft, "how many years" dumped the timeline, and "I run a gym…"
+  missed the client intent. Location is now checked before pricing, years are answered with dates, and
+  capability topics quote the projects' own contribution lines. A test caught its own bug: "emirates"
+  contains "rates". CI now proves the Docker stack writes to PostgreSQL and keeps data across restarts.
