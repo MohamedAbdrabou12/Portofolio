@@ -42,6 +42,7 @@ const lumora: ChatReply = {
     { type: 'download_cv', label: 'CV', href: '/cv/Mohamed_Abdrabou_CV.pdf' },
   ],
   mode: 'offline',
+  suggestions: ['What is the LUMORA stack?'],
 }
 
 async function openMira() {
@@ -61,6 +62,7 @@ describe('MIRA assistant', () => {
     expect(calls[0]).toEqual({
       messages: [{ role: 'user', content: 'What is LUMORA?' }],
       locale: 'en',
+      page: '/',
     })
     expect(within(dialog).getByRole('link', { name: /Project: LUMORA/ })).toHaveAttribute(
       'href',
@@ -73,6 +75,10 @@ describe('MIRA assistant', () => {
       '/cv/Mohamed_Abdrabou_CV.pdf',
     ])
     expect(within(dialog).getByText('Offline knowledge mode')).toBeInTheDocument()
+    // Follow-up chips come from the server and send as a new question.
+    await userEvent.click(within(dialog).getByRole('button', { name: 'What is the LUMORA stack?' }))
+    await waitFor(() => expect(calls).toHaveLength(2))
+    expect((calls[1]?.messages as unknown[]).at(-1)).toEqual({ role: 'user', content: 'What is the LUMORA stack?' })
   })
 
   it('sends the conversation history and supports Enter to send', async () => {

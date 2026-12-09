@@ -22,16 +22,26 @@ export interface ChatReply {
   sources: Source[]
   actions: Action[]
   mode: 'llm' | 'offline'
+  /** Follow-up questions, offered as one-click chips. */
+  suggestions?: string[]
 }
 
 export const MAX_INPUT = 1000
 const MAX_TURNS = 8
 
 /** Sends the recent conversation; the server keeps nothing (docs/AI_ASSISTANT.md). */
-export function askMira(history: ChatTurn[], locale: 'en' | 'ar') {
+const PAGE = /^\/[a-z0-9/#-]{0,80}$/
+
+/**
+ * Sends the recent conversation and the current page (so "this project" can be resolved).
+ * The server keeps nothing (docs/AI_ASSISTANT.md).
+ */
+export function askMira(history: ChatTurn[], locale: 'en' | 'ar', page?: string) {
+  const path = page?.toLowerCase()
   return api.post<ChatReply>('/v1/assistant/chat', {
     messages: history.slice(-MAX_TURNS),
     locale,
+    ...(path && PAGE.test(path) ? { page: path } : {}),
   })
 }
 

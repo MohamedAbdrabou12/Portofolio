@@ -26,9 +26,9 @@ def mira(settings: Settings) -> Mira:
     return Mira.build(settings)
 
 
-def ask(text: str, locale: str = "en") -> ChatIn:
+def ask(text: str, locale: str = "en", page: str | None = None) -> ChatIn:
     return ChatIn.model_validate(
-        {"messages": [{"role": "user", "content": text}], "locale": locale}
+        {"messages": [{"role": "user", "content": text}], "locale": locale, "page": page}
     )
 
 
@@ -154,7 +154,7 @@ async def test_offline_never_quotes_rates(mira: Mira, q: str) -> None:
 
 async def test_offline_arabic(mira: Mira) -> None:
     out = await mira.chat(ask("ما هي مشاريع محمد؟", "ar"), MemoryStore())
-    assert out.mode == "offline" and "الموقع" in out.reply
+    assert out.mode == "offline" and "إتقان" in out.reply  # projects overview in Arabic
 
 
 async def test_unknown_topic_says_so(mira: Mira) -> None:
@@ -301,7 +301,8 @@ async def test_chat_endpoint(client: AsyncClient) -> None:
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["mode"] == "offline" and body["sources"]
-    assert set(body) == {"reply", "sources", "actions", "mode"}
+    assert set(body) == {"reply", "sources", "actions", "mode", "suggestions"}
+    assert body["suggestions"]
 
 
 async def test_chat_endpoint_validation(client: AsyncClient) -> None:
@@ -313,3 +314,133 @@ async def test_chat_endpoint_validation(client: AsyncClient) -> None:
     ]:
         r = await client.post("/api/v1/assistant/chat", json=payload)
         assert r.status_code in (413, 422), payload
+
+
+# --- portfolio guide (intent-aware offline answers) ---------------------------------------------
+
+
+async def test_recruiter_gets_facts_not_a_verdict(mira: Mira) -> None:
+    out = await mira.chat(
+        ask("Is Mohamed a good fit for a full stack developer role?"), MemoryStore()
+    )
+    assert "can't judge fit" in out.reply
+    assert "Orange International Company (Aug 2023 – Nov 2023)" in out.reply
+    assert "ITI) (Mar 2025 – Jul 2025)" in out.reply
+    assert [a.type for a in out.actions][:2] == ["download_cv", "navigate"]
+
+
+async def test_client_gets_editable_draft_from_their_words(mira: Mira) -> None:
+    out = await mira.chat(ask("I need a booking platform for my gym business"), MemoryStore())
+    form = next(a for a in out.actions if a.type == "open_form")
+    assert form.kind == "collaboration" and "booking platform for my gym" in (form.draft or "")
+    assert "nothing is sent until you press Send" in out.reply
+
+
+async def test_unknown_technology_is_not_claimed(mira: Mira) -> None:
+    out = await mira.chat(ask("Has he worked with Java or Spring?"), MemoryStore())
+    assert "I don't see" in out.reply and "Java" in out.reply and "Spring" in out.reply
+    assert not out.sources
+
+
+async def test_technology_lists_real_projects(mira: Mira) -> None:
+    out = await mira.chat(ask("Which projects use FastAPI?"), MemoryStore())
+    assert "Itkan Academy" in out.reply and "Book Nook" in out.reply
+    assert all(s.url.startswith("/projects/") for s in out.sources)
+
+
+async def test_project_answer_is_third_person_and_sourced(mira: Mira) -> None:
+    out = await mira.chat(ask("Tell me about Book Nook"), MemoryStore())
+    assert "His role:" in out.reply and "I built" not in out.reply
+    assert "Refactored the cart and checkout UI" in out.reply
+    assert [s.url for s in out.sources] == ["/projects/book-nook"]
+
+
+async def test_page_context_resolves_this_project(mira: Mira) -> None:
+    out = await mira.chat(
+        ask("What was his role in this project?", page="/projects/lumora"), MemoryStore()
+    )
+    assert "LUMORA" in out.reply and "in progress" in out.reply
+
+
+async def test_arabic_project_name_in_any_order(mira: Mira) -> None:
+    out = await mira.chat(ask("حدثني عن أكاديمية إتقان", "ar"), MemoryStore())
+    assert out.sources[0].url == "/projects/itkan-academy"
+    assert out.suggestions and all("؟" in q for q in out.suggestions[:2])
+
+
+async def test_follow_up_reuses_previous_project(mira: Mira) -> None:
+    payload = ChatIn.model_validate(
+        {
+            "messages": [
+                {"role": "user", "content": "Tell me about LUMORA"},
+                {"role": "assistant", "content": "LUMORA is ..."},
+                {"role": "user", "content": "and what else?"},
+            ]
+        }
+    )
+    out = await mira.chat(payload, MemoryStore())
+    assert any(s.url == "/projects/lumora" for s in out.sources)
+
+
+def test_page_must_be_a_site_path() -> None:
+    with pytest.raises(ValueError):
+        ask("hi", page="https://evil.example/")
+
+
+def history(*turns: str, page: str | None = None) -> ChatIn:
+    roles = ["user", "assistant"]
+    return ChatIn.model_validate(
+        {
+            "messages": [{"role": roles[n % 2], "content": t} for n, t in enumerate(turns)],
+            "page": page,
+        }
+    )
+
+
+async def test_architecture_question_answers_the_architecture(mira: Mira) -> None:
+    out = await mira.chat(ask("What was the architecture of Book Nook?"), MemoryStore())
+    assert "How Book Nook is put together" in out.reply
+    assert "• Client:" in out.reply and "What he built" not in out.reply
+    # The chip that was just answered is not offered again.
+    assert not any("architecture" in q for q in out.suggestions)
+
+
+async def test_engineering_decisions_come_from_the_case_study(mira: Mira) -> None:
+    out = await mira.chat(
+        ask("What engineering challenges came up in Itkan Academy?"), MemoryStore()
+    )
+    assert out.reply.startswith("Engineering decisions and challenges in Itkan Academy")
+
+
+async def test_similar_projects_follow_up(mira: Mira) -> None:
+    out = await mira.chat(
+        history("Tell me about LUMORA", "LUMORA is ...", "Show me similar projects"), MemoryStore()
+    )
+    assert out.reply.startswith("Projects close to LUMORA")
+    assert "/projects/lumora" not in [a.href for a in out.actions]
+    assert out.actions and all(a.href.startswith("/projects/") for a in out.actions)
+
+
+async def test_aspect_on_project_page(mira: Mira) -> None:
+    out = await mira.chat(ask("Is the code public?", page="/projects/lumora"), MemoryStore())
+    assert out.reply.startswith("Links for LUMORA") and "github.com/" in out.reply
+    ar = await mira.chat(
+        ask("ما التقنيات المستخدمة في هذا المشروع؟", "ar", page="/projects/dar-el-rahman"),
+        MemoryStore(),
+    )
+    assert ar.reply.startswith("التقنيات المستخدمة في")
+
+
+async def test_platform_question_is_not_hijacked_by_the_page(mira: Mira) -> None:
+    out = await mira.chat(
+        ask("How is this platform architected?", page="/projects/book-nook"), MemoryStore()
+    )
+    assert "Book Nook" not in out.reply
+
+
+async def test_general_stack_question_is_about_mohamed(mira: Mira) -> None:
+    out = await mira.chat(
+        history("Tell me about LUMORA", "LUMORA is ...", "What tech stack does Mohamed use?"),
+        MemoryStore(),
+    )
+    assert "Projects close to" not in out.reply and "LUMORA is built with" not in out.reply

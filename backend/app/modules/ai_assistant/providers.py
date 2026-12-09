@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import logging
-import re
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
@@ -151,85 +150,3 @@ class AnthropicProvider:
         except anthropic.APIConnectionError as exc:
             logger.warning("mira_provider_connection")
             raise ProviderError("connection") from exc
-
-
-# --- Offline knowledge mode -------------------------------------------------------------------
-
-_SENTENCE = re.compile(r"(?<=[.!?؟])\s+")
-
-OFFLINE_TEXT = {
-    "en": {
-        "intro": "Here is what the site says:",
-        "unknown": "I couldn't find that in the published information about Mohamed. "
-        "The best way to ask him directly is the contact page.",
-        "private": "That's private, so I don't have it and won't guess. I can help with "
-        "Mohamed's projects, skills, experience and how to contact him.",
-        "rates": "I can't quote rates or confirm availability; only Mohamed can. "
-        "Send a project inquiry and he will reply himself.",
-        "hello": "Hi, I'm MIRA. Ask me about Mohamed's projects, skills, experience, or how "
-        "this site was built.",
-    },
-    "ar": {
-        "intro": "إليك ما يذكره الموقع:",
-        "unknown": "لم أجد ذلك في المعلومات المنشورة عن محمد. أفضل طريقة لسؤاله مباشرة هي صفحة التواصل.",
-        "private": "هذه معلومات خاصة، لذا لا أملكها ولن أخمّنها. يمكنني المساعدة في مشاريع محمد "
-        "ومهاراته وخبراته وطريقة التواصل معه.",
-        "rates": "لا يمكنني تحديد الأسعار أو تأكيد التوفر، فهذا يعود لمحمد وحده. أرسل استفسار مشروع "
-        "وسيرد عليك بنفسه.",
-        "hello": "مرحبًا، أنا MIRA. اسألني عن مشاريع محمد ومهاراته وخبراته أو عن طريقة بناء هذا الموقع.",
-    },
-}
-
-_HELLO = re.compile(r"^\s*(hi|hello|hey|salam|مرحبا|اهلا|السلام عليكم)\b[\s!.?]*$", re.I)
-_RATES = re.compile(
-    r"\b(rate|rates|hourly|charge|charges|fee|fees|quote|price|pricing|cost|salary|budget|"
-    r"available|availability|"
-    r"start date|when can)\b|(سعر|اسعار|تكلفه|راتب|متاح|متى يمكن)",
-    re.I,
-)
-_HIRE = re.compile(
-    r"\b(hire|hiring|work with|freelance|collaborat\w*|project inquiry|"
-    r"job offer)\b|(توظيف|تعاون|العمل مع)",
-    re.I,
-)
-_CONTACT = re.compile(r"\b(contact|email|reach|whatsapp|phone|call)\b|(تواصل|بريد|واتساب)", re.I)
-_CV = re.compile(r"\b(cv|resume|résumé)\b|(السيره الذاتيه|سيرته)", re.I)
-
-
-class OfflineProvider:
-    """Deterministic answers from the top passages; honest about what it is (offline mode)."""
-
-    name = "offline"
-
-    async def answer(
-        self, history: list[tuple[str, str]], hits: list[Hit], locale: str, toolbox: Toolbox
-    ) -> ProviderResult:
-        from app.modules.ai_assistant.retriever import normalize
-
-        t = OFFLINE_TEXT["ar" if locale == "ar" else "en"]
-        question = normalize(history[-1][1])
-        actions: list[Action] = []
-        if _HELLO.match(question):
-            return ProviderResult(reply=t["hello"])
-        if _RATES.search(question):
-            actions.append(toolbox.run("prepare_contact", {"kind": "collaboration", "draft": ""}))
-            return ProviderResult(reply=t["rates"], actions=actions)
-        if _HIRE.search(question):
-            actions.append(toolbox.run("prepare_contact", {"kind": "collaboration", "draft": ""}))
-        elif _CONTACT.search(question):
-            actions.append(toolbox.run("navigate", {"route": "/contact"}))
-        if _CV.search(question):
-            actions.append(toolbox.run("download_cv", {}))
-        if not hits:
-            if not actions:
-                actions.append(toolbox.run("navigate", {"route": "/contact"}))
-            return ProviderResult(reply=t["unknown"], actions=actions)
-        top = hits[0].passage
-        if top.id.startswith("project:") and len(actions) < 2:
-            actions.append(toolbox.run("open_project", {"slug": top.id.split(":", 1)[1]}))
-        snippets = []
-        for h in hits[:2]:
-            sentences = _SENTENCE.split(h.passage.body(locale))
-            snippets.append(" ".join(sentences[:3]))
-        reply = f"{t['intro']}\n\n" + "\n\n".join(snippets)
-        return ProviderResult(reply=reply, actions=actions[:3])

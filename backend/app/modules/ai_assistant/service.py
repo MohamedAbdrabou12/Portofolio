@@ -1,4 +1,4 @@
-"""MIRA orchestration: guardrails -> retrieval -> provider -> sourced, action-safe reply."""
+"""MIRA orchestration: guardrails -> intent -> retrieval -> provider -> sourced, action-safe reply."""
 
 from __future__ import annotations
 
@@ -14,15 +14,10 @@ from app.modules.ai_assistant.guardrails import (
     looks_like_injection,
     trim_history,
 )
-from app.modules.ai_assistant.knowledge import build_passages
-from app.modules.ai_assistant.providers import (
-    OFFLINE_TEXT,
-    AnthropicProvider,
-    LLMProvider,
-    OfflineProvider,
-    ProviderError,
-)
-from app.modules.ai_assistant.retriever import BM25Retriever
+from app.modules.ai_assistant.guide import Guide, Intent
+from app.modules.ai_assistant.knowledge import Passage, build_passages
+from app.modules.ai_assistant.providers import AnthropicProvider, LLMProvider, ProviderError
+from app.modules.ai_assistant.retriever import BM25Retriever, Hit
 from app.modules.ai_assistant.schemas import ChatIn, ChatOut, Source
 from app.modules.ai_assistant.tools import Toolbox
 
@@ -35,8 +30,9 @@ MIN_SCORE = 1.0
 class Mira:
     settings: Settings
     retriever: BM25Retriever
+    passages: dict[str, Passage]
     toolbox: Toolbox
-    offline: OfflineProvider
+    guide: Guide
     llm: LLMProvider | None
 
     @classmethod
@@ -49,8 +45,9 @@ class Mira:
         return cls(
             settings=settings,
             retriever=BM25Retriever(passages),
+            passages={p.id: p for p in passages},
             toolbox=Toolbox(profile, titles),
-            offline=OfflineProvider(),
+            guide=Guide(settings.content_dir),
             llm=llm,
         )
 
@@ -63,6 +60,21 @@ class Mira:
             return False  # fail closed: no unmetered model spend
         return count <= self.settings.mira_daily_llm_budget
 
+    def _retrieve(self, question: str, previous: str, intent: Intent) -> list[Hit]:
+        hits = [
+            h
+            for h in self.retriever.search(f"{question} {previous[:200]}", k=4)
+            if h.score >= MIN_SCORE
+        ]
+        # A project the visitor named (or is looking at) always leads the context.
+        pinned = [
+            Hit(self.passages[f"project:{slug}"], 99.0)
+            for slug in intent.projects
+            if f"project:{slug}" in self.passages
+        ]
+        pinned_ids = {h.passage.id for h in pinned}
+        return [*pinned, *(h for h in hits if h.passage.id not in pinned_ids)][:4]
+
     async def chat(self, payload: ChatIn, store: Store) -> ChatOut:
         locale = payload.locale
         history = trim_history(
@@ -74,30 +86,46 @@ class Mira:
         history[-1] = ("user", question)
 
         if asks_private(question):
-            t = OFFLINE_TEXT["ar" if locale == "ar" else "en"]
-            return ChatOut(reply=t["private"], sources=[], actions=[], mode="offline")
+            return ChatOut(
+                reply=self.guide.private_reply(locale), sources=[], actions=[], mode="offline"
+            )
         if looks_like_injection(question):
             # Still answered as data, but logged so abuse patterns are visible (no content logged).
             logger.info("mira_injection_flagged")
 
-        # Retrieve with a little conversational context so follow-ups ("and its stack?") work.
-        previous_user = next((t for r, t in reversed(history[:-1]) if r == "user"), "")
-        hits = [
-            h
-            for h in self.retriever.search(f"{question} {previous_user[:200]}", k=4)
-            if h.score >= MIN_SCORE
-        ]
+        intent = self.guide.analyze(question, payload.page)
+        # Follow-ups ("and its stack?") reuse the previous question for retrieval context.
+        previous = next((t for r, t in reversed(history[:-1]) if r == "user"), "")
+        intent = self.guide.follow_up(intent, question, previous, payload.page)
+        hits = self._retrieve(question, previous, intent)
         sources = list(
             {h.passage.url: Source(title=h.passage.title, url=h.passage.url) for h in hits}.values()
         )[:3]
+        suggestions = self.guide.suggestions(intent, locale)
 
         if self.llm is not None and await self._within_budget(store):
             try:
                 result = await self.llm.answer(history, hits, locale, self.toolbox)
                 return ChatOut(
-                    reply=result.reply, sources=sources, actions=result.actions, mode="llm"
+                    reply=result.reply,
+                    sources=sources,
+                    actions=result.actions,
+                    mode="llm",
+                    suggestions=suggestions,
                 )
             except ProviderError as exc:
                 logger.warning("mira_llm_fallback", extra={"reason": str(exc)})
-        result = await self.offline.answer(history, hits, locale, self.toolbox)
-        return ChatOut(reply=result.reply, sources=sources, actions=result.actions, mode="offline")
+
+        answer = self.guide.answer(intent, question, hits, locale, self.toolbox)
+        if answer.sources is not None:
+            sources = [Source(title=title, url=url) for title, url in answer.sources]
+        elif intent.name in ("profile", "experience", "education", "skills", "contact", "services"):
+            # Structured answers come from the profile pages, not the retrieved passages.
+            sources = []
+        return ChatOut(
+            reply=answer.reply,
+            sources=sources,
+            actions=answer.actions,
+            mode="offline",
+            suggestions=suggestions,
+        )

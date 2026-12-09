@@ -1,6 +1,6 @@
 import { ArrowUp, Download, ExternalLink, FileText, RotateCcw, Sparkles, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { primaryNav, footerNav } from '@/app/nav'
 import { useI18n } from '@/app/providers/i18n'
 import { ApiError } from '@/lib/api'
@@ -44,6 +44,9 @@ export default function MiraPanel({
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [pending, setPending] = useState(false)
+  const { pathname } = useLocation()
+  const onProject = pathname.startsWith('/projects/')
+  const starters = onProject ? [m.thisProject, ...m.suggestions.slice(0, 3)] : m.suggestions
 
   useEffect(() => {
     if (open) inputRef.current?.focus()
@@ -80,7 +83,7 @@ export default function MiraPanel({
     setInput('')
     setPending(true)
     try {
-      const reply = await askMira(history, locale)
+      const reply = await askMira(history, locale, pathname)
       setMessages((prev) => [...prev, { id: nextId++, role: 'assistant', ...reply }])
     } catch (e) {
       const content = e instanceof ApiError && e.status === 429 ? m.errorRate : m.errorNetwork
@@ -90,6 +93,8 @@ export default function MiraPanel({
       inputRef.current?.focus()
     }
   }
+
+  const last = messages.at(-1)
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -174,7 +179,7 @@ export default function MiraPanel({
             <div className="mt-4">
               <h3 className="eyebrow mb-2">{m.suggestionsLabel}</h3>
               <ul className="grid gap-2">
-                {m.suggestions.map((q) => (
+                {starters.map((q) => (
                   <li key={q}>
                     <button
                       type="button"
@@ -195,6 +200,24 @@ export default function MiraPanel({
               </li>
             ))}
           </ol>
+          {!pending && last?.role === 'assistant' && last.suggestions && last.suggestions.length > 0 && (
+            <div className="mt-4">
+              <h3 className="sr-only">{m.followUps}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {last.suggestions.slice(0, 3).map((q) => (
+                  <li key={q}>
+                    <button
+                      type="button"
+                      onClick={() => void send(q)}
+                      className="rounded-full border border-line px-3 py-1.5 text-start text-xs hover:border-accent hover:text-accent"
+                    >
+                      {q}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {pending && (
             <p role="status" className="mt-4 text-sm text-muted motion-safe:animate-pulse">
               {m.thinking}

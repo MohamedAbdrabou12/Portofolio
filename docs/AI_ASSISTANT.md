@@ -15,18 +15,19 @@ knowledge base and cite their sources.
 | LLM mode (`LLM_PROVIDER=anthropic`) | **Implemented, not yet verified live.** The tool loop, refusal handling and error fallback are tested against a mocked SDK client. It needs an Anthropic API key from the owner before it can be verified end to end. |
 
 ## Request flow
-1. `POST /api/v1/assistant/chat` with `{messages: [{role, content}…], locale}` (1–20 turns,
+1. `POST /api/v1/assistant/chat` with `{messages: [{role, content}…], locale, page?}`, where `page` is the site path the visitor is on (`^/[a-z0-9/#-]{0,80}$`, so a URL is rejected) (1–20 turns,
    ≤4000 chars each, strict schema, 64 KB body limit). Rate limits: 20 per 10 minutes per client
    (salted IP hash) and 600 per hour globally.
 2. **Guardrails:** keep the last `MIRA_MAX_HISTORY` turns, cut the question to
    `MIRA_MAX_INPUT_CHARS`. Private-data questions (nationality, age, marital or visa status…,
    EN + AR) are refused here, **before any model call**. Injection phrasing is logged (without
    content) and still treated as plain data.
-3. **Retrieval:** BM25 over ~31 passages, with Arabic normalization (alef/ya/ta-marbuta,
+3. **Intent (the Guide):** `guide.py` reads the question and the page and returns the visitor's need (project, technology, recruiter facts, client inquiry, experience, education, contact, unknown technology…), the projects it names (titles or distinctive words in EN and AR, or "this project" on a case study page), and for projects the **aspect** asked about (architecture, stack, decisions, links, status, team, similar). A follow-up that only points back ("its stack", "similar projects") reuses the previous question's project.
+4. **Retrieval:** BM25 over ~31 passages, with Arabic normalization (alef/ya/ta-marbuta,
    diacritics, the "ال" article) and curated EN/AR synonyms. Hits below a minimum score are dropped.
-4. **Provider:** Claude if configured and within the daily budget; otherwise offline mode. Any
+5. **Provider:** Claude if configured and within the daily budget; otherwise offline mode. Any
    provider error (refusal, rate limit, connection, 5xx) falls back to offline mode for that reply.
-5. **Response:** `{reply, sources[≤3], actions[≤3], mode: "llm" | "offline"}`. Nothing is stored.
+6. **Response:** `{reply, sources[≤3], actions[≤3], mode: "llm" | "offline", suggestions[≤3]}`. Suggestions are follow-up questions for the detected intent, and never repeat the aspect just answered. Nothing is stored.
 
 ## Components
 | Component | Location | Responsibility |
@@ -34,7 +35,8 @@ knowledge base and cite their sources.
 | Knowledge documents | `backend/knowledge/*.md` | Curated facts about the platform, working with Mohamed, and MIRA itself. One passage per `#` section |
 | Knowledge builder | `ai_assistant/knowledge.py` | Passages generated from `content/*.json` (the same source the site renders) plus the markdown |
 | Retriever | `ai_assistant/retriever.py` | Pure-Python BM25 (no dependency, ADR-007) |
-| Providers | `ai_assistant/providers.py` | `LLMProvider` protocol: `AnthropicProvider` (official SDK) and `OfflineProvider` |
+| Guide | `ai_assistant/guide.py` | Intent and persona detection, page context, follow-ups, suggestions, and the offline answers composed from structured content |
+| Providers | `ai_assistant/providers.py` | `LLMProvider` protocol and `AnthropicProvider` (official SDK) |
 | Guardrails | `ai_assistant/guardrails.py` | Private-data refusal, injection heuristics, history trimming |
 | Tools | `ai_assistant/tools.py` | Allowlisted, strictly typed tools that return proposed `Action`s |
 | Service / API | `ai_assistant/service.py`, `router.py` | Orchestration, budget, rate limits |
@@ -88,9 +90,16 @@ must be `https://` or `mailto:`. Anything else is not rendered.
 - Credit work honestly (team projects; AI-assisted implementation under Mohamed's direction).
 
 ## Offline mode
-Deterministic intents (greeting, rates/availability → refuse and offer a project inquiry, hire →
-inquiry form, contact, CV) plus the first sentences of the top two passages, in the visitor's
-language when Arabic text exists. The response's `mode` field is `offline`, and the widget labels it.
+The Guide composes answers from the structured content, not from canned text. Each answer is in the
+third person, names its sources and proposes at most three safe actions:
+- **Project:** kind, status, team size, his role and what he built; or one aspect: architecture layers,
+  stack, engineering decisions, links (or "the code isn't public"), status and open gaps, team, or
+  similar projects ranked by shared stack and domains.
+- **Recruiter:** current role, client work, training and the CV, as facts rather than a verdict.
+- **Client:** relevant client work plus an editable inquiry draft built from the visitor's own words
+  (nothing is sent until they press Send). Rates, timelines and availability are always refused.
+- **Technology:** the projects that really used it; an unknown technology is named as not shown.
+- **Unknown:** says it does not know, and points to the closest pages or the contact form. The response's `mode` field is `offline`, and the widget labels it.
 
 ## Privacy
 Conversations are not stored server-side and not persisted in the browser (memory only, gone on

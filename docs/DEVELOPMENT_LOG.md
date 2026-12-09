@@ -84,3 +84,12 @@ Chronological, factual log. Newest entries at the bottom.
   showed "How much do you charge?" missing the rates intent; the pattern now covers charge, fee and quote.
   Drafts reach the contact form through router state, not the URL. In the AI profile, RAG moved to "Shown
   on this site"; LLM integration and tool calling stay "Being built here" until verified live.
+- **P005: MIRA becomes a portfolio guide.** A `Guide` now reads intent, persona and the page the
+  visitor is on, and composes offline answers from the structured content: role and contributions per
+  project, recruiter facts, client inquiry drafts, honest "not shown" for technologies he has not used.
+  Case study pages gained an outline sidebar and an "Ask MIRA about this project" entry. Browser QA found
+  that the follow-up chip "What was the architecture of Book Nook?" got the same role summary back and the
+  same chip again; project questions now carry an aspect (architecture, stack, decisions, links, status,
+  team, similar) and suggestions skip the aspect just answered. A research pass against GitHub corrected
+  two overstated claims: Zod is not used in Learning Journey, and Book Nook's cart and checkout pages were
+  created by teammates (Mohamed refactored their UI).
