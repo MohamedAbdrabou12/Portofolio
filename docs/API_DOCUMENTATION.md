@@ -20,7 +20,7 @@ Base path: `/api/v1`. The interactive OpenAPI docs are at `/api/docs` (Swagger U
 | GET | `/api/v1/skills` | — | ✅ | `{categories: SkillCategory[]}`. Every skill has a real `usage`; AI skills carry `level` (training/practice) |
 | GET | `/api/v1/projects` | — | ✅ | Paginated. Query: `category` (main\|supporting\|training), `domain`, `tech` (exact, case-insensitive), `q` (EN/AR free text, ≤ 80 chars, AND across terms), `featured`, `page` (≥ 1), `size` (1–50) |
 | GET | `/api/v1/projects/facets` | — | ✅ | Filter values with counts: categories, domains, technologies |
-| GET | `/api/v1/projects/{slug}` | — | ✅ | One project (`404 not_found` with `details.slug`) |
+| GET | `/api/v1/projects/{slug}` | — | ✅ | One project (`404 not_found` with `details.slug`). Includes `status` (`in_progress`\|`completed`\|null, only when known), `cover` (a real live-demo screenshot or null) and `gaps` (stated information gaps) |
 | POST | `/api/v1/submissions` | — (rate-limited) | ✅ | Contact / collaboration / feedback form. `201` receipt. See below |
 
 ### Content lifecycle

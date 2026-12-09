@@ -205,8 +205,221 @@
       "caseStudy": true
     },
     {
-      "slug": "dar-el-rahman",
+      "slug": "lumora",
       "order": 2,
+      "featured": true,
+      "category": "main",
+      "kind": "personal",
+      "status": "in_progress",
+      "title": {
+        "en": "LUMORA: Elite Fitness & Lifestyle",
+        "ar": "لومورا: لياقة ونمط حياة"
+      },
+      "tagline": {
+        "en": "Lead-generation and booking platform for mobile personal training in the UAE",
+        "ar": "منصة لجذب العملاء وطلبات الحجز للتدريب الشخصي المتنقل في الإمارات"
+      },
+      "period": {
+        "start": "2026-12",
+        "end": null
+      },
+      "teamSize": null,
+      "role": {
+        "en": "Product owner and AI workflow director: requirements, architecture decisions and review; implementation with Claude Code",
+        "ar": "مالك المنتج وموجّه سير العمل بالذكاء الاصطناعي: المتطلبات وقرارات المعمارية والمراجعة، والتنفيذ عبر Claude Code"
+      },
+      "summary": {
+        "en": "A bilingual platform for a personal-training service delivered at clients' homes, residential gyms and outdoor locations across the UAE. It turns visitors into qualified booking requests and gives the team a lead pipeline. The backend core and public pages are done and verified; the booking, customer and admin interfaces are still being built, and it is not deployed yet.",
+        "ar": "منصة ثنائية اللغة لخدمة تدريب شخصي تُقدَّم في منازل العملاء أو صالات المجمعات السكنية أو الأماكن المفتوحة في الإمارات، تحوّل الزوار إلى طلبات حجز مؤهلة وتمنح الفريق مسارًا لإدارة العملاء المحتملين. اكتملت نواة الواجهة الخلفية والصفحات العامة وتم التحقق منها، بينما ما زالت واجهات الحجز والعملاء والإدارة قيد التطوير، ولم تُنشر بعد."
+      },
+      "problem": {
+        "en": "A mobile training business depends on enquiries that arrive through many channels. It needs one trustworthy place to capture booking requests with consent and source tracking, stop spam and duplicates, and let staff follow every lead from first contact to conversion, in English and Arabic.",
+        "ar": "يعتمد نشاط التدريب المتنقل على استفسارات تصل من قنوات كثيرة، ويحتاج إلى مكان موثوق واحد لاستقبال طلبات الحجز مع تسجيل الموافقة ومصدر الزيارة، ومنع الرسائل المزعجة والتكرار، وتمكين الفريق من متابعة كل عميل محتمل من أول تواصل حتى التحويل، بالعربية والإنجليزية."
+      },
+      "objectives": [
+        {
+          "en": "Multi-step booking request without an account, with UTM/source tracking and consent capture"
+        },
+        {
+          "en": "Lead pipeline for staff: NEW → CONTACTED → INTERESTED → BOOKING_REQUESTED → CONVERTED / LOST"
+        },
+        {
+          "en": "Passwordless customer accounts (email OTP) to follow their own requests"
+        },
+        {
+          "en": "Premium bilingual (EN/AR, RTL) public website with dark and light themes"
+        },
+        {
+          "en": "Planned: a bilingual assistant grounded in a verified knowledge base (not started)"
+        }
+      ],
+      "stack": [
+        "React 19",
+        "React Router 7",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "TanStack Query",
+        "React Hook Form",
+        "Zod",
+        "Python",
+        "FastAPI",
+        "SQLAlchemy (async)",
+        "Pydantic",
+        "Alembic",
+        "PostgreSQL 17",
+        "Pytest",
+        "Playwright",
+        "GitHub Actions",
+        "Claude Code"
+      ],
+      "domains": [
+        "backend",
+        "frontend",
+        "auth",
+        "database",
+        "devops"
+      ],
+      "architecture": {
+        "summary": {
+          "en": "Modular FastAPI monolith with router, service and repository layers per domain (bookings, leads, auth, admin, contact, notifications, audit), PostgreSQL 17 with a least-privilege runtime role, and a React 19 front end whose public pages are pre-rendered.",
+          "ar": "تطبيق FastAPI أحادي معياري بطبقات موجّه وخدمة ومستودع لكل نطاق (الحجوزات والعملاء المحتملون والمصادقة والإدارة والتواصل والإشعارات والتدقيق)، مع PostgreSQL 17 بدور تشغيل محدود الصلاحيات، وواجهة React 19 تُولَّد صفحاتها العامة مسبقًا."
+        },
+        "layers": [
+          {
+            "name": "Client",
+            "items": [
+              "React 19 + React Router 7 (pre-rendered public pages)",
+              "TanStack Query",
+              "React Hook Form + Zod",
+              "EN/AR typed dictionaries"
+            ]
+          },
+          {
+            "name": "API",
+            "items": [
+              "FastAPI routers",
+              "Email OTP sessions + CSRF + origin check",
+              "Role-based access control",
+              "Rate limits, honeypot, fill-time checks"
+            ]
+          },
+          {
+            "name": "Domain",
+            "items": [
+              "Bookings and leads",
+              "Admin pipeline, notes, analytics, CSV export",
+              "Consent ledger",
+              "Audit log"
+            ]
+          },
+          {
+            "name": "Data",
+            "items": [
+              "PostgreSQL 17",
+              "Async SQLAlchemy 2",
+              "Alembic migrations (round-trip tested)"
+            ]
+          },
+          {
+            "name": "Delivery",
+            "items": [
+              "GitHub Actions: lint, types, tests on PostgreSQL, Playwright ×3 viewports",
+              "gitleaks + forbidden-files checks",
+              "Dependabot"
+            ]
+          }
+        ]
+      },
+      "contributions": [
+        {
+          "en": "Defined the product, requirements and architecture decisions (17 ADRs) and kept a single verified source of truth for scope and status (PROJECT_MASTER.md)."
+        },
+        {
+          "en": "Directed the implementation with Claude Code issue by issue, through pull requests linked to GitHub issues, and reviewed the results against acceptance criteria."
+        },
+        {
+          "en": "Booking-request API: validation, duplicate detection, consent ledger, UTM tracking, rate limits, anti-spam, audit entries and a receipt email."
+        },
+        {
+          "en": "Passwordless authentication API: hashed one-time codes, server-side sessions, CSRF protection, origin checks and role-based access control."
+        },
+        {
+          "en": "Admin API for the lead pipeline: list, detail, status, notes, assignment, analytics and a CSV export protected against formula injection."
+        },
+        {
+          "en": "Bilingual public website (Home, About, Programs, Transformations, Contact) with dark and light themes, plus the multi-step booking form and the contact form."
+        },
+        {
+          "en": "Privacy by design: IP addresses stored only as HMACs, logs that redact emails and phone numbers, and client photos kept out of Git (enforced in CI)."
+        }
+      ],
+      "teamContext": {
+        "en": "Built by Mohamed with Claude Code as the implementation collaborator: Mohamed set the requirements, made the product and architecture decisions and reviewed the work; most commits are co-authored by Claude. There is no wider team.",
+        "ar": "بناه محمد مع Claude Code كشريك في التنفيذ: حدد محمد المتطلبات واتخذ قرارات المنتج والمعمارية وراجع العمل، ومعظم الإيداعات مشتركة مع Claude. لا يوجد فريق آخر."
+      },
+      "engineering": [
+        {
+          "title": {
+            "en": "Access scope enforced in SQL"
+          },
+          "body": {
+            "en": "A trainer's view is limited inside the query itself, and anything outside the scope returns 404, so a missed check in one handler cannot leak another trainer's leads."
+          }
+        },
+        {
+          "title": {
+            "en": "Consent as an append-only ledger"
+          },
+          "body": {
+            "en": "Marketing opt-ins are per channel, off by default, and recorded with the wording version shown, so the business can always prove what a person agreed to."
+          }
+        },
+        {
+          "title": {
+            "en": "One-time codes without account enumeration"
+          },
+          "body": {
+            "en": "Codes are stored as HMACs, expire after 10 minutes, are single-use and allow 5 attempts, and responses do not reveal whether an email is registered."
+          }
+        },
+        {
+          "title": {
+            "en": "Client media never enters Git"
+          },
+          "body": {
+            "en": "The repository is public, so client photos stay out of it by policy and a CI check enforces this. Approved photos go through a reproducible processing pipeline instead."
+          }
+        }
+      ],
+      "links": {
+        "repo": {
+          "url": "https://github.com/MohamedAbdrabou12/LUMORA-ELITE-FITNESS",
+          "label": {
+            "en": "Repository (in progress)",
+            "ar": "المستودع (قيد التطوير)"
+          }
+        }
+      },
+      "evidence": {
+        "en": "Public repository with CI workflows, pull requests linked to issues, and a status table in PROJECT_MASTER.md that separates verified work from work in progress.",
+        "ar": "مستودع عام بمسارات تكامل مستمر وطلبات دمج مرتبطة بالمهام وجدول حالة في PROJECT_MASTER.md يفصل بين ما تم التحقق منه وما زال قيد التطوير."
+      },
+      "caseStudy": true,
+      "gaps": [
+        {
+          "en": "No live demo: the platform is not deployed yet (hosting and domain are pending).",
+          "ar": "لا يوجد عرض مباشر: لم تُنشر المنصة بعد (الاستضافة والنطاق قيد الانتظار)."
+        },
+        {
+          "en": "No screenshots: client photos are deliberately kept out of the public repository, so the cover is artwork, not a screenshot.",
+          "ar": "لا توجد لقطات شاشة: صور العملاء مستبعدة عمدًا من المستودع العام، لذا الغلاف تصميم فني وليس لقطة شاشة."
+        }
+      ]
+    },
+    {
+      "slug": "dar-el-rahman",
+      "order": 3,
       "featured": true,
       "category": "main",
       "kind": "team",
@@ -296,7 +509,7 @@
     },
     {
       "slug": "book-nook",
-      "order": 3,
+      "order": 4,
       "featured": true,
       "category": "main",
       "kind": "team",
@@ -377,11 +590,12 @@
         }
       },
       "evidence": null,
-      "caseStudy": false
+      "caseStudy": false,
+      "status": "completed"
     },
     {
       "slug": "learning-journey",
-      "order": 4,
+      "order": 5,
       "featured": true,
       "category": "main",
       "kind": "team",
@@ -461,11 +675,12 @@
         }
       },
       "evidence": null,
-      "caseStudy": false
+      "caseStudy": false,
+      "status": "completed"
     },
     {
       "slug": "cinemahub",
-      "order": 5,
+      "order": 6,
       "featured": false,
       "category": "supporting",
       "kind": "personal",
@@ -521,11 +736,26 @@
         "live": "https://mohamed-cinemahub.netlify.app"
       },
       "evidence": null,
-      "caseStudy": false
+      "caseStudy": false,
+      "status": "completed",
+      "cover": {
+        "base": "/assets/img/projects/cinemahub",
+        "widths": [
+          640,
+          1280
+        ],
+        "width": 1280,
+        "height": 800,
+        "alt": {
+          "en": "CinemaHub home page with a featured-movie carousel",
+          "ar": "الصفحة الرئيسية لـ CinemaHub مع عرض الأفلام المميزة"
+        },
+        "source": "live_demo"
+      }
     },
     {
       "slug": "online-examination-system",
-      "order": 6,
+      "order": 7,
       "featured": false,
       "category": "supporting",
       "kind": "team",
@@ -584,11 +814,26 @@
         "live": "https://examysystem.netlify.app"
       },
       "evidence": null,
-      "caseStudy": false
+      "caseStudy": false,
+      "status": "completed",
+      "cover": {
+        "base": "/assets/img/projects/online-examination-system",
+        "widths": [
+          640,
+          1280
+        ],
+        "width": 1280,
+        "height": 800,
+        "alt": {
+          "en": "Online examination system welcome screen with register and login actions",
+          "ar": "شاشة الترحيب في نظام الاختبارات الإلكترونية مع خياري التسجيل والدخول"
+        },
+        "source": "live_demo"
+      }
     },
     {
       "slug": "inventory-management-system",
-      "order": 7,
+      "order": 8,
       "featured": false,
       "category": "training",
       "kind": "training",
@@ -644,11 +889,12 @@
         }
       },
       "evidence": null,
-      "caseStudy": false
+      "caseStudy": false,
+      "status": "completed"
     },
     {
       "slug": "dbms-bash",
-      "order": 8,
+      "order": 9,
       "featured": false,
       "category": "training",
       "kind": "training",
@@ -699,7 +945,8 @@
         }
       },
       "evidence": null,
-      "caseStudy": false
+      "caseStudy": false,
+      "status": "completed"
     }
   ]
 }

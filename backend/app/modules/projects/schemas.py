@@ -12,9 +12,11 @@ from app.core.schemas import Localized, StrictModel
 Category = Literal["main", "supporting", "training"]
 Kind = Literal["client", "team", "personal", "training"]
 Domain = Literal["backend", "frontend", "auth", "database", "devops", "ai"]
+Status = Literal["in_progress", "completed"]
 
 _MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 _SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+_COVER_BASE = re.compile(r"^/assets/img/projects/[a-z0-9]+(-[a-z0-9]+)*$")
 
 
 class Period(StrictModel):
@@ -49,6 +51,28 @@ class RepoLink(StrictModel):
     label: Localized
 
 
+class Cover(StrictModel):
+    """A real screenshot, stored as ``{base}-{width}.{avif,webp}``.
+
+    Produced by frontend/scripts/project-screenshots.mjs.
+    """
+
+    base: str
+    widths: list[int] = Field(min_length=1)
+    width: int = Field(ge=1)
+    height: int = Field(ge=1)
+    alt: Localized
+    # Where the image comes from, shown as a caption so visitors know it is real.
+    source: Literal["live_demo"]
+
+    @field_validator("base")
+    @classmethod
+    def _base(cls, v: str) -> str:
+        if not _COVER_BASE.match(v):
+            raise ValueError("cover base must be /assets/img/projects/<kebab-name>")
+        return v
+
+
 class Links(StrictModel):
     repo: RepoLink | None = None
     frontendRepo: RepoLink | None = None
@@ -61,6 +85,8 @@ class Project(StrictModel):
     featured: bool
     category: Category
     kind: Kind
+    # Only set when it is known; "in_progress" projects must never be presented as finished.
+    status: Status | None = None
     title: Localized
     tagline: Localized
     period: Period | None
@@ -78,6 +104,9 @@ class Project(StrictModel):
     links: Links
     evidence: Localized | None
     caseStudy: bool
+    cover: Cover | None = None
+    # Known information gaps, kept visible instead of inventing details.
+    gaps: list[Localized] = []
 
     @field_validator("slug")
     @classmethod

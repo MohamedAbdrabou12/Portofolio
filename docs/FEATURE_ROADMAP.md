@@ -30,8 +30,8 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 - 🟨 Environment: GitHub automation (PR + squash, ADR-013), local PostgreSQL 17 wiring (ADR-014). DB auth is pending the owner's password
 - ✅ Contact: email notification outbox + providers (ADR-015); admin auth + API + `/admin` dashboard (ADR-016). Real delivery awaits the owner's email credentials
 - ⬜ Profile: "AI-Assisted Software Engineering & Development Workflow" section (truthful levels)
-- ⬜ LUMORA case study, shown as **In progress**
-- ⬜ Project gallery upgrade: covers, status, role, GitHub / demo / private indicators
+- ✅ LUMORA case study, shown as **In progress** (repo-verified facts; gaps stated)
+- ✅ Project gallery upgrade: real live-demo screenshots (`npm run shots`) or generated artwork, status badges, GitHub / demo / private indicators
 - ✅ Docs: NOVA renamed to **MIRA** (ADR-017). Code rename happens with Phase 5
 
 ## Phase 4: Engineering showcase
