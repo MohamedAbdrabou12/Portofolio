@@ -114,7 +114,7 @@ allowlisted actions the visitor confirms. See [`docs/AI_ASSISTANT.md`](docs/AI_A
 | SEO (meta, sitemap, robots, OG image, JSON-LD) | ✅ |
 | Engineering page: interactive architecture explorer | ✅ |
 | AI Workflow page: roles, loop, verbatim prompt explorer | ✅ |
-| Email notifications + admin dashboard | ⬜ |
+| Email notifications (outbox, retries) + protected admin dashboard | ✅ (email delivery awaits credentials) |
 | AI Lab, Playground | ⬜ |
 | MIRA | ⬜ |
 | GitHub sync, analytics | ⬜ |

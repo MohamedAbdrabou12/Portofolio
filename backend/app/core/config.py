@@ -18,7 +18,22 @@ from sqlalchemy.engine import URL, make_url
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 REPO_DIR = BACKEND_DIR.parent
 
-_INSECURE_DEFAULT = "dev-insecure-change-me"
+# Long enough for HS256 key-length checks, but rejected in production (see validator below).
+_INSECURE_DEFAULT = "dev-insecure-change-me-dev-insecure-change-me"
+
+
+_BLANK_IS_UNSET = frozenset(
+    {
+        "email_from",
+        "notify_email_to",
+        "smtp_host",
+        "smtp_port",
+        "smtp_username",
+        "smtp_password",
+        "resend_api_key",
+        "site_url",
+    }
+)
 
 
 class Settings(BaseSettings):
@@ -58,9 +73,46 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr = SecretStr(_INSECURE_DEFAULT)
     ip_hash_salt: SecretStr = SecretStr(_INSECURE_DEFAULT)
 
+    # Email notifications (ADR-015). "disabled" keeps notifications queued as pending.
+    email_provider: Literal["disabled", "smtp", "resend"] = "disabled"
+    notify_email_to: str = "mohamedabdrabou840@gmail.com"
+    email_from: str = "MOHAMED.AI <no-reply@localhost>"
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_username: str | None = None
+    smtp_password: SecretStr | None = None
+    smtp_starttls: bool = True
+    smtp_ssl: bool = False
+    resend_api_key: SecretStr | None = None
+    # Public site origin used for dashboard links in emails (e.g. https://example.com).
+    site_url: str | None = None
+    notification_poll_seconds: int = 30
+    notification_dispatcher: bool = True
+
+    # Admin sessions (ADR-016)
+    admin_session_hours: int = 8
+    # Secure cookies need HTTPS; browsers also accept them on http://localhost.
+    admin_cookie_secure: bool = True
+
     # Content
     content_dir: Path = REPO_DIR / "content"
     seed_on_startup: bool = True
+
+    @model_validator(mode="before")
+    @classmethod
+    def _blank_means_default(cls, data: object) -> object:
+        # docker compose passes unset variables as "": treat them as "not set" for these fields.
+        if isinstance(data, dict):
+            return {k: v for k, v in data.items() if not (k in _BLANK_IS_UNSET and v == "")}
+        return data
+
+    @model_validator(mode="after")
+    def _email_provider_configured(self) -> Settings:
+        if self.email_provider == "smtp" and not self.smtp_host:
+            raise ValueError("EMAIL_PROVIDER=smtp requires SMTP_HOST")
+        if self.email_provider == "resend" and not self.resend_api_key:
+            raise ValueError("EMAIL_PROVIDER=resend requires RESEND_API_KEY")
+        return self
 
     @field_validator("cors_origins", mode="before")
     @classmethod
@@ -100,6 +152,8 @@ class Settings(BaseSettings):
                     raise ValueError(f"{name.upper()} must be set to a strong value in production")
             if self.database_url.startswith("sqlite"):
                 raise ValueError("SQLite is not allowed in production; set DATABASE_URL")
+            if not self.admin_cookie_secure:
+                raise ValueError("ADMIN_COOKIE_SECURE must be true in production")
         return self
 
     @property

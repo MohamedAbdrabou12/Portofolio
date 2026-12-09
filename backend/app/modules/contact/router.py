@@ -26,4 +26,9 @@ async def submit(
 ) -> SubmissionReceipt:
     fingerprint = await enforce(request, settings, PER_CLIENT)
     await enforce(request, settings, GLOBAL, scope="all")
-    return await create_submission(session, payload, fingerprint)
+    receipt = await create_submission(session, payload, fingerprint, settings)
+    if receipt.id is not None:
+        dispatcher = getattr(request.app.state, "dispatcher", None)
+        if dispatcher is not None:
+            dispatcher.kick()
+    return receipt
