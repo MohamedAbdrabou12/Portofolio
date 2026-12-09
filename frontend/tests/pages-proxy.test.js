@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { onRequest } from './[[path]].js'
+import { onRequest } from '../functions/api/[[path]].js'
 
 const env = { API_ORIGIN: 'https://backend.example', PROXY_SECRET: 'shared-secret' }
 

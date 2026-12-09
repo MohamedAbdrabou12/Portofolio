@@ -13,11 +13,18 @@
     pwsh -File backend/scripts/remote-admin.ps1 -Email mohamedabdrabou840@gmail.com
     pwsh -File backend/scripts/remote-admin.ps1 -Command set-password -Email mohamedabdrabou840@gmail.com
     pwsh -File backend/scripts/remote-admin.ps1 -Command list-admins
+
+  With -NeonProject, the connection string comes from the signed-in Neon CLI (`neon auth`)
+  instead of a prompt, so only the admin password is typed:
+    pwsh -File backend/scripts/remote-admin.ps1 -Email you@example.com -NeonProject damp-star-95324927
 #>
 param(
   [ValidateSet('create-admin', 'set-password', 'list-admins')]
   [string]$Command = 'create-admin',
-  [string]$Email
+  [string]$Email,
+  [string]$NeonProject,
+  [string]$NeonDatabase = 'mohamed_ai',
+  [string]$NeonRole = 'mohamed_ai_owner'
 )
 $ErrorActionPreference = 'Stop'
 if ($Command -ne 'list-admins' -and -not $Email) { throw '-Email is required for this command.' }
@@ -25,8 +32,12 @@ if ($Command -ne 'list-admins' -and -not $Email) { throw '-Email is required for
 $backend = Split-Path $PSScriptRoot -Parent
 $python = Join-Path $backend '.venv\Scripts\python.exe'
 
-$secure = Read-Host -AsSecureString 'Neon connection string (postgresql://...)'
-$url = [System.Net.NetworkCredential]::new('', $secure).Password
+if ($NeonProject) {
+  $url = (& neon connection-string main --project-id $NeonProject --database-name $NeonDatabase --role-name $NeonRole 2>$null | Out-String).Trim()
+} else {
+  $secure = Read-Host -AsSecureString 'Neon connection string (postgresql://...)'
+  $url = [System.Net.NetworkCredential]::new('', $secure).Password
+}
 if ($url -notmatch '^postgres(ql)?(\+asyncpg)?://') { throw 'That does not look like a PostgreSQL URL; nothing done.' }
 
 $env:DATABASE_URL = $url
