@@ -30,5 +30,5 @@ async def submit(
     if receipt.id is not None:
         dispatcher = getattr(request.app.state, "dispatcher", None)
         if dispatcher is not None:
-            dispatcher.kick()
+            await dispatcher.notify()
     return receipt

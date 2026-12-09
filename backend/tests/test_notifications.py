@@ -219,3 +219,38 @@ def test_imap_delivery_check(monkeypatch: pytest.MonkeyPatch) -> None:
     assert calls[0] == ("login", "me@gmail.com")
     assert calls[1] == ("HEADER", "Message-ID", '"<id@x>"')
     assert len(calls) == 3  # polled twice
+
+
+async def test_inline_mode_delivers_within_the_request(
+    sessionmaker: async_sessionmaker[AsyncSession], settings: Settings
+) -> None:
+    """Serverless hosts: notify() sends due mail itself instead of waking a background loop."""
+    from app.modules.notifications.service import Dispatcher
+
+    inline = settings.model_copy(update={"notification_inline": True})
+    nid = await _new_notification(sessionmaker, inline, subject="Inline")
+    dispatcher = Dispatcher(sessionmaker, inline)
+    provider = FakeProvider()
+    dispatcher.provider = provider
+    await dispatcher.notify()
+    assert (await _get(sessionmaker, nid)).status == "sent"
+    assert any(m.subject.endswith("Inline") or "Inline" in m.subject for m in provider.sent)
+
+    # A provider failure never escapes into the visitor's request.
+    nid2 = await _new_notification(sessionmaker, inline, subject="Broken")
+    dispatcher.provider = FakeProvider(fail=EmailError("down", retryable=True))
+    await dispatcher.notify()
+    assert (await _get(sessionmaker, nid2)).status == "pending"
+
+
+async def test_background_mode_only_wakes_the_loop(
+    sessionmaker: async_sessionmaker[AsyncSession], settings: Settings
+) -> None:
+    from app.modules.notifications.service import Dispatcher
+
+    dispatcher = Dispatcher(sessionmaker, settings)
+    provider = FakeProvider()
+    dispatcher.provider = provider
+    await dispatcher.notify()
+    assert provider.sent == []
+    assert dispatcher._wake.is_set()

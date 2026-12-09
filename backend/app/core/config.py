@@ -17,6 +17,9 @@ from sqlalchemy.engine import URL, make_url
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 REPO_DIR = BACKEND_DIR.parent
+# A serverless bundle (scripts/build-vercel.mjs) ships content/ inside the backend folder.
+_BUNDLED_CONTENT = BACKEND_DIR / "content"
+DEFAULT_CONTENT_DIR = _BUNDLED_CONTENT if _BUNDLED_CONTENT.is_dir() else REPO_DIR / "content"
 
 # Long enough for HS256 key-length checks, but rejected in production (see validator below).
 _INSECURE_DEFAULT = "dev-insecure-change-me-dev-insecure-change-me"
@@ -94,6 +97,10 @@ class Settings(BaseSettings):
     site_url: str | None = None
     notification_poll_seconds: int = 30
     notification_dispatcher: bool = True
+    # Serverless hosts (Vercel) may freeze a process between requests, so a background loop is not
+    # guaranteed to run. Inline mode delivers due notifications inside the request instead.
+    notification_inline: bool = False
+    notification_inline_timeout: float = 8.0
 
     # Admin sessions (ADR-016)
     admin_session_hours: int = 8
@@ -111,7 +118,7 @@ class Settings(BaseSettings):
     knowledge_dir: Path = BACKEND_DIR / "knowledge"
 
     # Content
-    content_dir: Path = REPO_DIR / "content"
+    content_dir: Path = DEFAULT_CONTENT_DIR
     seed_on_startup: bool = True
 
     @model_validator(mode="before")

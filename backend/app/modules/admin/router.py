@@ -168,8 +168,12 @@ async def retry_notification(
     submission_id: SubmissionId,
     notification_id: Annotated[int, Path(ge=1)],
 ) -> SubmissionDetail:
-    detail = await AdminService(session).retry_notification(submission_id, notification_id)
+    service = AdminService(session)
+    detail = await service.retry_notification(submission_id, notification_id)
     dispatcher = getattr(request.app.state, "dispatcher", None)
     if dispatcher is not None:
-        dispatcher.kick()
+        await dispatcher.notify()
+        if request.app.state.settings.notification_inline:
+            session.expire_all()
+            detail = await service.detail(submission_id)  # reflect the inline attempt
     return detail
