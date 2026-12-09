@@ -209,7 +209,7 @@
       "order": 2,
       "featured": true,
       "category": "main",
-      "kind": "personal",
+      "kind": "client",
       "status": "in_progress",
       "title": {
         "en": "LUMORA: Elite Fitness & Lifestyle",
@@ -355,8 +355,8 @@
         }
       ],
       "teamContext": {
-        "en": "Built by Mohamed with Claude Code as the implementation collaborator: Mohamed set the requirements, made the product and architecture decisions and reviewed the work; most commits are co-authored by Claude. There is no wider team.",
-        "ar": "بناه محمد مع Claude Code كشريك في التنفيذ: حدد محمد المتطلبات واتخذ قرارات المنتج والمعمارية وراجع العمل، ومعظم الإيداعات مشتركة مع Claude. لا يوجد فريق آخر."
+        "en": "A client project built by Mohamed with Claude Code as the implementation collaborator: Mohamed set the requirements with the client's needs in mind, made the product and architecture decisions and reviewed the work; most commits are co-authored by Claude. There is no wider development team.",
+        "ar": "مشروع لعميل بناه محمد مع Claude Code كشريك في التنفيذ: حدد محمد المتطلبات وفق احتياجات العميل واتخذ قرارات المنتج والمعمارية وراجع العمل، ومعظم الإيداعات مشتركة مع Claude. لا يوجد فريق تطوير آخر."
       },
       "engineering": [
         {

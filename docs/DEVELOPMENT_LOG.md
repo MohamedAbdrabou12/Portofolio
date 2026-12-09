@@ -58,3 +58,10 @@ Chronological, factual log. Newest entries at the bottom.
   Tests guard that covers come from linked demos (files must exist) and that in-progress projects have
   no end date or demo link. "What I built" became "My contributions", because AI-assisted projects list
   directed work too.
+- **P004 received.** Stored verbatim (one password value redacted). Database finished: no saved credential
+  existed, the owner's temporary local password worked, and the existing, empty `Portofoilo` matched every
+  requested setting. Migrated, seeded and served from PostgreSQL 17 without changing any password or
+  touching other databases. Admin account created for the owner with a random password stored in a private
+  file. Login and dashboard verified in a browser on PostgreSQL. Email: Gmail SMTP is a one-command setup
+  (`set-email-credentials.ps1`) plus a `test-email` CLI. A new test drives the real SMTP client over a
+  socket (protocol, Reply-To, header-injection guard). LUMORA reclassified as a client project.

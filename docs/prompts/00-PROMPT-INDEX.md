@@ -14,6 +14,10 @@ A chronological, auditable record of how Mohamed directs AI tools in this projec
 | P002 | Additional Master Directives: ownership, references, prompt engineering, documentation | 2026-12-09 | 0 | References handling, owner role, prompt record, README, creative initiative | Docs, README, Human-AI section | In Progress | see `PROGRESS.md` |
 | P003 | Autonomous Engineering Execution Directives: browser MCP, GitHub automation, PostgreSQL 17, email + admin, AI profile, LUMORA, MIRA | 2026-12-09 | 1 → 9 | More autonomy (self-merge via PR), real local DB, contact notifications + admin dashboard, AI-workflow profile, LUMORA case study, rename NOVA → MIRA | Workflow, backend, admin, content, assistant | In Progress | see `PROGRESS.md` |
 
+| P004 | Delivery and Autonomy Directives: Gmail SMTP, admin account, LUMORA as a client project, finish PostgreSQL, faster autonomous execution | 2026-12-09 | 4 → 9 | Unblock environment (DB, admin), simplest email path, reclassify LUMORA, then AI profile, MIRA, quality and deployment | Environment, contact, content, assistant | In Progress | see `PROGRESS.md` |
+
+P004 is stored verbatim except for one redacted value (a temporary local database password), per P003 §3.
+
 Status values: Planned · Submitted · In Progress · Implemented · Verified · Superseded.
 
 ## How a prompt flows through the project
