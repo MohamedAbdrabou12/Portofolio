@@ -44,12 +44,24 @@ final engineering and deployment.
 | Contact & administration: notification outbox + protected `/admin` dashboard | PR #3 (feat/admin-notifications) | squash | ddd0e04 ✅ | ✅ backend, frontend, docker-stack (incl. PostgreSQL container) |
 | LUMORA case study + project gallery (covers, status, link icons) | PR #4 (feat/portfolio-expansion) | squash | 6a82dfc ✅ | ✅ |
 | P004 setup: PostgreSQL connected, admin account, Gmail tooling, LUMORA as client | PR #5 | squash | da71d15 ✅ | ✅ |
-| AI-assisted engineering profile section | PR #6 (feat/ai-profile) | squash | see `git log` | see PR checks |
+| AI-assisted engineering profile section | PR #6 (feat/ai-profile) | squash | 098446f ✅ | ✅ |
+| MIRA assistant (Phase 5): knowledge, BM25, guardrails, tools, offline + Anthropic providers, widget | PR #7 (feat/mira) | squash | see `git log` | see PR checks |
 
 From P003 onward, features merge through squash-merged PRs (ADR-013). Merged branches have been
 deleted from origin after an ancestry check (only `main` remains).
 
 ### Latest verified test results (run locally, 2026-12-09)
+- feat/mira: backend `pytest` **102 passed** (knowledge contains no private data, EN/AR retrieval,
+  private-question refusal before any model call, injection detection, tool allowlists, offline answers,
+  rates never quoted, daily budget → offline, provider failure → offline, the Anthropic tool loop and
+  refusal/error handling against a mocked SDK client, API validation). `ruff` and `mypy` clean.
+  Frontend `vitest` **43 passed** (widget: sources, unsafe actions dropped, history, Escape + focus
+  return, 429 message, contact draft pre-fill without submitting). `eslint`, `tsc` and build clean;
+  the panel is a lazy 3 KB (gzip) chunk.
+- Live (dev servers on PostgreSQL): `/api/v1/assistant/chat` answered project, private ("nationality"
+  → refused), injection and pricing questions correctly in offline mode. Playwright: desktop EN and
+  390 px AR (RTL) open → suggestion → answer with sources → Escape; no console errors.
+- **MIRA LLM mode is not verified live**: it needs an Anthropic API key.
 - feat/admin-notifications: backend `pytest` **63 passed** (admin auth, CSRF, revocation, inbox
   workflow, notification delivery/backoff/permanent failure/stuck recovery, template escaping, Resend
   transport, settings validation, and the admin CLI in a fresh interpreter). `ruff` and `mypy` are clean.
@@ -92,7 +104,7 @@ Earlier, on feat/contact:
 3. Publish the **Route certificate** image on the site? (Assumed yes, by analogy with ITI.)
 4. ~~Feature LUMORA?~~ **Decided (P003 §6):** yes, presented as "In progress".
 5. Hosting and domain (Phase 8) need your approval for any cost.
-6. LLM provider key for MIRA. Without one, MIRA runs in offline knowledge mode.
+6. Anthropic API key for MIRA's LLM mode (optional; it costs money per use, capped by `MIRA_DAILY_LLM_BUDGET`). Without one, MIRA runs in offline knowledge mode, which is live.
 7. ~~Submission notifications?~~ **Decided (P003 §4):** both email and the admin dashboard. Email
    credentials are still needed (e.g. a Gmail app password for SMTP, or a Resend API key). Until
    then the notification is stored as pending and no delivery is claimed.
@@ -110,6 +122,6 @@ Earlier, on feat/contact:
 
 ## Next steps
 1. Owner: Gmail App Password → `set-email-credentials.ps1` → `cli test-email` (the admin account exists).
-2. MIRA (Phase 5): knowledge base, retrieval, provider abstraction, guardrails, safe tools, widget. Then flip the "Being built here" AI capabilities to "Shown on this site".
+2. Optional, owner: Anthropic API key → `LLM_PROVIDER=anthropic` in `backend/.env` → verify MIRA LLM mode live, then move "LLM integration" and "Tool calling" to "Shown on this site".
 3. Quality, accessibility, performance and security pass; Docker and deployment preparation.
-4. Re-add analytics and MIRA sections to the privacy policy when those features ship.
+4. Add an analytics section to the privacy policy if analytics ships (the MIRA section exists).

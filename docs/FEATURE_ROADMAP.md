@@ -41,10 +41,11 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done (tested, committed, p
 - ⬜ AI Lab · Playground (live API) · Insights (blog)
 
 ## Phase 5: MIRA
-- ⬜ Knowledge base + BM25 retriever
-- ⬜ Provider abstraction (Anthropic, OpenAI, offline)
-- ⬜ Guardrails, rate limiting, tool registry
-- ⬜ Widget UI (orb, states, minimized/expanded, a11y)
+- ✅ Knowledge base (content JSON + curated markdown) + BM25 retriever with Arabic normalization
+- ✅ Provider abstraction: offline (live) and Anthropic via the official SDK (implemented and tested with a mock; live verification needs an API key). OpenAI not implemented
+- ✅ Guardrails (private-data refusal before any model call, injection logging), rate limits, daily LLM budget, strict allowlisted tools
+- ✅ Widget: lazy-loaded accessible dialog (focus trap, Escape, live log), suggestions, sources, action chips, contact draft pre-fill, EN/AR
+- ⬜ LLM mode verified live (owner: Anthropic API key)
 - ⬜ MCP server (read-only tools/resources) demo
 
 ## Phase 6: Backend advanced

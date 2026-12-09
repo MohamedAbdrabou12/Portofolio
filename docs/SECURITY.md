@@ -5,7 +5,9 @@
 |---|---|---|
 | Owner private data | Leakage through the site or MIRA | Private data never enters the repo, DB or knowledge base. References stay outside the repo |
 | LLM budget | Abuse / cost exhaustion | Per-client rate limit, global daily budget, input size cap, history trimming |
-| MIRA | Prompt injection → unwanted actions | Tools only *propose* allowlisted actions. Side effects need a user click. No file, env or shell access |
+| MIRA | Prompt injection → unwanted actions | Tools only *propose* allowlisted, strictly typed actions, re-validated server-side and again in the widget (internal `/` paths, `https:`/`mailto:` only). Side effects need a user click. No file, env or shell access. Visitor text and retrieved context are delimited in the user turn, never the system prompt |
+| MIRA | Private-data probing | Private questions (EN + AR patterns) are refused before retrieval or any model call; the knowledge base contains only public facts |
+| MIRA | Key leakage | `ANTHROPIC_API_KEY` is a server-side `SecretStr`, never logged or sent to the browser; the daily budget fails closed if its counter store is down |
 | Forms | Spam / flooding | Rate limit, honeypot field, minimum fill time, size limits, Pydantic validation |
 | Admin API | Unauthorized access | bcrypt hashes, CLI-only account creation, short-lived signed session in an `HttpOnly; Secure; SameSite=Strict` cookie, CSRF header, login rate limit, uniform login errors, session revocation, `no-store` (ADR-016) |
 | Notification email | Header injection / HTML injection from visitor input | CR/LF stripped from headers, visitor data HTML-escaped, visitor address used only as `Reply-To` |

@@ -75,3 +75,12 @@ Chronological, factual log. Newest entries at the bottom.
   uvicorn workers seeding a fresh database at once and one dying on a unique-key violation. Seeding now
   runs once in the entrypoint (`--sync`, so content changes reach deployed databases, which the old
   insert-only seed never did), and the startup hook tolerates a concurrent seed. A regression test covers it.
+- **MIRA shipped (feat/mira).** A pure-Python BM25 retriever over passages generated from the same
+  `content/*.json` the site renders, plus three curated markdown documents. The knowledge base has no
+  private source to leak from. Private questions are refused before retrieval or any model call. Offline
+  mode is the default and is live. The Claude provider uses the official SDK with strict tools that only
+  propose actions, and it is tested against a mocked client, so it is not claimed live until a key exists.
+  Browser QA caught a duplicated "offline mode" label (text and badge), now only the badge. A live probe
+  showed "How much do you charge?" missing the rates intent; the pattern now covers charge, fee and quote.
+  Drafts reach the contact form through router state, not the URL. In the AI profile, RAG moved to "Shown
+  on this site"; LLM integration and tool calling stay "Being built here" until verified live.

@@ -121,10 +121,10 @@ export const capabilities: Capability[] = [
   },
   {
     name: { en: 'Retrieval-augmented generation (RAG)', ar: 'التوليد المعزّز بالاسترجاع (RAG)' },
-    tiers: ['training', 'building'],
+    tiers: ['training', 'portfolio'],
     note: {
-      en: 'Built a RAG application with Django in ITI training. MIRA, this site’s assistant, applies it to verified portfolio facts.',
-      ar: 'بنيت تطبيق RAG باستخدام Django في تدريب ITI، ويطبّقه MIRA مساعد هذا الموقع على حقائق الملف الموثّقة.',
+      en: 'Built a RAG application with Django in ITI training. MIRA, this site’s assistant, retrieves verified portfolio facts with BM25 (English and Arabic) and cites its sources.',
+      ar: 'بنيت تطبيق RAG باستخدام Django في تدريب ITI. ويسترجع MIRA، مساعد هذا الموقع، حقائق الملف الموثّقة بخوارزمية BM25 (بالعربية والإنجليزية) ويذكر مصادره.',
     },
     evidence: [ev.iti],
   },
@@ -132,8 +132,8 @@ export const capabilities: Capability[] = [
     name: { en: 'LLM integration', ar: 'دمج النماذج اللغوية' },
     tiers: ['training', 'building'],
     note: {
-      en: 'A provider abstraction with rate limits, budgets and an offline mode, so the site works with or without an API key.',
-      ar: 'طبقة تجريد لمزوّدي النماذج مع حدود للاستخدام وميزانية ووضع دون اتصال، ليعمل الموقع بمفتاح أو بدونه.',
+      en: 'MIRA’s Claude provider (official SDK, rate limits, a daily budget, offline fallback) is written and tested against a mocked client. It is not running live until an API key is configured, so it is not claimed as shipped yet.',
+      ar: 'مزوّد Claude في MIRA (عبر الحزمة الرسمية، مع حدود للاستخدام وميزانية يومية ووضع احتياطي دون اتصال) مكتوب ومختبر مع عميل وهمي، ولا يعمل فعليًا قبل ضبط مفتاح API، لذا لا يُعرض كميزة مُطلقة بعد.',
     },
     evidence: [ev.iti],
   },
@@ -141,8 +141,8 @@ export const capabilities: Capability[] = [
     name: { en: 'Tool calling', ar: 'استدعاء الأدوات' },
     tiers: ['building'],
     note: {
-      en: 'MIRA’s tools only propose allowlisted actions, such as opening a project or pre-filling the contact form; the visitor confirms.',
-      ar: 'أدوات MIRA تقترح فقط إجراءات مسموحًا بها، مثل فتح مشروع أو تعبئة نموذج التواصل، والزائر هو من يؤكد.',
+      en: 'MIRA’s strict, allowlisted tools only propose actions, such as opening a project or pre-filling the contact form, and the visitor confirms. They are tested, but they go live with the LLM mode.',
+      ar: 'أدوات MIRA الصارمة والمسموح بها تقترح الإجراءات فقط، مثل فتح مشروع أو تعبئة نموذج التواصل، والزائر هو من يؤكد. وهي مختبرة، وتعمل فعليًا مع وضع النموذج اللغوي.',
     },
     evidence: [],
   },

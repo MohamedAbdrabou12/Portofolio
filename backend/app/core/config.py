@@ -32,6 +32,8 @@ _BLANK_IS_UNSET = frozenset(
         "smtp_password",
         "resend_api_key",
         "site_url",
+        "anthropic_api_key",
+        "llm_model",
     }
 )
 
@@ -94,6 +96,16 @@ class Settings(BaseSettings):
     # Secure cookies need HTTPS; browsers also accept them on http://localhost.
     admin_cookie_secure: bool = True
 
+    # MIRA assistant (docs/AI_ASSISTANT.md). "offline" answers from retrieved passages only.
+    llm_provider: Literal["offline", "anthropic"] = "offline"
+    llm_model: str = "claude-opus-5-5"
+    anthropic_api_key: SecretStr | None = None
+    mira_max_input_chars: int = 1000
+    mira_max_history: int = 8
+    # LLM calls per UTC day across all visitors; past it MIRA answers in offline mode.
+    mira_daily_llm_budget: int = 500
+    knowledge_dir: Path = BACKEND_DIR / "knowledge"
+
     # Content
     content_dir: Path = REPO_DIR / "content"
     seed_on_startup: bool = True
@@ -112,6 +124,8 @@ class Settings(BaseSettings):
             raise ValueError("EMAIL_PROVIDER=smtp requires SMTP_HOST")
         if self.email_provider == "resend" and not self.resend_api_key:
             raise ValueError("EMAIL_PROVIDER=resend requires RESEND_API_KEY")
+        if self.llm_provider == "anthropic" and not self.anthropic_api_key:
+            raise ValueError("LLM_PROVIDER=anthropic requires ANTHROPIC_API_KEY")
         return self
 
     @field_validator("cors_origins", mode="before")

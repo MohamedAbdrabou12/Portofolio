@@ -9,7 +9,7 @@ flowchart LR
   P -->|/api/*| B[Backend<br/>FastAPI modular monolith]
   B --> DB[(PostgreSQL)]
   B --> R[(Redis<br/>rate limits, cache)]
-  B -->|optional, server-side key| LLM[LLM provider<br/>Anthropic / OpenAI]
+  B -->|optional, server-side key| LLM[LLM provider<br/>Anthropic Claude]
   B -->|cached| GH[GitHub REST API]
   A[Admin, Mohamed] -->|JWT| P
 ```
