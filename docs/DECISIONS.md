@@ -140,3 +140,27 @@ dependency with no native build issues on Windows dev machines; both meet the re
 **Decision:** the assistant planned as NOVA is now **MIRA: Mohamed's Intelligent Responsive
 Assistant**. All capabilities and safety rules from ADR-007/008 carry over unchanged.
 
+
+### ADR-018 Free hosting
+**Context:** P007 asks for a deployment that costs nothing. The Compose stack (ADR-010) needs a VPS,
+which is paid.
+**Decision:** split the stack over free tiers, keeping the Compose stack as the self-hosted option:
+- **Frontend:** Cloudflare Pages (static build, `_headers` for CSP/HSTS). A Pages Function
+  (`frontend/functions/api/[[path]].js`) proxies `/api/*` to the backend, so the browser stays
+  same-origin: the admin cookie remains first-party `SameSite=Strict` and the CSP keeps
+  `connect-src 'self'`.
+- **Backend:** Render free web service from `render.yaml` (Docker, one worker, in-memory rate limits,
+  no Redis). `PROXY_SECRET` makes it refuse every request that did not come through the proxy, and
+  only then trusts the proxy's `X-Client-IP` (rate limits and IP hashing stay correct).
+- **Database:** Neon free Postgres (direct endpoint). `postgresql://…?sslmode=require` URLs are
+  normalised to asyncpg.
+- **Email:** Resend's HTTPS API, because Render's free plan blocks outbound SMTP.
+- **Cold starts:** Render sleeps after 15 idle minutes. A GitHub Actions cron pings the database-free
+  `/api/live` every 10 minutes, so the API stays warm while Neon still scales to zero. The retry sweep
+  runs hourly for the same reason; new submissions are still sent immediately.
+**Consequences:** no money and no card for the default `*.pages.dev` and `*.onrender.com` names.
+Limits: Neon's 0.5 GB storage and monthly compute hours, Render's 512 MB RAM and 750 instance-hours
+(one service fits), and Resend's 100 emails/day. Until a domain is verified in Resend, mail can only
+go to the Resend account's own address (the owner's inbox, which is the only recipient). GitHub pauses
+scheduled workflows after 60 days without repository activity. Admin accounts are created from the
+owner's machine (`backend/scripts/remote-admin.ps1`) because the free plan has no shell.

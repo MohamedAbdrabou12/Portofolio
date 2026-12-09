@@ -1,0 +1,24 @@
+# Free hosting (ADR-018): Render's free web service sleeps after 15 minutes without traffic and
+# then needs about a minute to wake. This pings the database-free /api/live endpoint through the
+# public site so the backend stays warm while the Neon database can still scale to zero.
+# Enable it by setting the repository variable SITE_URL (Settings > Secrets and variables >
+# Actions > Variables), e.g. https://mohamed-ai.pages.dev. Without it the job does nothing.
+name: keep-alive
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: ${{ vars.SITE_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping /api/live
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 90 "${SITE_URL%/}/api/live"
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}

@@ -836,7 +836,8 @@
         "TypeScript",
         "Vite",
         "Tailwind CSS",
-        "TanStack Query"
+        "TanStack Query",
+        "Zod"
       ],
       "domains": [
         "frontend",
@@ -879,8 +880,8 @@
       },
       "contributions": [
         {
-          "en": "Built the registration and login pages of the pro front end, with client-side form validation.",
-          "ar": "بنيت صفحتي التسجيل وتسجيل الدخول في الواجهة الاحترافية مع التحقق من النماذج في المتصفح."
+          "en": "Built the registration and login pages of the pro front end, validating the forms with Zod on the client.",
+          "ar": "بنيت صفحتي التسجيل وتسجيل الدخول في الواجهة الاحترافية، مع التحقق من النماذج في المتصفح باستخدام Zod."
         },
         {
           "en": "Defined the shared TypeScript auth contracts in the common /schemas folder that both front ends import.",

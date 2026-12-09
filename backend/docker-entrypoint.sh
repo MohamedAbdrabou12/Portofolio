@@ -6,4 +6,4 @@ alembic upgrade head
 # --sync makes content/*.json the source of truth on every deploy.
 python -m app.db.seed --sync
 export SEED_ON_STARTUP=false
-exec uvicorn app.main:app --host 0.0.0.0 --port 8000   --proxy-headers --forwarded-allow-ips="${FORWARDED_ALLOW_IPS:-*}"   --workers "${WEB_CONCURRENCY:-2}" --no-server-header
+exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}"   --proxy-headers --forwarded-allow-ips="${FORWARDED_ALLOW_IPS:-*}"   --workers "${WEB_CONCURRENCY:-2}" --no-server-header

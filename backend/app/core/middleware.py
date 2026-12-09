@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hmac
 import json
 import logging
 import time
@@ -125,6 +126,41 @@ class BodySizeLimitMiddleware:
             {
                 "type": "http.response.start",
                 "status": 413,
+                "headers": [
+                    (b"content-type", b"application/json"),
+                    (b"content-length", str(len(body)).encode()),
+                ],
+            }
+        )
+        await send({"type": "http.response.body", "body": body})
+
+
+class ProxySecretMiddleware:
+    """Free-hosting gate: only the edge proxy (which knows the shared secret) may reach the API.
+
+    The backend's public *.onrender.com hostname would otherwise let anyone bypass the frontend
+    proxy and spoof X-Client-IP. Liveness probes stay open for the host and keep-alive pings.
+    """
+
+    OPEN_PATHS = frozenset({"/api/live", "/api/health"})
+
+    def __init__(self, app: ASGIApp, secret: str) -> None:
+        self.app = app
+        self.secret = secret.encode()
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or scope.get("path") in self.OPEN_PATHS:
+            await self.app(scope, receive, send)
+            return
+        supplied = dict(scope["headers"]).get(b"x-proxy-secret", b"")
+        if hmac.compare_digest(supplied, self.secret):
+            await self.app(scope, receive, send)
+            return
+        body = json.dumps(error_body("forbidden", "Direct access is not allowed")).encode()
+        await send(
+            {
+                "type": "http.response.start",
+                "status": 403,
                 "headers": [
                     (b"content-type", b"application/json"),
                     (b"content-length", str(len(body)).encode()),

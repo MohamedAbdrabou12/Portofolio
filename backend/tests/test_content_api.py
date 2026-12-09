@@ -157,7 +157,8 @@ def test_confirmed_dates_and_verified_claims(settings: Settings) -> None:
     raw = json.loads((settings.content_dir / "projects.json").read_text(encoding="utf-8"))
     projects = {p["slug"]: p for p in raw["projects"]}
     lj = json.dumps(projects["learning-journey"], ensure_ascii=False)
-    assert "Zod" not in lj  # not in the public repository (REFERENCE_INVENTORY C5)
+    assert "Zod" in lj  # owner-confirmed (REFERENCE_INVENTORY C5, P007)
+    assert "shared Zod" not in lj  # the shared /schemas folder holds plain TypeScript types
     book = projects["book-nook"]
     assert "refactored the cart and checkout UI" in book["summary"]["en"]  # C6
     assert not any("recommend" in c["en"].lower() for c in book["contributions"])

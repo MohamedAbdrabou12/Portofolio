@@ -1,0 +1,53 @@
+# Render Blueprint: the backend on Render's free plan (ADR-018, docs/DEPLOYMENT.md#free-hosting).
+# The frontend is on Cloudflare Pages, which proxies /api here with X-Proxy-Secret. The database
+# is Neon (free). Values marked sync: false are entered once in the Render dashboard, never in Git.
+services:
+  - type: web
+    name: mohamed-ai-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/live
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - backend/**
+        - content/**
+        - render.yaml
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      # Neon connection string (direct, not "-pooler"); postgresql://…?sslmode=require is accepted.
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: IP_HASH_SALT
+        generateValue: true
+      # Copy this generated value into Cloudflare Pages as PROXY_SECRET (encrypted).
+      - key: PROXY_SECRET
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: LLM_PROVIDER
+        value: offline
+      # Public site origin, e.g. https://mohamed-ai.pages.dev (used in emails and CORS).
+      - key: SITE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      # Render's free plan blocks outbound SMTP, so mail goes through Resend's HTTPS API.
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        value: MOHAMED.AI <onboarding@resend.dev>
+      - key: NOTIFY_EMAIL_TO
+        value: mohamedabdrabou840@gmail.com
+      # New submissions are sent immediately; this is only the retry sweep. Hourly lets the
+      # Neon database scale to zero between visits and stay inside its free compute hours.
+      - key: NOTIFICATION_POLL_SECONDS
+        value: "3600"

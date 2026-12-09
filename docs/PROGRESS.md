@@ -51,6 +51,14 @@ From P003 onward, features merge through squash-merged PRs (ADR-013). Merged bra
 deleted from origin after an ancestry check (only `main` remains).
 
 ### Latest verified test results (run locally, 2026-12-09)
+- feat/p007-free-hosting (P007): free deployment prepared (ADR-018). Backend: `PROXY_SECRET` gate
+  (403 without the proxy's header; `/api/live` and `/api/health` open), trusted `X-Client-IP` only behind
+  the gate, Neon `postgresql://…?sslmode=require` URLs normalised to asyncpg, a database-free `/api/live`,
+  `$PORT` in the entrypoint. Frontend: Cloudflare Pages Function `/api` proxy (secret and real client IP
+  set, forged values overwritten), `_headers` (CSP/HSTS, caching). `render.yaml`, a `keep-alive` cron
+  workflow and `backend/scripts/remote-admin.ps1`. Zod restored in Learning Journey (owner-confirmed, C5).
+  Backend `pytest` **133 passed** (8 new), ruff and mypy clean; frontend lint and typecheck clean,
+  `vitest` **45 passed** (2 new proxy tests), build OK (`dist/_headers` emitted).
 - feat/p006-reviews (P006 priority 5): recruiter and client reviews. MIRA was probed with 12 realistic
   EN/AR visitor questions; six answers were honest but not useful and are fixed (client phrasing →
   services and an editable draft; auth/security, dashboard, booking and data questions → the real
@@ -132,12 +140,17 @@ Earlier, on feat/contact:
 - Admin sign-in is not yet verified against PostgreSQL (only SQLite), pending the DB password.
 - ~~Many long content fields are English-only~~ translated in P006. The admin dashboard stays English-only by design (owner-only).
 
+- P007 free hosting (2026-12-09): prepared and tested, **not deployed**. It needs the owner's sign-ups at
+  Neon, Resend, Render and Cloudflare Pages (no card), so nothing is claimed live until the site is checked.
+  In production, email uses Resend (Render's free plan blocks SMTP); delivery is verified only when a real
+  message arrives.
+
 ## Open questions for the owner
 1. ~~C1/C2 education dates~~ **Resolved (P005 §1):** ITI Mar 2025 – Jul 2025 (certificate), Route Oct 2023 – Jan 2024.
-2. **C5 (optional):** Learning Journey: your CV lists Zod, but the public repository has none. The site now follows the repo. Tell me if Zod was used somewhere public.
+2. ~~C5 Zod in Learning Journey~~ **Resolved (P007):** owner confirmed he used Zod; restored in the stack and the sign-up/login contribution.
 3. Publish the **Route certificate** image on the site? (Assumed yes, by analogy with ITI.)
 4. ~~Feature LUMORA?~~ **Decided (P003 §6):** yes, presented as "In progress".
-5. Hosting and domain (Phase 8) need your approval for any cost.
+5. ~~Hosting~~ **Decided (P007):** free hosting (ADR-018). Waiting on your one-time sign-ups: see `DEPLOYMENT.md#free-hosting`. A custom domain stays optional (the only paid part).
 6. Anthropic API key for MIRA's LLM mode (optional; it costs money per use, capped by `MIRA_DAILY_LLM_BUDGET`). Without one, MIRA runs in offline knowledge mode, which is live.
 7. ~~Submission notifications?~~ **Decided (P003 §4):** both email and the admin dashboard. Email
    credentials are still needed (e.g. a Gmail app password for SMTP, or a Resend API key). Until

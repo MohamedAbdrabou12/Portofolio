@@ -25,6 +25,12 @@ class HealthOut(BaseModel):
     time: datetime
 
 
+@router.get("/live", summary="Liveness only (no database): for keep-alive pings and host probes")
+async def live() -> dict[str, str]:
+    # Never touches the database, so pinging it does not keep a scale-to-zero database awake.
+    return {"status": "ok"}
+
+
 @router.get("/health", response_model=HealthOut, summary="Liveness and database readiness")
 async def health(session: SessionDep, settings: SettingsDep, response: Response) -> HealthOut:
     db_state: Literal["ok", "unavailable"] = "ok"
